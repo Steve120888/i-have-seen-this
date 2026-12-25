@@ -41,6 +41,7 @@ a{color:inherit}
 .chips button{background:var(--pale);border-color:transparent;min-height:44px;padding:6px 14px}
 .chips button:disabled{opacity:.4}
 .chips button[aria-checked=true]{background:var(--ink);color:var(--pale)}
+.tabs{display:flex;gap:18px;margin-bottom:8px}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:4px 0;min-height:44px;color:var(--soft)}.tabs button[aria-selected=true]{border-color:var(--red);color:var(--ink);font-weight:700}
 .start{margin:24px 0 14px}
 
 /* 遊戲 */
@@ -113,9 +114,9 @@ a{color:inherit}
     <h1>這部<br>我看過</h1>
     <div class="mini" id="mini" aria-hidden="true"></div>
   </div>
-  <p>聽幾秒電影配樂，猜是哪部片。嘴上說看過的，耳朵要能證明。</p>
+  <p><b id="total"></b> 部電影，聽幾秒配樂猜是哪部。嘴上說看過的，耳朵要能證明。</p>
   <h2>玩法</h2><div class="list" id="modes" role="radiogroup" aria-label="玩法"></div>
-  <h2>片單</h2><div class="chips" id="cats" role="radiogroup" aria-label="片單"></div>
+  <h2>片單</h2><div class="tabs" id="tabs" role="tablist" aria-label="片單分法"></div><div class="chips" id="cats" role="radiogroup" aria-label="片單"></div>
   <div id="lbox"><h2>難度</h2><div class="chips" id="levels" role="radiogroup" aria-label="難度"></div></div>
   <div id="sbox"><h2>從第幾關開始</h2><div class="chips" id="stages" role="radiogroup" aria-label="關卡"></div></div>
   <div id="abox"><h2>作答方式</h2><div class="chips" id="answers" role="radiogroup" aria-label="作答方式"></div></div>
@@ -225,8 +226,172 @@ const F = [
 [932241040,'模仿遊戲','The Imitation Game',2014,'Alexandre Desplat','The Imitation Game','D','數學家不想跟人合作，寧可花大錢造一台機器。'],
 [1440790036,'歡迎來到布達佩斯大飯店','The Grand Budapest Hotel',2014,'Alexandre Desplat','Mr. Moustafa','DT','飯店禮賓員繼承一幅畫，全片構圖都很對稱。'],
 [296443967,'暮光之城：無懼的愛','Twilight',2008,'Carter Burwell',"Bella's Lullaby",'SD','轉學生喜歡上一個不吃午餐、曬太陽會發亮的同學。'],
-[1469583198,'黑色追緝令','Pulp Fiction',1994,'Dick Dale','Misirlou','T','兩個殺手上班前先聊漢堡，全片順序是亂的。']
+[1469583198,'黑色追緝令','Pulp Fiction',1994,'Dick Dale','Misirlou','T','兩個殺手上班前先聊漢堡，全片順序是亂的。'],
+[331545619,'刺激1995','The Shawshank Redemption',1994,'Thomas Newman','Shawshank Prison','D','銀行員花了快二十年，用一把小槌子辦離職。'],
+[1471537837,'終極追殺令','Léon',1994,'Éric Serra','Noon','TD','不愛說話的殺手養了一盆植物，和一個鄰居小孩。'],
+[1543477197,'楚門的世界','The Truman Show',1998,'Philip Glass','Truman Sleeps','D','保險業務員發現全世界都在追他的實境節目。'],
+[214334443,'海上鋼琴師','The Legend of 1900',1998,'Ennio Morricone','Playing Love','D','男子一輩子沒下過船，連戶籍都很難辦。'],
+[1440667569,'動物方城市','Zootopia',2016,'Michael Giacchino','Suite from Zootopia','A','兔子警察找狐狸合作，中間去了一趟很慢的監理站。'],
+[1562303434,'三個傻瓜','3 Idiots',2009,'Shantanu Moitra','Behti Hawa Sa Tha Woh','D','理工學院三個室友，證明成績跟人生不太相關。'],
+[1445606413,'瓦力','WALL-E',2008,'Thomas Newman','Define Dancing','AS','清潔人員獨自加班七百年，終於等到同事。'],
+[1765497032,'放牛班的春天','Les Choristes',2004,'Bruno Coulais','Vois sur ton chemin','D','代課老師用合唱團解決班級經營問題。'],
+[1440671638,'可可夜總會','Coco',2017,'Michael Giacchino','Will He Shoemaker?','A','想玩音樂的小孩離家出走，直接走到另一個世界。'],
+[943850372,'逆轉人生','The Intouchables',2011,'Ludovico Einaudi','Una mattina','D','富翁徵看護，錄取了最不想要這份工作的人。'],
+[1473493320,'霸王別姬','Farewell My Concubine',1993,'趙季平','The Curtain Falls','D','兩個人唱同一齣戲唱了半世紀，有一個一直沒下戲。'],
+[1454450649,'敦克爾克大行動','Dunkirk',2017,'Hans Zimmer','Supermarine','XD','四十萬人在海邊排隊等船，全場都是時鐘聲。'],
+[98415025,'珍珠港','Pearl Harbor',2001,'Hans Zimmer','Tennessee','XD','兩個好友喜歡同一個護士，然後戰爭來了。'],
+[724501232,'雨人','Rain Man',1988,'Hans Zimmer','Leaving Wallbrook / On the Road','D','車商為了遺產認識哥哥，結果哥哥超會算牌。'],
+[3942527,'末代武士','The Last Samurai',2003,'Hans Zimmer','A Way of Life','XD','外籍顧問去日本出差，被對手公司挖角。'],
+[1816017923,'戀愛沒有假期','The Holiday',2006,'Hans Zimmer','Maestro','D','兩個失戀的人交換房子，順便換了對象。'],
+[1454398393,'超人：鋼鐵英雄','Man of Steel',2013,'Hans Zimmer','Flight','SX','外星移工隱瞞身分打零工，後來拆了半座城市。'],
+[342564788,'福爾摩斯','Sherlock Holmes',2009,'Hans Zimmer','Discombobulate','XT','名偵探打架前會先在腦內彩排一次。'],
+[1291057002,'銀翼殺手2049','Blade Runner 2049',2017,'Hans Zimmer','2049','S','公務員查一樁舊案，以為自己是主角。'],
+[1454323292,'蝙蝠俠對超人：正義曙光','Batman v Superman',2016,'Hans Zimmer','Is She With You?','SX','兩個男人打到一半，發現媽媽同名就和好了。'],
+[1824045071,'F1 電影','F1',2025,'Hans Zimmer','F1','XD','過氣車手回鍋帶新人，車隊財務很緊。'],
+[1443655036,'絕地任務','The Rock',1996,'Nick Glennie-Smith','Hummell Gets the Rockets','X','唯一逃出過那座監獄的人，被請回去帶路。'],
+[1452376852,'赤色風暴','Crimson Tide',1995,'Hans Zimmer','Roll Tide','XT','潛水艇上兩個主管，對一封沒收完的訊息意見不合。'],
+[1440486862,'搶救雷恩大兵','Saving Private Ryan',1998,'John Williams','Hymn to the Fallen','XD','八個人出差找一個人，而且那個人不想回家。'],
+[306664733,'第三類接觸','Close Encounters of the Third Kind',1977,'John Williams','Wild Signals','S','男子用馬鈴薯泥捏山，後來真的有人來接他。'],
+[456881095,'虎克船長','Hook',1991,'John Williams','Flight to Neverland','S','忙碌的律師忘了自己小時候會飛。'],
+[539722775,'藝伎回憶錄','Memoirs of a Geisha',2005,'John Williams','Sayuri\'s Theme','D','漁村女孩被賣到京都，從此努力學走路和倒茶。'],
+[1444200465,'航站情緣','The Terminal',2004,'John Williams','The Tale of Viktor Navorski','D','旅客護照失效，在機場住了快一年。'],
+[1757036583,'A.I. 人工智慧','A.I. Artificial Intelligence',2001,'John Williams','For Always','S','機器男孩找藍仙女，一找就是兩千年。'],
+[1046366482,'林肯','Lincoln',2012,'John Williams','The People\'s House','D','總統努力湊票數，中間一直講故事。'],
+[477276798,'戰馬','War Horse',2011,'John Williams','Dartmoor, 1912','D','一匹馬換了好多主人，走過整場一次大戰。'],
+[1046366481,'丁丁歷險記','The Adventures of Tintin',2011,'John Williams','The Adventures of Tintin','AX','記者在市場買了一艘模型船，立刻惹上麻煩。'],
+[1436904438,'美麗境界','A Beautiful Mind',2001,'James Horner','A Kaleidoscope of Mathematics','D','數學天才的室友人很好，可惜別人都看不到。'],
+[187354165,'蒙面俠蘇洛','The Mask of Zorro',1998,'James Horner','The Plaza of Execution','X','老師傅退休前收了一個酒鬼當徒弟，教他劍術和禮儀。'],
+[1434902939,'阿波羅13','Apollo 13',1995,'James Horner','Main Title','D','三個人出差到一半設備故障，只好繞一圈回來。'],
+[7218140,'特洛伊：木馬屠城','Troy',2004,'James Horner','Troy','X','為了一個人打十年，最後靠一份大型禮物結束。'],
+[1440719051,'異形2','Aliens',1986,'James Horner','Bishop\'s Countdown','ST','上次唯一的倖存者，被公司說服再去一次。'],
+[158599753,'真愛一世情','Legends of the Fall',1994,'James Horner','The Ludlows','D','三兄弟喜歡同一個女生，家裡還有一頭熊。'],
+[1443205780,'鬼馬小精靈','Casper',1995,'James Horner','Casper\'s Lullaby','S','很友善的鬼想交朋友，但自我介紹都很失敗。'],
+[27560465,'北極特快車','The Polar Express',2004,'Alan Silvestri','Suite from The Polar Express','A','小孩半夜穿睡衣上了一班沒有票價的火車。'],
+[520656995,'終極戰士','Predator',1987,'Alan Silvestri','Main Title','XS','一群壯漢進叢林，被一個看不見的對手逐一淘汰。'],
+[1833106941,'浩劫重生','Cast Away',2000,'Alan Silvestri','End Credits','D','快遞公司主管流落荒島，最好的朋友是一顆排球。'],
+[1440626599,'美國隊長','Captain America: The First Avenger',2011,'Alan Silvestri','Captain America March','XS','體檢一直沒過的青年，參加了一次藥物實驗。'],
+[1443466275,'博物館驚魂夜','Night at the Museum',2006,'Alan Silvestri','Night at the Museum','S','大夜班保全第一天上班，才知道館藏會走動。'],
+[41229142,'蝙蝠俠','Batman',1989,'Danny Elfman','The Batman Theme','XT','富豪穿著橡膠衣抓一個笑個不停的人。'],
+[292598606,'大智若魚','Big Fish',2003,'Danny Elfman','Sandra\'s Theme','DS','爸爸講的往事太誇張，兒子決定一條一條查證。'],
+[1445880511,'陰間大法師','Beetlejuice',1988,'Danny Elfman','Main Titles','S','一對過世夫妻想趕走新屋主，請錯了顧問。'],
+[339148811,'巧克力冒險工廠','Charlie and the Chocolate Factory',2005,'Danny Elfman','Main Titles','S','五個小孩參觀工廠，工安紀錄非常糟。'],
+[1443513977,'心靈捕手','Good Will Hunting',1997,'Danny Elfman','Main Title','D','清潔工偷偷解了黑板上的數學題，然後被抓去談心。'],
+[1442867663,'魔境夢遊','Alice in Wonderland',2010,'Danny Elfman','Alice\'s Theme','S','女生逃離求婚現場，掉進一個洞裡。'],
+[157495883,'MIB星際戰警','Men in Black',1997,'Danny Elfman','M.I.B. Main Theme','SX','政府單位規定穿黑西裝，下班前還會幫你刪記憶。'],
+[1443316024,'料理鼠王','Ratatouille',2007,'Michael Giacchino','Ratatouille Main Theme','A','巴黎名店的主廚，其實躲在別人的帽子裡。'],
+[1734524728,'腦筋急轉彎','Inside Out',2015,'Michael Giacchino','Bundle of Joy','A','小女生搬家，腦袋裡的五個同事開始吵架。'],
+[1612897598,'蝙蝠俠（2022）','The Batman',2022,'Michael Giacchino','The Batman','XT','富二代熬夜查案，眼妝都沒卸。'],
+[1440790872,'星際爭霸戰','Star Trek',2009,'Michael Giacchino','Enterprising Young Men','SX','太空艦隊的菜鳥們第一天上班，艦長就換了。'],
+[1437293431,'美國心玫瑰情','American Beauty',1999,'Thomas Newman','Dead Already','D','中年上班族辭職健身，全家只有他看起來很開心。'],
+[373216432,'綠色奇蹟','The Green Mile',1999,'Thomas Newman','Coffey on the Mile','D','獄警遇到一位會治病的大個子犯人。'],
+[1489939567,'1917','1917',2019,'Thomas Newman','The Night Window','XD','兩個士兵送一封信，鏡頭從頭到尾都不放過他們。'],
+[1452191094,'班傑明的奇幻旅程','The Curious Case of Benjamin Button',2008,'Alexandre Desplat','Postcards','D','別人慶生是老一歲，他是年輕一歲。'],
+[1442884157,'王者之聲：宣戰時刻','The King\'s Speech',2010,'Alexandre Desplat','Lionel and Bertie','D','國王很怕上台報告，請了一位沒有證照的家教。'],
+[1440898758,'水底情深','The Shape of Water',2017,'Alexandre Desplat','The Shape of Water','S','清潔員跟實驗室水槽裡的那位談戀愛，用水煮蛋開場。'],
+[1467938685,'超級狐狸先生','Fantastic Mr. Fox',2009,'Alexandre Desplat','Mr. Fox in the Fields','A','答應太太不再偷東西的先生，搬家後對面剛好有三座農場。'],
+[1354688892,'犬之島','Isle of Dogs',2018,'Alexandre Desplat','Shinto Shrine','A','市長把狗全送去垃圾島，他的養子搭飛機去找。'],
+[1846222180,'科學怪人（2025）','Frankenstein',2025,'Alexandre Desplat','Frankenstein','ST','年輕科學家做出作品後立刻後悔，作品很受傷。'],
+[1487862454,'她們','Little Women',2019,'Alexandre Desplat','Little Women','D','四姊妹擠在一個家，其中一個想寫書付房租。'],
+[1534361746,'天能','Tenet',2020,'Ludwig Göransson','RAINY NIGHT IN TALLINN','XS','特務學會倒著打架，觀眾到散場還在倒著想。'],
+[1806651605,'罪人','Sinners',2025,'Ludwig Göransson','Why You Here / Before the Sun Went Down','T','雙胞胎開了一間藍調酒吧，第一晚就有客人堅持要被邀請才進來。'],
+[1454327162,'金牌拳手','Creed',2015,'Ludwig Göransson','You\'re a Creed','D','拳王的兒子，去找爸爸生前的對手當教練。'],
+[1572720378,'進擊的鼓手','Whiplash',2014,'John Wasson','Caravan','D','音樂系教授丟椅子，學生打鼓打到流血。'],
+[1437211641,'登月先鋒','First Man',2018,'Justin Hurwitz','The Landing','D','話很少的工程師，被派去一個很遠的地方踏一步。'],
+[1653478107,'巴比倫','Babylon',2022,'Justin Hurwitz','Voodoo Mama','D','默片時代的好萊塢派對，連大象都來了。'],
+[921323584,'控制','Gone Girl',2014,'Trent Reznor & Atticus Ross','What Have We Done to Each Other?','T','結婚紀念日太太失蹤，先生的笑容讓情況更糟。'],
+[1543829937,'靈魂急轉彎','Soul',2020,'Trent Reznor & Atticus Ross','Epiphany','A','音樂老師終於等到演出機會，當天掉進水溝。'],
+[1740822314,'挑戰者','Challengers',2024,'Trent Reznor & Atticus Ross','Challengers','D','三個人的關係，用一場網球賽全部講完。'],
+[1443219466,'沉默的羔羊','The Silence of the Lambs',1991,'Howard Shore','Main Title','T','實習生去請教一位很有禮貌、但飲食習慣很差的醫生。'],
+[1455572880,'火線追緝令','Se7en',1995,'Howard Shore','The Last Seven Days','T','兩個警察一週內查七起案子，最後收到一個箱子。'],
+[481087202,'雨果的冒險','Hugo',2011,'Howard Shore','The Thief','D','住在火車站時鐘裡的孤兒，修好了一台會畫圖的機器人。'],
+[1443907750,'靈異第六感','The Sixth Sense',1999,'James Newton Howard','Malcolm Is Dead','T','心理師幫小男孩諮商，最後發現有問題的是自己。'],
+[1443490890,'金剛','King Kong',2005,'James Newton Howard','Beautiful','XS','劇組去島上拍片，帶回來的演員太大隻。'],
+[1455906532,'怪獸與牠們的產地','Fantastic Beasts and Where to Find Them',2016,'James Newton Howard','Main Titles','S','作者帶一只皮箱入境紐約，裡面全是違禁動物。'],
+[1444154491,'陰森林','The Village',2004,'James Newton Howard','The Gravel Road','T','村民規定不准進樹林，也不准用紅色。'],
+[1440859825,'飢餓遊戲','The Hunger Games',2012,'James Newton Howard','The Hanging Tree','SX','姊姊代替妹妹參加一個只有一位能領獎的節目。'],
+[1440651667,'史瑞克','Shrek',2001,'Harry Gregson-Williams','Fairytale','A','沼澤地主不滿鄰居太多，去找城堡主人陳情。'],
+[1440750236,'納尼亞傳奇','The Chronicles of Narnia',2005,'Harry Gregson-Williams','A Narnia Lullaby','S','四個小孩躲進衣櫃，結果當了好幾年國王和女王。'],
+[1043613136,'絕地救援','The Martian',2015,'Harry Gregson-Williams','Mars','S','同事以為他死了先走，他只好在火星種馬鈴薯。'],
+[1636991677,'神鬼認證','The Bourne Identity',2002,'John Powell','Main Titles','XT','男子忘了自己是誰，但沒忘記怎麼打人。'],
+[1802263820,'四海兄弟','Once Upon a Time in America',1984,'Ennio Morricone','Deborah\'s Theme','D','幾個紐約小混混，花了一輩子算一筆舊帳。'],
+[188672400,'狂沙十萬里','Once Upon a Time in the West',1968,'Ennio Morricone','C\'era una volta il West','X','火車站等人等了十分鐘，等到一個只吹口琴不講話的。'],
+[1468153649,'真愛伴我行','Malena',2000,'Ennio Morricone','Malèna','D','西西里少年騎腳踏車，暗戀全鎮都在議論的女人。'],
+[1443568318,'鐵面無私','The Untouchables',1987,'Ennio Morricone','The Strength of the Righteous','XT','查稅查到黑幫老大，嬰兒車從樓梯滑下去。'],
+[1443120766,'八惡人','The Hateful Eight',2015,'Ennio Morricone','L\'Ultima Diligenza di Red Rock','T','暴風雪把八個人困在同一間店，咖啡有問題。'],
+[1444008064,'迷魂記','Vertigo',1958,'Bernard Herrmann','Prelude and Rooftop','T','怕高的退休警察，接了一個一直要爬樓梯的案子。'],
+[1455885358,'北西北','North by Northwest',1959,'Bernard Herrmann','Overture','XT','廣告人被認錯，然後在玉米田被飛機追。'],
+[174892425,'計程車司機','Taxi Driver',1976,'Bernard Herrmann','Main Title','T','失眠的退伍軍人去開夜車，越開越生氣。'],
+[1440735219,'遠離非洲','Out of Africa',1985,'John Barry','I Had a Farm in Africa','D','丹麥女子在肯亞種咖啡，男友一直不肯定下來。'],
+[201418648,'與狼共舞','Dances with Wolves',1990,'John Barry','The John Dunbar Theme','D','軍官自願調去最偏遠的分部，後來認了新家人。'],
+[1440774883,'似曾相識','Somewhere in Time',1980,'John Barry','Somewhere in Time','DS','編劇愛上老照片裡的人，靠意志力回去，敗給一枚硬幣。'],
+[710030592,'阿拉伯的勞倫斯','Lawrence of Arabia',1962,'Maurice Jarre','Overture','XD','英國軍官在沙漠待太久，開始不想回辦公室。'],
+[1455256248,'齊瓦哥醫生','Doctor Zhivago',1965,'Maurice Jarre','Main Title','D','醫生兼詩人，在革命和雪地裡愛著兩個人。'],
+[1559655879,'春風化雨','Dead Poets Society',1989,'Maurice Jarre','Keating\'s Triumph','D','英文老師叫學生撕課本，還站到桌上。'],
+[1541888745,'第六感生死戀','Ghost',1990,'Maurice Jarre','Ghost','DS','男友過世後還不放心，透過一位靈媒傳話。陶土很重要。'],
+[1440854590,'異形','Alien',1979,'Jerry Goldsmith','Main Title','ST','貨船員工中途停車查看，午餐時間出了大事。'],
+[1440662822,'花木蘭','Mulan',1998,'Jerry Goldsmith','Mulan\'s Decision','AX','女兒代父從軍，隊友完全沒發現。'],
+[1440776820,'天魔','The Omen',1976,'Jerry Goldsmith','Ave Satani','T','外交官收養了一個小孩，生日派對之後開始後悔。'],
+[1235045327,'魔鬼總動員','Total Recall',1990,'Jerry Goldsmith','The Dream','SX','工人去買一段火星假期的回憶，結果好像是真的。'],
+[1673533825,'豪勇七蛟龍','The Magnificent Seven',1960,'Elmer Bernstein','Main Title and Calvera','X','村民湊錢請了七位保全。'],
+[704455764,'梅岡城故事','To Kill a Mockingbird',1962,'Elmer Bernstein','Main Title','D','律師爸爸接了一個全鎮都不想他接的案子。'],
+[1440792842,'大地英豪','The Last of the Mohicans',1992,'Trevor Jones','The Kiss','XD','結尾八分鐘幾乎沒人講話，全靠小提琴追上山。'],
+[1440495612,'刺激','The Sting',1973,'Marvin Hamlisch','The Entertainer','D','兩個騙子開了一間假的賽馬投注站。'],
+[164363672,'鬥陣俱樂部','Fight Club',1999,'The Dust Brothers','Stealing Fat','T','失眠上班族辦了一個社團，第一條社規是不能講。'],
+[1443853925,'駭客任務','The Matrix',1999,'Don Davis','Main Title / Trinity Infinity','SX','工程師被問要吃紅色還是藍色的藥。'],
+[1444119965,'頂尖對決','The Prestige',2006,'David Julyan','The Prestige','T','兩個魔術師互相拆台，敬業到有點可怕。'],
+[1440801224,'雷神索爾3：諸神黃昏','Thor: Ragnarok',2017,'Mark Mothersbaugh','Ragnarok Suite','XS','王子被剪了頭髮，在競技場遇到同事。'],
+[1455255965,'環太平洋','Pacific Rim',2013,'Ramin Djawadi','Pacific Rim','SX','開機器人要兩個人腦袋相通，吵架就動不了。'],
+[1502302465,'黑天鵝','Black Swan',2010,'Clint Mansell','Nina\'s Dream','T','芭蕾舞者拿到主角，壓力大到開始長東西。'],
+[1452876708,'贖罪','Atonement',2007,'Dario Marianelli','Briony','D','妹妹看錯一件事，姊姊的人生就毀了。打字機一直響。'],
+[930744754,'愛的萬物論','The Theory of Everything',2014,'Jóhann Jóhannsson','Cambridge, 1963','D','物理學家研究時間，太太負責其他所有事。'],
+[1440758337,'異星入境','Arrival',2016,'Jóhann Jóhannsson','Heptapod B','S','語言學家去跟外星人上課，對方寫字都畫圈圈。'],
+[1440651371,'怒火邊界','Sicario',2015,'Jóhann Jóhannsson','The Beast','T','探員被借調去邊境，沒人跟她說明工作內容。'],
+[1166390541,'月光下的藍色男孩','Moonlight',2016,'Nicholas Britell','The Middle of the World','D','同一個人的三段人生，學游泳那場最安靜。'],
+[1604151176,'寄生上流','Parasite',2019,'Jung Jaeil','The Belt of Faith','TD','一家四口陸續錄取同一戶人家，履歷都是假的。'],
+[1500816293,'老男孩','Oldboy',2003,'Jo Yeong-wook','The Last Waltz','T','被關十五年只吃煎餃，放出來後想問為什麼。'],
+[1454326485,'瘋狂麥斯：憤怒道','Mad Max: Fury Road',2015,'Junkie XL','Brothers in Arms','X','一群人開車出去又開回來，中間有人負責彈吉他噴火。'],
+[6789148853,'媽的多重宇宙','Everything Everywhere All at Once',2022,'Son Lux','This Is a Life','SX','洗衣店老闆娘去報稅，順便拯救所有宇宙。'],
+[1690390027,'蜘蛛人：穿越新宇宙','Spider-Man: Across the Spider-Verse',2023,'Daniel Pemberton','Spider-Man 2099','AX','同業大會上，全部的人都在追其中一位。'],
+[1760650834,'荒野機器人','The Wild Robot',2024,'Kris Bowers','I Could Use a Boost','AS','家用機器人送錯地址，順便養大一隻雁鵝。'],
+[1769731725,'秘密會議','Conclave',2024,'Volker Bertelmann','Overture of Conclave','TD','一群主教關起門投票，八卦比辦公室還多。'],
+[1658423332,'西線無戰事','All Quiet on the Western Front',2022,'Volker Bertelmann','Remains','XD','學生興奮入伍，三個很低沉的音告訴你結局。'],
+[1778516458,'粗獷派建築師','The Brutalist',2024,'Daniel Blumberg','Overture','D','建築師遇到一個難搞的業主，片長附中場休息。'],
+[1844648275,'哈姆奈特','Hamnet',2025,'Max Richter','Of the Sky','D','劇作家的家裡失去一個孩子，後來有了一齣很有名的戲。'],
+[1839519405,'一戰再戰','One Battle After Another',2025,'Jonny Greenwood','One Battle After Another','TX','退隱的革命分子要救女兒，但想不起暗號。'],
+[1329073619,'霓裳魅影','Phantom Thread',2017,'Jonny Greenwood','House of Woodcock','D','裁縫大師吃早餐不准有聲音，太太用蘑菇解決。'],
+[882407916,'天空之城','Castle in the Sky',1986,'久石讓','The Girl Who Fell from the Sky','AS','女生從天上慢慢掉下來，礦工男孩接住了。'],
+[881802224,'風之谷','Nausicaä of the Valley of the Wind',1984,'久石讓','Opening','AS','公主會跟大蟲溝通，鄰國不會。'],
+[882658780,'魔女宅急便','Kiki\'s Delivery Service',1989,'久石讓','A Town with an Ocean View','A','十三歲離家創業做外送，合夥人是一隻黑貓。'],
+[885295070,'崖上的波妞','Ponyo',2008,'久石讓','Ponyo on the Cliff by the Sea','A','金魚愛上小男孩和火腿，引發海嘯。'],
+[785256925,'風起','The Wind Rises',2013,'久石讓','A Journey','A','近視的男孩不能開飛機，改去設計飛機。'],
+[1485854963,'送行者：禮儀師的樂章','Departures',2008,'久石讓','Departures','D','大提琴手失業，應徵了一間以為是旅行社的公司。'],
+[1717021911,'蒼鷺與少年','The Boy and the Heron',2023,'久石讓','Ask me why','AS','一隻講話很煩的鳥，帶少年去找媽媽。'],
+[1434005923,'你的名字。','Your Name',2016,'RADWIMPS','Katawaredoki','AS','兩個高中生交換身體，忘了先問最重要的資訊。'],
+[1651284059,'鈴芽之旅','Suzume',2022,'RADWIMPS','Suzume','AS','女高中生全日本到處關門，同行的是一張椅子。'],
+[1792131264,'情書','Love Letter',1995,'REMEDIOS','A Winter Story','D','寫信給過世的未婚夫，居然收到回信。'],
+[1035012028,'臥虎藏龍','Crouching Tiger, Hidden Dragon',2000,'譚盾','The Eternal Vow','XD','大俠想退休，劍被偷了，大家在竹子上講道理。'],
+[261742855,'英雄','Hero',2002,'譚盾','Overture','X','刺客跟秦王講故事，每講一版就換一種顏色。'],
+[193661790,'十面埋伏','House of Flying Daggers',2004,'梅林茂','Lovers','XD','捕快假裝救人，結果大家都在假裝。'],
+[1443092517,'斷背山','Brokeback Mountain',2005,'Gustavo Santaolalla','The Wings','D','兩個牛仔上山放羊，之後每年都約去釣魚但沒釣魚。'],
+[1440723617,'美女與野獸','Beauty and the Beast',1991,'Alan Menken','Prologue','A','愛看書的女生住進古堡，家具都會講話。'],
+[1474695074,'阿拉丁','Aladdin',1992,'Alan Menken','A Whole New World','A','小偷撿到一盞燈，謊稱自己是王子。'],
+[1440618294,'冰雪奇緣','Frozen',2013,'Christophe Beck','Vuelie','A','姊姊情緒控管不好，全國提早入冬。'],
+[1394238694,'2001太空漫遊','2001: A Space Odyssey',1968,'Richard Strauss','Also sprach Zarathustra','S','從猴子演到太空，公司的 AI 拒絕開門。'],
+[1535496635,'鬼店','The Shining',1980,'Wendy Carlos','Main Title','T','作家接了冬天顧飯店的工作，稿子只寫了一句話。'],
+[1207487460,'逃出絕命鎮','Get Out',2017,'Michael Abels','Sikiliza Kwa Wahenga','T','第一次去見女友爸媽，全家都太熱情了。'],
+[1307155539,'奪魂鋸','Saw',2004,'Charlie Clouser','Hello Zepp','T','兩個陌生人在廁所醒來，房間中間還躺了一個。'],
+[1443754981,'追殺比爾','Kill Bill',2003,'布袋寅泰','Battle Without Honor or Humanity','X','新娘昏迷四年醒來，手上有一張名單。'],
+[1445300732,'猜火車','Trainspotting',1996,'Underworld','Born Slippy','D','愛丁堡一群朋友，其中一個決定選擇人生。'],
+[1442912361,'王牌冤家','Eternal Sunshine of the Spotless Mind',2004,'Jon Brion','Theme','DS','分手後去診所刪記憶，刪到一半反悔。'],
+[1553022059,'雲端情人','Her',2013,'Arcade Fire','Song on the Beach','DS','男子跟作業系統交往，對方同時還在跟幾百人交往。'],
+[724561744,'鋼琴師和她的情人','The Piano',1993,'Michael Nyman','The Heart Asks Pleasure First','D','不說話的女子嫁到紐西蘭，樂器被丟在海灘上。'],
+[1889870260,'穆荷蘭大道','Mulholland Drive',2001,'Angelo Badalamenti','Mulholland Drive','T','新人演員幫失憶女子找身分，觀眾看完也想找。'],
+[1127014316,'魔鬼剋星','Ghostbusters',1984,'Ray Parker Jr.','Ghostbusters','SX','三個教授被學校開除，創業做另類除蟲。'],
+[1500836597,'機器戰警','RoboCop',1987,'Basil Poledouris','Main Title','SX','殉職警察被公司回收再利用，還保留一點記憶。'],
+[1440838386,'王者之劍','Conan the Barbarian',1982,'Basil Poledouris','Anvil of Crom','X','從小推磨推到大的男子，練出一身肌肉去報仇。']
 ].map(([id,zh,en,year,by,track,tag,clue])=>({id,zh,en,year,by,track,tag,clue}));
+/* 比較冷門的片：一般觀眾難度、闖關前三關和今日場次不會出 */
+const RARE=new Set('教會|火戰車|俘虜|末代皇帝|噩夢輓歌|模仿遊戲|三個傻瓜|霸王別姬|雨人|戀愛沒有假期|絕地任務|赤色風暴|第三類接觸|虎克船長|藝伎回憶錄|航站情緣|林肯|戰馬|丁丁歷險記|美麗境界|蒙面俠蘇洛|阿波羅13|特洛伊：木馬屠城|異形2|真愛一世情|鬼馬小精靈|北極特快車|終極戰士|浩劫重生|大智若魚|陰間大法師|心靈捕手|星際爭霸戰|美國心玫瑰情|班傑明的奇幻旅程|王者之聲：宣戰時刻|水底情深|超級狐狸先生|犬之島|科學怪人（2025）|她們|罪人|金牌拳手|登月先鋒|巴比倫|控制|沉默的羔羊|雨果的冒險|靈異第六感|金剛|陰森林|絕地救援|神鬼認證|四海兄弟|鐵面無私|八惡人|迷魂記|北西北|計程車司機|遠離非洲|似曾相識|春風化雨|第六感生死戀|異形|花木蘭|魔鬼總動員|豪勇七蛟龍|梅岡城故事|大地英豪|頂尖對決|黑天鵝|贖罪|愛的萬物論|異星入境|怒火邊界|月光下的藍色男孩|瘋狂麥斯：憤怒道|媽的多重宇宙|荒野機器人|秘密會議|西線無戰事|粗獷派建築師|哈姆奈特|一戰再戰|霓裳魅影|風起|送行者：禮儀師的樂章|蒼鷺與少年|英雄|十面埋伏|斷背山|美女與野獸|鬼店|逃出絕命鎮|猜火車|王牌冤家|雲端情人|穆荷蘭大道|機器戰警|王者之劍|銀翼殺手2049|蝙蝠俠對超人：正義曙光|珍珠港'.split('|'));
 
 const MODES=[
  {k:'ten',n:'十題快打',d:'10 首，答越快分越高'},
@@ -235,7 +400,11 @@ const MODES=[
  {k:'day',n:'今日場次',d:'每天 5 首，大家同一份考卷'},
  {k:'vs',n:'好友對戰',d:'你先打 10 首，再傳戰帖給朋友比高下'},
  {k:'party',n:'客廳派對',d:'2 到 4 隊搶答，適合投到電視'}];
-const CATS=[['all','全部'],['A','動畫'],['S','科幻奇幻'],['X','動作冒險'],['D','劇情愛情'],['T','驚悚犯罪'],['old','1990 年以前']];
+const inCat=(f,c)=>c==='all'||(c[0]==='@'?f.by.includes(c.slice(1)):c[0]==='#'?(c==='#0'?f.year<1970:f.year>=+c.slice(1)&&f.year<+c.slice(1)+10):f.tag.includes(c));
+const CATS={kind:['依類型',[['all','全部'],['A','動畫'],['S','科幻奇幻'],['X','動作冒險'],['D','劇情愛情'],['T','驚悚犯罪']]],
+ era:['依年代',[['#2020','2020 年後'],['#2010','2010 年代'],['#2000','2000 年代'],['#1990','90 年代'],['#1980','80 年代'],['#1970','70 年代'],['#0','更早']]],
+ who:['依配樂家',[...new Set(F.map(f=>f.by))].map(b=>['@'+b,b]).filter(([k])=>F.filter(f=>inCat(f,k)).length>=8).sort((a,b)=>F.filter(f=>inCat(f,b[0])).length-F.filter(f=>inCat(f,a[0])).length)]};
+const catOk=c=>typeof c==='string'&&Object.values(CATS).some(g=>g[1].some(x=>x[0]===c));
 const LEVELS=[
  {n:'一般觀眾',len:8,opts:4,x:1,limit:25},
  {n:'影迷',len:5,opts:6,x:1.2,limit:25},
@@ -247,7 +416,7 @@ const STAGES=[['早場',8,4,30,1800],['午場',6,4,30,2200],['晚場',5,4,25,260
 const EVENTS={gold:['首映場：這題分數兩倍',2],fast:['快轉題：片段只有一半，分數 1.5 倍',1.5],egg:['彩蛋題：答對送一個道具',1]};
 const ITEM={cut:'刪一半',add:'免費加長',swap:'換一首'};
 /* 打字作答可以接受的其他叫法 */
-const ALIAS={'E.T. 外星人':'ET,外星人','印第安納瓊斯系列：法櫃奇兵':'印第安納瓊斯,瓊斯','魔戒首部曲：魔戒現身':'魔戒,指環王','梅爾吉勃遜之英雄本色':'英雄本色','007 系列':'007,詹姆士龐德,龐德,詹姆斯龐德','歡迎來到布達佩斯大飯店':'布達佩斯大飯店,布達佩斯','魔鬼終結者2：審判日':'魔鬼終結者,終結者','艾蜜莉的異想世界':'艾蜜莉','星際大戰':'星戰','神隱少女':'千與千尋','全面啟動':'盜夢空間','黑色追緝令':'低俗小說','霍爾的移動城堡':'霍爾','復仇者聯盟':'復聯','黑暗騎士':'蝙蝠俠','小鬼當家':'寶貝當家','馴龍高手':'馴龍記','沙丘':'沙丘第一部'};
+const ALIAS={'E.T. 外星人':'ET,外星人','印第安納瓊斯系列：法櫃奇兵':'印第安納瓊斯,瓊斯','魔戒首部曲：魔戒現身':'魔戒,指環王','梅爾吉勃遜之英雄本色':'英雄本色','007 系列':'007,詹姆士龐德,龐德,詹姆斯龐德','歡迎來到布達佩斯大飯店':'布達佩斯大飯店,布達佩斯','魔鬼終結者2：審判日':'魔鬼終結者,終結者','艾蜜莉的異想世界':'艾蜜莉','星際大戰':'星戰','神隱少女':'千與千尋','全面啟動':'盜夢空間','黑色追緝令':'低俗小說','霍爾的移動城堡':'霍爾','復仇者聯盟':'復聯','黑暗騎士':'蝙蝠俠','小鬼當家':'寶貝當家','馴龍高手':'馴龍記','沙丘':'沙丘第一部','蝙蝠俠（2022）':'蝙蝠俠','科學怪人（2025）':'科學怪人','刺激1995':'肖申克的救贖,月黑高飛','終極追殺令':'這個殺手不太冷,Leon','忠犬小八':'忠犬八公的故事,八公','海上鋼琴師':'1900','動物方城市':'瘋狂動物城','三個傻瓜':'三傻大鬧寶萊塢','瓦力':'機器人總動員','可可夜總會':'尋夢環遊記','逆轉人生':'觸不可及','敦克爾克大行動':'敦克爾克','超人：鋼鐵英雄':'鋼鐵英雄','F1 電影':'F1','浩劫重生':'荒島餘生','飢餓遊戲':'饑餓遊戲','金牌拳手':'奎迪','進擊的鼓手':'爆裂鼓手','控制':'消失的愛人','她們':'小婦人','王者之聲：宣戰時刻':'國王的演講','火線追緝令':'七宗罪','雨果的冒險':'雨果','怪獸與牠們的產地':'怪獸產地','納尼亞傳奇':'納尼亞','絕地救援':'火星救援','老男孩':'原罪犯','媽的多重宇宙':'媽的','你的名字。':'你的名字','送行者：禮儀師的樂章':'送行者,禮儀師的樂章','雷神索爾3：諸神黃昏':'雷神索爾,諸神黃昏,雷神3','蜘蛛人：穿越新宇宙':'蜘蛛人','2001太空漫遊':'太空漫遊','28天毀滅倒數':'28天','異星入境':'降臨','羊男的迷宮':'潘神的迷宮','雲端情人':'她','終極警探':'虎膽龍威','戰地琴人':'鋼琴家','魔戒首部曲':'魔戒','超級狐狸先生':'狐狸先生','特洛伊：木馬屠城':'特洛伊','蒙面俠蘇洛':'蘇洛'};
 
 /* ── 小工具 ── */
 const $=id=>document.getElementById(id);
@@ -257,7 +426,7 @@ const save=(k,v)=>{try{localStorage.setItem('seen:'+k,JSON.stringify(v))}catch{}
 const rng=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuffle=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());
-const pool=c=>F.filter(f=>c==='all'||(c==='old'?f.year<1990:f.tag.includes(c)));
+const pool=(c,easy)=>{const a=F.filter(f=>inCat(f,c)),b=easy?a.filter(f=>!RARE.has(f.zh)):a;return b.length>=10?b:a};
 
 /* ── 音源：Apple Music 用 id 一次查完整份題庫；缺的那首就換題 ── */
 let jn=0;
@@ -268,9 +437,9 @@ const jsonp=(url,ms=7000)=>new Promise((ok,no)=>{
   window[cb]=d=>done(ok,d);s.onerror=()=>done(no,Error('network'));
   s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.append(s)});
 const songs=new Map();let asking=null;
-const lookup=()=>asking??=jsonp('https://itunes.apple.com/lookup?country=TW&id='+F.map(f=>f.id).join(','),12000)
-  .then(d=>d.results.forEach(x=>x.previewUrl&&songs.set(x.trackId,{url:x.previewUrl,img:x.artworkUrl100?.replace('100x100','300x300'),link:x.trackViewUrl})))
-  .catch(()=>{}).finally(()=>{asking=null});
+const lookup=()=>asking??=Promise.all([0,1,2,3].map(k=>F.filter((_,i)=>i%4===k).map(f=>f.id)).map(ids=>jsonp('https://itunes.apple.com/lookup?country=TW&id='+ids.join(','),12000)
+  .then(d=>d.results.forEach(x=>x.previewUrl&&songs.set(x.trackId,{url:x.previewUrl,img:x.artworkUrl100?.replace('100x100','300x300'),link:x.trackViewUrl}))).catch(()=>{})))
+  .finally(()=>{asking=null});
 async function source(f){if(!songs.has(f.id))await lookup();return songs.get(f.id)||null}
 
 /* ── 音效 ── */
@@ -301,10 +470,14 @@ const radio=(box,items,key,cls)=>{
   $(box).innerHTML=items.map(([v,h])=>`<button role="radio" class="${cls}" data-v="${v}" aria-checked="${String(set[key])===String(v)}">${h}</button>`).join('');
   $(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;set[key]=typeof set[key]==='number'?+b.dataset.v:b.dataset.v;save('set',set);home()}};
 function home(){
-  stopAll();show('home');$('mini').innerHTML=disc('play');
+  stopAll();show('home');$('total').textContent=F.length;$('mini').innerHTML=disc('play');
   const dl=load('day',null),best=load('best',{});
   radio('modes',MODES.map(m=>[m.k,`<b>${m.n}</b><span>${m.k==='day'&&dl?.d===today()?`今天已考完：${dl.score} 分`:m.d}${m.k==='stage'?(load('stage',0)?`．已過 ${load('stage',0)} 關`:''):best[m.k]?`．最高 ${best[m.k]}`:''}</span>`]),'mode','opt');
-  radio('cats',CATS.map(([k,n])=>[k,`${n} ${pool(k).length}`]),'cat','');
+  if(!catOk(set.cat))set.cat='all';
+  const tab=set.tab||(set.tab=Object.keys(CATS).find(k=>CATS[k][1].some(x=>x[0]===set.cat)));
+  $('tabs').innerHTML=Object.entries(CATS).map(([k,[n]])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('');
+  $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;set.tab=b.dataset.t;if(!CATS[set.tab][1].some(x=>x[0]===set.cat))set.cat=CATS[set.tab][1][0][0];save('set',set);home()};
+  radio('cats',CATS[tab][1].map(([k,n])=>[k,`${esc(n)} ${pool(k).length}`]),'cat','');
   radio('levels',LEVELS.map((l,i)=>[i,l.n]),'lv','');
   radio('teams',[2,3,4].map(n=>[n,n+' 隊']),'teams','');$('tbox').hidden=set.mode!=='party';
   const day=set.mode==='day',st=set.mode==='stage',done=load('stage',0);
@@ -314,7 +487,7 @@ function home(){
   radio('answers',[['pick','選片名'],['type','自己打片名（1.6 倍）']],'ans','');
   const typed=set.ans==='type'&&['ten','life','stage'].includes(set.mode),l=st?STAGES[set.stage-1]:LEVELS[day?1:set.lv];
   $('lbox').hidden=st;$('sbox').hidden=!st;$('abox').hidden=!['ten','life','stage'].includes(set.mode);
-  for(const b of['cats','levels'])for(const x of $(b).children)x.disabled=day;
+  for(const b of['cats','tabs','levels'])for(const x of $(b).children)x.disabled=day;
   $('setup').textContent=day?'今日場次固定：全部片單、影迷難度，沒有道具。':
     `先聽 ${l.len} 秒${set.mode==='party'?'，不給選項，用喊的。':`，${typed?'自己打片名':l.opts+' 選 1'}，限時 ${l.limit} 秒。`}${st?`目標 ${l.goal} 分。`:set.mode!=='party'&&l.x>1?`分數 ${l.x} 倍。`:''}`;
   $('start').textContent=day&&dl?.d===today()?'看今天的成績':'開演'}
@@ -330,11 +503,14 @@ $('start').onclick=()=>{
   stopAll();
   const seed=day?[...today()].reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)|0,7):Math.random()*2**31|0;
   const recent=day?[]:load('recent',[]),li=day?1:set.lv,extra=EXTRA.includes(set.mode);
-  let deck=shuffle(pool(day?'all':set.cat),rng(seed));
+  const cat=day?'all':set.cat;
+  let deck=shuffle(pool(cat,day||set.mode==='stage'?day||set.stage<4:li===0),rng(seed));
   deck=[...deck.filter(f=>!recent.includes(f.id)),...deck.filter(f=>recent.includes(f.id))];
-  g={mode:set.mode,seed,li,rivals:[],deck,lv:LEVELS[li],total:{ten:10,vs:10,day:5,life:Infinity,party:10,stage:5}[set.mode],n:0,score:0,streak:0,lives:3,right:0,
+  if(set.mode==='vs'&&deck.length<10)deck.push(...shuffle(F.filter(f=>!deck.includes(f)),rng(seed+1))); // 戰帖一定要 10 首
+  g={mode:set.mode,seed,li,cat,rivals:[],deck,lv:LEVELS[li],total:{ten:10,vs:10,day:5,life:Infinity,party:10,stage:5}[set.mode],n:0,score:0,streak:0,lives:3,right:0,
      items:extra?{cut:1,add:1,swap:1}:null,typed:extra&&set.ans==='type',log:[],fails:0,teams:Array.from({length:set.teams},()=>0)};
   if(set.mode==='stage'){g.stage=set.stage;g.base=0;g.passed=0;g.lv=STAGES[g.stage-1]}
+  if(g.total===10)g.total=Math.min(10,g.deck.length);
   show('game');next()};
 $('quit').onclick=home;
 $('mute').onclick=()=>{$('mutetip').hidden=!$('mutetip').hidden};
@@ -360,7 +536,7 @@ async function next(auto){
   if(g.mode==='life')len=Math.max(1,Math.round(len*Math.pow(.8,g.right/5|0)*2)/2);
   if(ev==='fast')len=Math.max(1,len/2);
   // 錯的選項：難度越高，越多同一位配樂家；其餘挑同類型的片
-  const rest=shuffle(F.filter(x=>x!==f),r),hard=g.lv.opts>4?rest.filter(x=>x.by===f.by).slice(0,g.lv.opts>6?3:1):[];
+  const rest=shuffle(F.filter(x=>x!==f&&(!RARE.has(x.zh)||g.lv.opts>4)),r),hard=g.cat?.[0]==='@'?rest.filter(x=>x.by===f.by).slice(0,g.lv.opts-1):g.lv.opts>4?rest.filter(x=>x.by===f.by).slice(0,g.lv.opts>6?3:1):[];
   const near=rest.filter(x=>!hard.includes(x)&&[...x.tag].some(t=>f.tag.includes(t))),far=rest.filter(x=>!hard.includes(x)&&!near.includes(x));
   q={f,src,len,r,at,ev,mult:g.lv.x*(ev?EVENTS[ev][1]:1)*(g.typed?1.6:1),limit:g.lv.limit,left:g.lv.limit,began:0,done:false,playing:false,
      opts:shuffle([f,...hard,...near,...far].slice(0,g.lv.opts),r)};
@@ -453,7 +629,7 @@ function answer(i){
   reveal(ok,ok?`答對，${sec.toFixed(1)} 秒 +${pts}${gift?'．'+gift:''}`:i==null?(g.typed&&q.left?'下次一定':'時間到'):'不是這部')}
 
 function reveal(ok,say){
-  const f=q.f,s=q.src,team=g.mode==='party',last=over(),ask=ok&&!team;
+  const f=q.f,s=q.src,team=g.mode==='party',last=over(),ask=ok&&!team&&g.cat?.[0]!=='@';
   $('leader').innerHTML=cover(s.img,ok);$('leader').disabled=true;$('clue').hidden=true;tools();head();
   if(au.paused||au.ended){if(au.ended)au.currentTime=0;au.play().catch(()=>{})}
   $('status').innerHTML=`<span class="${ok?'up':'down'}">${esc(say)}</span><strong>${esc(f.zh)}</strong><span>${esc(f.en)}．${f.year}．${esc(f.track)}</span>
@@ -492,7 +668,7 @@ function stageEnd(){
     <div class="start"><button class="go" id="on">繼續看下去</button></div><button id="stop" style="width:100%">今天先到這</button>`;
   $('stop').onclick=()=>finish();
   $('on').onclick=()=>{g.stage++;g.lv=nx;g.base=g.score;g.n=0;
-    if(g.deck.length<8){const used=g.deck.map(f=>f.id);g.deck.push(...shuffle(pool(set.cat).filter(f=>!used.includes(f.id))))}
+    if(g.deck.length<8){const used=g.deck.map(f=>f.id);g.deck.push(...shuffle(pool(g.cat,g.stage<4).filter(f=>!used.includes(f.id))))}
     show('game');next(true)}}
 
 /* ── 結果 ── */
@@ -501,8 +677,8 @@ function finish(old){
   let d=old;
   if(!d){
     const ok=g.log.filter(x=>x.ok).length;
-    d={mode:g.mode,seed:g.seed,li:g.li,rivals:g.rivals,cat:set.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,stage:g.stage,passed:g.passed,d:today()};
-    if(g.mode!=='day'&&!g.rivals.length)save('recent',[...new Set([...g.log.map(x=>x.id),...load('recent',[])])].slice(0,Math.min(30,pool(set.cat).length>>1)));
+    d={mode:g.mode,seed:g.seed,li:g.li,rivals:g.rivals,cat:g.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,stage:g.stage,passed:g.passed,d:today()};
+    if(g.mode!=='day'&&!g.rivals.length)save('recent',[...new Set([...g.log.map(x=>x.id),...load('recent',[])])].slice(0,Math.min(100,pool(g.cat).length>>1)));
     if(g.mode==='day')save('day',d);
     if(g.mode==='vs')keep(d);
     if(g.mode!=='party'){const b=load('best',{});d.rec=g.score>(b[g.mode]||0);if(d.rec)save('best',{...b,[g.mode]:g.score})}}
@@ -569,14 +745,14 @@ function unpack(t){try{
   if(d.length!==10||new Set(d).size!==10||films.includes(undefined)||!LEVELS[o.l]||!Number.isInteger(o.s))return null;
   const p=o.p.slice(0,20).map(([n,...v])=>{const pts=d.map((_,i)=>Math.max(0,Math.min(9999,v[i]|0)));
     return{n:String(n).slice(0,10)||'無名氏',s:pts.reduce((a,b)=>a+b,0),log:Object.fromEntries(d.map((id,i)=>[id,pts[i]]))}});
-  return p.length?{s:o.s,l:o.l,d,films,p}:null}catch{return null}}
+  return p.length?{s:o.s,l:o.l,c:catOk(o.c)?o.c:'all',d,films,p}:null}catch{return null}}
 const keep=d=>{const all=load('duels',{});all[d.seed]=d;const k=Object.keys(all);if(k.length>20)delete all[k.find(x=>x!==String(d.seed))];save('duels',all)};
 const board=d=>`<h2>戰績</h2><ol class="board">${[...(d.rivals||[]),{n:load('nick','')||'你',s:d.score,me:1}].sort((a,b)=>b.s-a.s).map((p,i)=>`<li class="${p.me?'me':''}"><span>${i+1}</span><span>${esc(p.n)}${p.me&&load('nick','')?'（你）':''}</span><span>${p.s}</span></li>`).join('')}</ol>`;
 function wire(d){
   const link=()=>{const n=$('nick').value.trim();if(!n){$('dmsg').textContent='先寫個名字，不然朋友不知道輸給誰。';$('nick').focus();return null}
     save('nick',n);if(d.rivals?.length)$('board').innerHTML=board(d);
     const ids=d.log.map(x=>x.id);
-    return SITE+'#vs='+pack({s:d.seed,l:d.li,d:ids,p:[...(d.rivals||[]).slice(-19).map(p=>[p.n,...ids.map(i=>p.log[i]||0)]),[n,...d.log.map(x=>x.pts)]]})};
+    return SITE+'#vs='+pack({s:d.seed,l:d.li,c:d.cat,d:ids,p:[...(d.rivals||[]).slice(-19).map(p=>[p.n,...ids.map(i=>p.log[i]||0)]),[n,...d.log.map(x=>x.pts)]]})};
   const copy=async u=>{try{await navigator.clipboard.writeText(u);$('dmsg').textContent='已複製，貼給朋友就行。'}
     catch{$('nick').value=u;$('nick').removeAttribute('maxlength');$('nick').select();$('dmsg').textContent='瀏覽器不給複製，請手動複製上面這串。'}};
   $('copy').onclick=()=>{const u=link();if(u)copy(u)};
@@ -596,7 +772,7 @@ function invite(){
     <div class="start"><button class="go" id="accept">應戰</button></div><button id="back" style="width:100%">先不要</button>`;
   $('back').onclick=leave;
   $('accept').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);stopAll();
-    g={mode:'vs',seed:c.s,li:c.l,rivals,deck:[...c.films],lv:LEVELS[c.l],total:10,n:0,score:0,streak:0,lives:3,right:0,items:null,log:[],fails:0,teams:[]};
+    g={mode:'vs',seed:c.s,li:c.l,cat:c.c,rivals,deck:[...c.films],lv:LEVELS[c.l],total:10,n:0,score:0,streak:0,lives:3,right:0,items:null,log:[],fails:0,teams:[]};
     show('game');next()}}
 const leave=()=>{history.replaceState(null,'',location.pathname+location.search);home()};
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#vs='))invite()});
