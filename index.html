@@ -39,6 +39,7 @@ a{color:inherit}
 .opt[aria-checked=true]{background:var(--ink);color:var(--pale)}.opt[aria-checked=true] span{color:#c9c3b4}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{background:var(--pale);border-color:transparent;min-height:44px;padding:6px 14px}
+.chips button:disabled{opacity:.4}
 .chips button[aria-checked=true]{background:var(--ink);color:var(--pale)}
 .start{margin:24px 0 14px}
 
@@ -48,28 +49,37 @@ a{color:inherit}
 #score{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
 .time{height:6px;background:var(--pale);margin:10px 0 12px}
 .time i{display:block;height:100%;width:100%;background:var(--red)}
-#leader{display:block;margin:0 auto;padding:0;border:0;border-radius:50%;width:min(56vw,250px)}
+#leader{display:block;margin:0 auto;padding:0;border:0;border-radius:50%;width:min(52vw,226px)}
 #leader svg,.mini svg{display:block;width:100%}
 #leader:disabled{opacity:1}
-#status{text-align:center;font-weight:700;margin:8px 0 12px;min-height:25px}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.tools button{padding:6px 4px;line-height:1.25;font-weight:700;font-size:15px}
-.tools small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.sum{text-align:right;line-height:1.1}.sum small{display:block;font-size:13px;color:var(--red);min-height:15px}
+#event{text-align:center;font-weight:900;background:var(--red);color:#fff;padding:5px 12px;border-radius:4px;margin:0 0 10px;animation:drop .35s}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+#status{text-align:center;margin:8px 0 10px;min-height:26px;font-weight:700}
+#status strong{display:block;font-size:22px;font-weight:900;line-height:1.3}
+#status span{display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.45}
+#status .up{color:var(--ok);font-weight:700}#status .down{color:var(--red);font-weight:700}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tools button{padding:5px 4px;line-height:1.25;font-weight:700;font-size:15px}
+.tools small{font-weight:400;font-size:13px;color:var(--soft)}
+#paid small{display:block}
+#items{grid-template-columns:repeat(3,1fr);margin:10px 0 0}#items button{min-height:44px;border-width:1px}
 #clue{background:var(--pale);padding:10px 14px;margin-bottom:10px;border-radius:4px}
 #choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#choices button{background:var(--pale);border-color:var(--pale);font-weight:700;min-height:58px;line-height:1.3}
+#choices button{background:var(--pale);border-color:var(--pale);font-weight:700;min-height:56px;line-height:1.3}
 #choices .right{background:var(--ok)!important;border-color:var(--ok);color:#fff;opacity:1}
 #choices .wrong{background:var(--red)!important;border-color:var(--red);color:#fff;opacity:1}
-#reveal{margin-top:14px}
-.card{display:grid;grid-template-columns:104px 1fr;gap:14px;background:var(--ink);color:var(--pale);padding:14px;border-radius:4px}
-.card img{width:104px;height:104px;object-fit:cover;background:#39362f;display:block}
-.card strong{display:block;font-size:21px;line-height:1.25;font-weight:900}
-.card span{display:block;font-size:14px;color:#c9c3b4}
+#choices .cut{visibility:hidden}
+#choices form{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:8px}
+#choices input{font:inherit;min-height:56px;padding:8px 14px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+#choices .send{background:var(--ink);color:var(--pale)}#choices .giveup{grid-column:1/-1;min-height:44px}
+#reveal{margin-top:10px}
 .bonus{margin:12px 0}.bonus p{font-weight:700;margin-bottom:6px}
 .bonus .list{grid-template-columns:repeat(3,1fr)}
 .bonus button{padding:6px;font-size:14px;line-height:1.25}
 .bonus .right{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.bonus .wrong{background:var(--red);border-color:var(--red);color:#fff;opacity:1}
-#reveal .go{margin-top:12px}
+#reveal .go{margin-top:10px;position:sticky;bottom:10px}
+.help{text-align:center;margin-top:16px}.help button{border:0;min-height:44px;text-decoration:underline;font-size:14px;color:var(--soft)}
 .teams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .teams button{font-weight:700;background:var(--pale)}
 .tally{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-weight:700}
@@ -88,7 +98,9 @@ a{color:inherit}
 .big{font-size:clamp(60px,20vw,104px);font-weight:900;line-height:1;margin:6px 0;font-variant-numeric:tabular-nums}
 .rank{font-size:25px;font-weight:900;color:var(--red);line-height:1.3;margin-bottom:6px}
 .log{list-style:none;margin:18px 0;padding:0}
-.log li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:8px 0;border-top:1px solid #a8a294}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stats div{background:var(--pale);border-radius:4px;padding:10px 6px;text-align:center;font-size:14px;color:var(--soft)}.stats b{display:block;font-size:24px;font-weight:900;color:var(--ink);line-height:1.2}
+.log img{width:48px;height:48px;object-fit:cover;background:var(--pale);display:block}.log .re{min-width:48px;padding:0;border-width:1px}.log .no{color:var(--red)}
+.log li{display:grid;grid-template-columns:48px 1fr auto 48px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #a8a294}
 .log small{display:block;color:var(--soft);font-size:14px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 </style>
@@ -104,7 +116,9 @@ a{color:inherit}
   <p>聽幾秒電影配樂，猜是哪部片。嘴上說看過的，耳朵要能證明。</p>
   <h2>玩法</h2><div class="list" id="modes" role="radiogroup" aria-label="玩法"></div>
   <h2>片單</h2><div class="chips" id="cats" role="radiogroup" aria-label="片單"></div>
-  <h2>難度</h2><div class="chips" id="levels" role="radiogroup" aria-label="難度"></div>
+  <div id="lbox"><h2>難度</h2><div class="chips" id="levels" role="radiogroup" aria-label="難度"></div></div>
+  <div id="sbox"><h2>從第幾關開始</h2><div class="chips" id="stages" role="radiogroup" aria-label="關卡"></div></div>
+  <div id="abox"><h2>作答方式</h2><div class="chips" id="answers" role="radiogroup" aria-label="作答方式"></div></div>
   <div id="tbox"><h2>隊數</h2><div class="chips" id="teams" role="radiogroup" aria-label="隊數"></div></div>
   <p class="note" id="setup" style="margin-top:8px"></p>
   <div class="start"><button class="go" id="start">開演</button></div>
@@ -112,18 +126,22 @@ a{color:inherit}
 </section>
 
 <section id="game" hidden>
-  <div class="bar"><button id="quit" aria-label="離開這一局">離開</button><span id="count"></span><span id="score">0</span></div>
+  <div class="bar"><button id="quit" aria-label="離開這一局">離開</button><span id="count"></span><div class="sum"><span id="score">0</span><small id="combo"></small></div></div>
   <div class="time"><i id="time"></i></div>
+  <p id="event" hidden></p>
   <button id="leader" aria-label="播放片段"></button>
-  <p id="status" role="status"></p>
-  <div class="tools">
-    <button id="longer">聽長一點<small>分數打 7 折</small></button>
-    <button id="hint">偷看劇情<small>分數打 6 折</small></button>
-    <button id="swap">換一首<small id="swaps"></small></button>
+  <div id="status" role="status"></div>
+  <div class="tools" id="paid">
+    <button id="longer">聽長一點<small>這題分數打 7 折</small></button>
+    <button id="hint">偷看劇情<small>這題分數打 6 折</small></button>
   </div>
   <p id="clue" hidden></p>
   <div id="choices"></div>
+  <div class="tools" id="items">
+    <button data-i="cut">刪一半 <small></small></button><button data-i="add">免費加長 <small></small></button><button data-i="swap">換一首 <small></small></button>
+  </div>
   <div id="reveal"></div>
+  <div class="help"><button id="mute">沒聲音？</button><p class="note" id="mutetip" hidden>先確認媒體音量有開、沒有連到別的藍牙耳機。從 LINE、Threads 或 Instagram 點進來的話，請改用 Safari 或 Chrome 開啟。</p></div>
 </section>
 
 <section id="end" hidden></section>
@@ -212,16 +230,24 @@ const F = [
 
 const MODES=[
  {k:'ten',n:'十題快打',d:'10 首，答越快分越高'},
- {k:'life',n:'撐到最後',d:'3 條命，片段越來越短'},
+ {k:'life',n:'撐到最後',d:'3 條命，答對 5 首片段就縮短，答對 10 首補一條命'},
+ {k:'stage',n:'一路看到片尾',d:'10 關，每關 5 首，分數達標才能進下一關'},
  {k:'day',n:'今日場次',d:'每天 5 首，大家同一份考卷'},
  {k:'vs',n:'好友對戰',d:'你先打 10 首，再傳戰帖給朋友比高下'},
  {k:'party',n:'客廳派對',d:'2 到 4 隊搶答，適合投到電視'}];
 const CATS=[['all','全部'],['A','動畫'],['S','科幻奇幻'],['X','動作冒險'],['D','劇情愛情'],['T','驚悚犯罪'],['old','1990 年以前']];
 const LEVELS=[
- {n:'一般觀眾',len:10,opts:4},
- {n:'影迷',len:5,opts:6},
- {n:'影評人',len:2,opts:8}];
-const LIMIT=25;
+ {n:'一般觀眾',len:8,opts:4,x:1,limit:25},
+ {n:'影迷',len:5,opts:6,x:1.2,limit:25},
+ {n:'影評人',len:2,opts:8,x:1.5,limit:20}];
+/* 關卡：[名字, 片段秒數, 選項數, 限時, 目標分數] */
+const STAGES=[['早場',8,4,30,1800],['午場',6,4,30,2200],['晚場',5,4,25,2600],['午夜場',5,6,25,2800],['首映會',4,6,25,3000],
+ ['試片室',4,6,20,3200],['影展',3,6,20,3400],['評審團',3,8,20,3600],['剪接室',2,8,15,3800],['放映師',1.5,8,15,4000]]
+ .map(([n,len,opts,limit,goal])=>({n,len,opts,limit,goal,x:1}));
+const EVENTS={gold:['首映場：這題分數兩倍',2],fast:['快轉題：片段只有一半，分數 1.5 倍',1.5],egg:['彩蛋題：答對送一個道具',1]};
+const ITEM={cut:'刪一半',add:'免費加長',swap:'換一首'};
+/* 打字作答可以接受的其他叫法 */
+const ALIAS={'E.T. 外星人':'ET,外星人','印第安納瓊斯系列：法櫃奇兵':'印第安納瓊斯,瓊斯','魔戒首部曲：魔戒現身':'魔戒,指環王','梅爾吉勃遜之英雄本色':'英雄本色','007 系列':'007,詹姆士龐德,龐德,詹姆斯龐德','歡迎來到布達佩斯大飯店':'布達佩斯大飯店,布達佩斯','魔鬼終結者2：審判日':'魔鬼終結者,終結者','艾蜜莉的異想世界':'艾蜜莉','星際大戰':'星戰','神隱少女':'千與千尋','全面啟動':'盜夢空間','黑色追緝令':'低俗小說','霍爾的移動城堡':'霍爾','復仇者聯盟':'復聯','黑暗騎士':'蝙蝠俠','小鬼當家':'寶貝當家','馴龍高手':'馴龍記','沙丘':'沙丘第一部'};
 
 /* ── 小工具 ── */
 const $=id=>document.getElementById(id);
@@ -263,8 +289,13 @@ const disc=(txt,p=0)=>{
   ${p>0&&p<1?`<path d="M100 100L${x.toFixed(2)} ${y.toFixed(2)}" stroke="#c9281a" stroke-width="4"/>`:''}
   ${txt==='play'?'<path d="M78 58V142L148 100Z" fill="#c9281a"/>':`<text x="100" y="105" text-anchor="middle" dominant-baseline="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="${txt.length>2?40:88}" fill="#191816">${txt}</text>`}</svg>`};
 
+const cover=(url,ok)=>`<svg viewBox="0 0 200 200"><defs><clipPath id="cp"><circle cx="100" cy="100" r="86"/></clipPath></defs>
+  <circle cx="100" cy="100" r="98" fill="#ebe7dc"/><circle cx="100" cy="100" r="86" fill="#191816"/>
+  ${url?`<image href="${esc(url)}" x="14" y="14" width="172" height="172" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp)"/>`:''}
+  <circle cx="100" cy="100" r="92" fill="none" stroke="${ok?'#1d6a45':'#c9281a'}" stroke-width="10"/></svg>`;
+
 /* ── 首頁 ── */
-const set={mode:'ten',cat:'all',lv:1,teams:2,...load('set',{})};
+const set={mode:'ten',cat:'all',lv:1,teams:2,stage:1,ans:'pick',...load('set',{})};
 const show=id=>{for(const s of['home','game','end'])$(s).hidden=s!==id;scrollTo(0,0)};
 const radio=(box,items,key,cls)=>{
   $(box).innerHTML=items.map(([v,h])=>`<button role="radio" class="${cls}" data-v="${v}" aria-checked="${String(set[key])===String(v)}">${h}</button>`).join('');
@@ -272,36 +303,47 @@ const radio=(box,items,key,cls)=>{
 function home(){
   stopAll();show('home');$('mini').innerHTML=disc('play');
   const dl=load('day',null),best=load('best',{});
-  radio('modes',MODES.map(m=>[m.k,`<b>${m.n}</b><span>${m.k==='day'&&dl?.d===today()?`今天已考完：${dl.score} 分`:m.d}${best[m.k]?`．最高 ${best[m.k]}`:''}</span>`]),'mode','opt');
+  radio('modes',MODES.map(m=>[m.k,`<b>${m.n}</b><span>${m.k==='day'&&dl?.d===today()?`今天已考完：${dl.score} 分`:m.d}${m.k==='stage'?(load('stage',0)?`．已過 ${load('stage',0)} 關`:''):best[m.k]?`．最高 ${best[m.k]}`:''}</span>`]),'mode','opt');
   radio('cats',CATS.map(([k,n])=>[k,`${n} ${pool(k).length}`]),'cat','');
   radio('levels',LEVELS.map((l,i)=>[i,l.n]),'lv','');
   radio('teams',[2,3,4].map(n=>[n,n+' 隊']),'teams','');$('tbox').hidden=set.mode!=='party';
-  const day=set.mode==='day',l=LEVELS[day?1:set.lv];
+  const day=set.mode==='day',st=set.mode==='stage',done=load('stage',0);
+  if(set.stage>done+1)set.stage=1;
+  radio('stages',STAGES.map((x,i)=>[i+1,`${i+1} ${x.n}`]),'stage','');
+  [...$('stages').children].forEach((b,i)=>b.disabled=i>done);
+  radio('answers',[['pick','選片名'],['type','自己打片名（1.6 倍）']],'ans','');
+  const typed=set.ans==='type'&&['ten','life','stage'].includes(set.mode),l=st?STAGES[set.stage-1]:LEVELS[day?1:set.lv];
+  $('lbox').hidden=st;$('sbox').hidden=!st;$('abox').hidden=!['ten','life','stage'].includes(set.mode);
   for(const b of['cats','levels'])for(const x of $(b).children)x.disabled=day;
-  $('setup').textContent=day?'今日場次固定：全部片單、影迷難度。':`先聽 ${l.len} 秒${set.mode==='party'?'，不給選項，用喊的':`，${l.opts} 選 1`}。`;
+  $('setup').textContent=day?'今日場次固定：全部片單、影迷難度，沒有道具。':
+    `先聽 ${l.len} 秒${set.mode==='party'?'，不給選項，用喊的。':`，${typed?'自己打片名':l.opts+' 選 1'}，限時 ${l.limit} 秒。`}${st?`目標 ${l.goal} 分。`:set.mode!=='party'&&l.x>1?`分數 ${l.x} 倍。`:''}`;
   $('start').textContent=day&&dl?.d===today()?'看今天的成績':'開演'}
 
 /* ── 遊戲 ── */
 const au=new Audio();au.preload='auto';
 let g=null,q=null,raf=0,token=0;
-function stopAll(){token++;cancelAnimationFrame(raf);au.pause();g=q=null}
+function stopAll(){token++;cancelAnimationFrame(raf);au.pause();au.onended=null;g=q=null}
+const EXTRA=['ten','life','stage']; // 有道具和隨機事件的玩法；今日場次與對戰要公平，所以沒有
 $('start').onclick=()=>{
   const day=set.mode==='day',dl=load('day',null);
   if(day&&dl?.d===today())return finish(dl);
   stopAll();
   const seed=day?[...today()].reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)|0,7):Math.random()*2**31|0;
-  const r=rng(seed),recent=day?[]:load('recent',[]);
-  let deck=shuffle(pool(day?'all':set.cat),r);
+  const recent=day?[]:load('recent',[]),li=day?1:set.lv,extra=EXTRA.includes(set.mode);
+  let deck=shuffle(pool(day?'all':set.cat),rng(seed));
   deck=[...deck.filter(f=>!recent.includes(f.id)),...deck.filter(f=>recent.includes(f.id))];
-  g={mode:set.mode,seed,li:day?1:set.lv,rivals:[],deck,lv:LEVELS[day?1:set.lv],total:{ten:10,vs:10,day:5,life:Infinity,party:10}[set.mode],n:0,score:0,streak:0,lives:3,swaps:1,log:[],fails:0,
-     teams:Array.from({length:set.teams},()=>0)};
+  g={mode:set.mode,seed,li,rivals:[],deck,lv:LEVELS[li],total:{ten:10,vs:10,day:5,life:Infinity,party:10,stage:5}[set.mode],n:0,score:0,streak:0,lives:3,right:0,
+     items:extra?{cut:1,add:1,swap:1}:null,typed:extra&&set.ans==='type',log:[],fails:0,teams:Array.from({length:set.teams},()=>0)};
+  if(set.mode==='stage'){g.stage=set.stage;g.base=0;g.passed=0;g.lv=STAGES[g.stage-1]}
   show('game');next()};
 $('quit').onclick=home;
+$('mute').onclick=()=>{$('mutetip').hidden=!$('mutetip').hidden};
 
-async function next(){
+const over=()=>g.n>=g.total||g.lives<1||!g.deck.length;
+async function next(auto){
   const my=++token;cancelAnimationFrame(raf);au.pause();
-  if(g.n>=g.total||g.lives<1||!g.deck.length)return finish();
-  q=null;$('reveal').innerHTML='';$('choices').innerHTML='';$('clue').hidden=true;$('time').style.width='100%';
+  if(over())return g.mode==='stage'?stageEnd():finish();
+  q=null;$('reveal').innerHTML='';$('choices').innerHTML='';$('clue').hidden=$('event').hidden=true;$('time').style.width='100%';
   $('leader').innerHTML=disc('…');$('leader').disabled=true;$('status').textContent='換片中';tools();head();
   const f=g.deck.shift(),src=await source(f);
   if(my!==token)return;
@@ -309,44 +351,59 @@ async function next(){
     if(++g.fails>=5){$('status').textContent='連不到音源，檢查網路後再試一次。';
       $('reveal').innerHTML='<button class="go" id="retry">再試一次</button>';
       $('retry').onclick=()=>{g.fails=0;g.deck.push(f);next()};return}
-    return next()}
+    return next(auto)}
   g.fails=0;g.n++;
-  const r=rng((g.seed^Math.imul(f.id,2654435761))|0);
-  const len=g.mode==='life'?Math.max(1,Math.round(g.lv.len*Math.pow(.88,g.n-1)*2)/2):g.lv.len;
-  const near=shuffle(F.filter(x=>x!==f&&[...x.tag].some(t=>f.tag.includes(t))),r),far=shuffle(F.filter(x=>x!==f&&!near.includes(x)),r);
-  q={f,src,len,r,at:Math.floor(r()*8),mult:1,left:LIMIT,began:0,done:false,playing:false,
-     opts:shuffle([f,...near,...far].slice(0,g.lv.opts),r)};
+  // 每題自己的亂數：同一張戰帖的片段位置、選項順序都一樣
+  const r=rng((g.seed^Math.imul(f.id,2654435761))|0),at=Math.floor(r()*8),dice=r(),kind=['gold','fast','egg'][r()*3|0];
+  const ev=EXTRA.includes(g.mode)&&g.n>1&&dice<.25?kind:null;
+  let len=g.lv.len;
+  if(g.mode==='life')len=Math.max(1,Math.round(len*Math.pow(.8,g.right/5|0)*2)/2);
+  if(ev==='fast')len=Math.max(1,len/2);
+  // 錯的選項：難度越高，越多同一位配樂家；其餘挑同類型的片
+  const rest=shuffle(F.filter(x=>x!==f),r),hard=g.lv.opts>4?rest.filter(x=>x.by===f.by).slice(0,g.lv.opts>6?3:1):[];
+  const near=rest.filter(x=>!hard.includes(x)&&[...x.tag].some(t=>f.tag.includes(t))),far=rest.filter(x=>!hard.includes(x)&&!near.includes(x));
+  q={f,src,len,r,at,ev,mult:g.lv.x*(ev?EVENTS[ev][1]:1)*(g.typed?1.6:1),limit:g.lv.limit,left:g.lv.limit,began:0,done:false,playing:false,
+     opts:shuffle([f,...hard,...near,...far].slice(0,g.lv.opts),r)};
   au.src=src.url;au.load();
-  if(g.mode!=='party'){
-    $('choices').innerHTML=q.opts.map((o,i)=>`<button data-i="${i}" disabled>${esc(o.zh)}</button>`).join('')}
+  if(ev){$('event').textContent=EVENTS[ev][0];$('event').hidden=false}
+  if(g.typed){$('choices').innerHTML='<form autocomplete="off"><input id="type" aria-label="片名" placeholder="打片名，中英文都行" enterkeyhint="send" disabled><button class="send" disabled>送出</button><button type="button" class="giveup" disabled>不知道</button></form>';
+    $('choices').firstChild.onsubmit=e=>{e.preventDefault();typed()};$('choices').querySelector('.giveup').onclick=()=>answer(null)}
+  else if(g.mode!=='party')$('choices').innerHTML=q.opts.map((o,i)=>`<button data-i="${i}" disabled>${esc(o.zh)}</button>`).join('');
   $('leader').disabled=false;idle();head();tools();
   if(g.mode==='party')party();
-  if(g.deck[0])source(g.deck[0])}
+  if(g.deck[0])source(g.deck[0]);
+  if(auto)play(true)}
 
-const head=()=>{
-  $('count').textContent=g.mode==='life'?`第 ${Math.max(g.n,1)} 首．剩 ${g.lives} 條命`:`${Math.max(g.n,1)} / ${g.total}`;
-  $('score').textContent=g.mode==='party'?'':g.score};
-const tools=()=>{const on=q&&!q.done;
+const times=()=>g.streak>1?Math.min(2,1+g.streak/10):1;
+const head=()=>{const n=Math.max(g.n,1);
+  $('count').textContent=g.mode==='life'?`第 ${n} 首．剩 ${g.lives} 條命`:g.mode==='stage'?`第 ${g.stage} 關 ${n}/5．${g.score-g.base}/${g.lv.goal}`:`${n} / ${g.total}`;
+  $('score').textContent=g.mode==='party'?'':g.score;
+  $('combo').textContent=g.mode!=='party'&&times()>1?`連對 ${g.streak} ×${times().toFixed(1)}`:''};
+const tools=()=>{const on=!!q&&!q.done;
+  $('paid').hidden=!!q?.done;$('items').hidden=!g.items||!!q?.done;
   $('longer').disabled=!on||!q.began||q.len>=20;$('hint').disabled=!on||!$('clue').hidden;
-  $('swap').disabled=!on||(g.mode!=='party'&&g.swaps<1)||g.mode==='day'||g.mode==='vs';
-  $('swaps').textContent=g.mode==='party'?'不限次數':g.mode==='day'||g.mode==='vs'?'這個玩法不行':`剩 ${g.swaps} 次`;
-  for(const id of['longer','hint'])$(id).lastElementChild.hidden=g.mode==='party'};
+  for(const b of $('paid').querySelectorAll('small'))b.hidden=g.mode==='party';
+  if(g.items)for(const b of $('items').children){const k=b.dataset.i,n=g.items[k];b.lastElementChild.textContent=n;
+    b.disabled=!on||!n||(k!=='swap'&&!q.began)||(k==='cut'&&q.cut)||(k==='add'&&q.len>=20)}};
 const idle=()=>{$('leader').innerHTML=disc('play');$('leader').setAttribute('aria-label',`播放 ${q.len} 秒片段`);
   $('status').textContent=q.began?`再聽一次（${q.len} 秒）`:`點一下，播 ${q.len} 秒`};
 
-function play(){
+function play(auto){
   if(!q||q.done)return;
-  const cur=q;cur.playing=true;cur.from=null;au.muted=false;
+  const cur=q;cur.playing=true;cur.from=null;
   try{au.currentTime=cur.at}catch{}
   au.play().then(()=>{if(q!==cur||cur.done)return;
     if(Math.abs(au.currentTime-cur.at)>1)au.currentTime=cur.at;
     cur.from=cur.at;
-    if(!cur.began){cur.began=performance.now();for(const b of $('choices').children)b.disabled=false}
+    if(!cur.began){cur.began=performance.now();for(const b of $('choices').querySelectorAll('button,input'))b.disabled=false}
     $('status').textContent='仔細聽';tools();cancelAnimationFrame(raf);tick()
-  }).catch(async()=>{if(q!==cur||cur.done)return;cur.playing=false;$('status').textContent='重新拿片中';
+  }).catch(async e=>{if(q!==cur||cur.done)return;cur.playing=false;
+    if(auto===true&&e?.name==='NotAllowedError')return idle(); // 瀏覽器不准自動播，改由玩家點
+    if(e?.name==='AbortError')return idle();
+    $('status').textContent='重新拿片中';
     songs.delete(cur.f.id);const s=await source(cur.f);if(q!==cur||cur.done)return;
     if(s){cur.src=s;au.src=s.url;au.load();$('status').textContent='好了，再點一次播放'}else{g.n--;next()}})}
-$('leader').onclick=play;
+$('leader').onclick=()=>play();
 
 function tick(){
   if(!q||q.done)return;
@@ -355,47 +412,65 @@ function tick(){
     if(t>=q.len||au.ended){au.pause();q.playing=false;idle()}
     else if(t>=0)$('leader').innerHTML=disc(String(Math.ceil(q.len-t)),Math.max(.001,t/q.len))}
   if(g.mode!=='party'){
-    q.left=Math.max(0,LIMIT-(performance.now()-q.began)/1000);$('time').style.width=q.left/LIMIT*100+'%';
+    q.left=Math.max(0,q.limit-(performance.now()-q.began)/1000);$('time').style.width=q.left/q.limit*100+'%';
     if(!q.left)return answer(null)}
   raf=requestAnimationFrame(tick)}
 
-$('longer').onclick=()=>{q.len=Math.min(20,q.len*2);q.mult*=.7;tools();play()};
+$('longer').onclick=()=>{if($('longer').disabled)return;q.len=Math.min(20,q.len*2);q.mult*=.7;tools();play()};
 $('hint').onclick=()=>{q.mult*=.6;$('clue').hidden=false;$('clue').textContent=q.f.clue;tools()};
-$('swap').onclick=()=>{g.swaps--;g.n--;next()};
-$('choices').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)answer(+b.dataset.i)};
+$('items').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.i;g.items[k]--;
+  if(k==='swap'){g.n--;return next(true)}
+  if(k==='add'){q.len=Math.min(20,q.len*2);tools();return play()}
+  q.cut=true;
+  if(g.typed){$('clue').hidden=false;$('clue').textContent=`第一個字是「${q.f.zh[0]}」，全名 ${[...q.f.zh].length} 個字。`}
+  else{const bad=shuffle(q.opts.map((o,i)=>i).filter(i=>q.opts[i]!==q.f)).slice(0,q.opts.length/2);
+    for(const i of bad){$('choices').children[i].className='cut';$('choices').children[i].disabled=true}}
+  tools()};
+$('choices').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)answer(+b.dataset.i)};
+
+/* 打字作答：不管大小寫、標點；四個字以上容許錯一個字 */
+const norm=t=>t.normalize('NFKD').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase().replace(/系列$/,'').replace(/^the/,'');
+const names=f=>[f.zh,...f.zh.split('：'),f.en,...(ALIAS[f.zh]||'').split(',')].map(norm).filter(Boolean);
+const near1=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;
+  while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}
+  return d+(a.length-i)+(b.length-j)<=1};
+function typed(){const el=$('type'),v=norm(el.value);if(!v||q.done)return;
+  if(names(q.f).some(n=>n===v||n.length>3&&near1(n,v)))return answer(q.opts.indexOf(q.f));
+  const other=F.find(f=>f!==q.f&&names(f).includes(v));
+  $('status').textContent=other?`不是《${other.zh}》，再想想`:'不對，再試一次';el.select();beep([240])}
 
 function answer(i){
   if(q.done)return;q.done=true;cancelAnimationFrame(raf);
-  const ok=i!=null&&q.opts[i]===q.f;let pts=0;
-  if(ok){g.streak++;pts=Math.round(1000*(.4+.6*q.left/LIMIT)*q.mult)+Math.min(5,g.streak-1)*50;g.score+=pts;beep([660,880,1175])}
+  const ok=i!=null&&q.opts[i]===q.f,sec=(performance.now()-q.began)/1000;let pts=0,gift='';
+  if(ok){g.streak++;g.right++;pts=Math.round(1000*(.4+.6*q.left/q.limit)*q.mult*times());g.score+=pts;beep(g.streak>2?[660,880,1175,1480]:[660,880,1175]);
+    if(q.ev==='egg'&&g.items){const k=Object.keys(ITEM)[Math.random()*3|0];g.items[k]++;gift=`送你「${ITEM[k]}」`}
+    if(g.mode==='life'&&g.right%10===0&&g.lives<3){g.lives++;gift='補一條命'}
+    else if(g.mode==='life'&&g.right%5===0)gift='升級，片段變短'}
   else{g.streak=0;if(g.mode==='life')g.lives--;beep([220,165],'sawtooth')}
-  g.log.push({id:q.f.id,ok,pts});
-  [...$('choices').children].forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.f)b.className='right';else if(j===i)b.className='wrong'});
-  $('status').textContent=ok?`答對，+${pts}${g.streak>1?`（連對 ${g.streak} 題）`:''}`:i==null?'時間到':'不是這部';
-  reveal(ok)}
+  g.log.push({id:q.f.id,ok,pts,t:Math.round(sec*10)/10});
+  if(g.typed)$('choices').innerHTML='';
+  else[...$('choices').children].forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.f)b.className='right';else if(j===i)b.className='wrong'});
+  reveal(ok,ok?`答對，${sec.toFixed(1)} 秒 +${pts}${gift?'．'+gift:''}`:i==null?(g.typed&&q.left?'下次一定':'時間到'):'不是這部')}
 
-function reveal(ok){
-  const f=q.f,s=q.src,last=g.n>=g.total||g.lives<1||!g.deck.length;
-  $('leader').innerHTML=disc(ok?'O':'X',1);$('leader').disabled=true;tools();head();
-  $('time').style.width='0';
+function reveal(ok,say){
+  const f=q.f,s=q.src,team=g.mode==='party',last=over(),ask=ok&&!team;
+  $('leader').innerHTML=cover(s.img,ok);$('leader').disabled=true;$('clue').hidden=true;tools();head();
   if(au.paused||au.ended){if(au.ended)au.currentTime=0;au.play().catch(()=>{})}
-  const team=g.mode==='party',by=[...new Set(F.map(x=>x.by))].filter(b=>b!==f.by);
-  const three=shuffle([f.by,...shuffle(by,q.r).slice(0,2)],q.r);
-  $('reveal').innerHTML=`<div class="card"><img alt="" src="${esc(s.img||'')}"><div><strong>${esc(f.zh)}</strong><span>${esc(f.en)}．${f.year}</span>
-    <span>曲名：${esc(f.track)}</span><span id="who">${ok&&!team?'':'音樂：'+esc(f.by)}</span>${s.link?`<span><a href="${esc(s.link)}" target="_blank" rel="noopener">聽完整版</a></span>`:''}</div></div>
-    ${ok&&!team?`<div class="bonus"><p>加碼：這首是誰的？答對 +200</p><div class="list">${three.map(b=>`<button>${esc(b)}</button>`).join('')}</div></div>`:''}
+  $('status').innerHTML=`<span class="${ok?'up':'down'}">${esc(say)}</span><strong>${esc(f.zh)}</strong><span>${esc(f.en)}．${f.year}．${esc(f.track)}</span>
+    <span><i id="who" style="font-style:normal">${ask?'':esc(f.by)+'．'}</i>${s.link?`<a href="${esc(s.link)}" target="_blank" rel="noopener">Apple Music 聽完整版</a>`:''}</span>`;
+  const by=[...new Set(F.map(x=>x.by))].filter(b=>b!==f.by),three=shuffle([f.by,...shuffle(by,q.r).slice(0,2)],q.r);
+  $('reveal').innerHTML=`${ask?`<div class="bonus"><p>加碼：誰寫的？答對 +200</p><div class="list">${three.map(b=>`<button>${esc(b)}</button>`).join('')}</div></div>`:''}
     ${team?`<h2>哪一隊先喊對？</h2><div class="teams">${g.teams.map((_,i)=>`<button data-t="${i}">第 ${i+1} 隊</button>`).join('')}<button data-t="-1">沒人對</button></div><p class="tally">${tally()}</p>`
-          :`<button class="go" id="next">${last?'看結果':'下一首'}</button>${g.rivals.length?'<p class="versus" id="versus"></p>':''}`}`;
+          :`${g.rivals.length?'<p class="versus" id="versus"></p>':''}<button class="go" id="next">${last?(g.mode==='stage'?'看過關沒':'看結果'):'下一首'}</button>`}`;
   versus();
-  const img=$('reveal').querySelector('img');img.onerror=()=>img.style.visibility='hidden';
   if(team)$('reveal').querySelector('.teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.t;if(t>=0)g.teams[t]++;g.log.push({id:f.id,ok:t>=0,pts:t>=0?`第 ${t+1} 隊`:'沒人'});next()};
-  else{$('next').onclick=next;
+  else{$('next').onclick=()=>next(true);
     const bx=$('reveal').querySelector('.bonus');
     if(bx)bx.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const hit=b.textContent===f.by;
       for(const x of bx.querySelectorAll('button')){x.disabled=true;if(x.textContent===f.by)x.className='right'}
       if(hit){g.score+=200;g.log.at(-1).pts+=200;beep([880,1320])}else b.className='wrong';
-      $('who').textContent='音樂：'+f.by;head();versus()}}
-  $('reveal').scrollIntoView({block:'nearest',behavior:'smooth'})}
+      $('who').textContent=f.by+'．';head();versus()}}
+  scrollTo({top:0})}
 function versus(){const el=$('versus');if(!el)return;
   const now=g.log.at(-1).id,rows=g.rivals.map(p=>({n:p.n,here:p.log[now]||0,sum:g.log.reduce((a,x)=>a+(p.log[x.id]||0),0)})).sort((a,b)=>b.sum-a.sum),top=rows[0],gap=g.score-top.sum;
   el.textContent=`${top.n} 這題${top.here?` +${top.here}`:'沒答對'}。${gap>0?`你領先 ${gap} 分`:gap<0?`你落後 ${-gap} 分`:'目前平手'}`}
@@ -404,7 +479,21 @@ const tally=()=>g.teams.map((s,i)=>`<span>第 ${i+1} 隊 ${s}</span>`).join('');
 /* 派對模式：公布答案鍵 */
 const party=()=>{if(g?.mode!=='party'||!q||q.done||$('show'))return;
   $('reveal').innerHTML=`<button class="go" id="show">公布答案</button><p class="tally">${tally()}</p>`;
-  $('show').onclick=()=>{q.done=true;cancelAnimationFrame(raf);$('status').textContent='答案是';reveal(true)}};
+  $('show').onclick=()=>{q.done=true;cancelAnimationFrame(raf);reveal(true,'答案是')}};
+
+/* 闖關：每關結束的關卡畫面 */
+function stageEnd(){
+  const got=g.score-g.base,win=got>=g.lv.goal,lastOne=g.stage===STAGES.length;let gift='';
+  if(win){g.passed++;save('stage',Math.max(load('stage',0),g.stage));const k=Object.keys(ITEM)[Math.random()*3|0];g.items[k]++;gift=ITEM[k];beep([523,659,784,1047])}
+  if(!win||lastOne)return finish();
+  au.pause();const nx=STAGES[g.stage];show('end');
+  $('end').innerHTML=`<h2>第 ${g.stage} 關 ${g.lv.n}</h2><div class="big">過關</div><p class="rank">${got} 分，目標 ${g.lv.goal}</p><p>送你一個「${gift}」。</p>
+    <h2>第 ${g.stage+1} 關 ${nx.n}</h2><p>目標 ${nx.goal} 分，先聽 ${nx.len} 秒，${g.typed?'自己打片名':nx.opts+' 選 1'}，限時 ${nx.limit} 秒。</p>
+    <div class="start"><button class="go" id="on">繼續看下去</button></div><button id="stop" style="width:100%">今天先到這</button>`;
+  $('stop').onclick=()=>finish();
+  $('on').onclick=()=>{g.stage++;g.lv=nx;g.base=g.score;g.n=0;
+    if(g.deck.length<8){const used=g.deck.map(f=>f.id);g.deck.push(...shuffle(pool(set.cat).filter(f=>!used.includes(f.id))))}
+    show('game');next(true)}}
 
 /* ── 結果 ── */
 const RANK=[[.95,'真的看過，而且看到片尾字幕跑完'],[.75,'看過，中間只滑了一下手機'],[.5,'看過，但中間睡著'],[.25,'只看過預告片'],[0,'只看過別人的心得']];
@@ -412,36 +501,63 @@ function finish(old){
   let d=old;
   if(!d){
     const ok=g.log.filter(x=>x.ok).length;
-    d={mode:g.mode,seed:g.seed,li:g.li,rivals:g.rivals,cat:set.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,d:today()};
-    if(g.mode!=='day'&&!g.rivals.length)save('recent',[...g.log.map(x=>x.id),...load('recent',[])].slice(0,Math.min(30,pool(set.cat).length>>1)));
+    d={mode:g.mode,seed:g.seed,li:g.li,rivals:g.rivals,cat:set.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,stage:g.stage,passed:g.passed,d:today()};
+    if(g.mode!=='day'&&!g.rivals.length)save('recent',[...new Set([...g.log.map(x=>x.id),...load('recent',[])])].slice(0,Math.min(30,pool(set.cat).length>>1)));
     if(g.mode==='day')save('day',d);
-    if(g.mode==='vs'||g.mode==='ten'&&d.n===10)keep(d);
+    if(g.mode==='vs')keep(d);
     if(g.mode!=='party'){const b=load('best',{});d.rec=g.score>(b[g.mode]||0);if(d.rec)save('best',{...b,[g.mode]:g.score})}}
   stopAll();show('end');
-  const name=MODES.find(m=>m.k===d.mode).n,party=d.mode==='party';
+  const name=MODES.find(m=>m.k===d.mode).n,party=d.mode==='party',st=d.mode==='stage';
   const top=party?Math.max(...d.teams):0,win=party?d.teams.flatMap((s,i)=>s===top?[i+1]:[]):[];
-  const duel=d.mode==='vs'||d.mode==='ten'&&d.n===10,foe=d.rivals?.length?[...d.rivals].sort((a,b)=>b.s-a.s)[0]:null;
+  const duel=d.mode==='vs',foe=d.rivals?.length?[...d.rivals].sort((a,b)=>b.s-a.s)[0]:null;
   const rank=foe?(d.score>foe.s?`贏 ${foe.n} ${d.score-foe.s} 分，可以講一整年`:d.score<foe.s?`輸 ${foe.n} ${foe.s-d.score} 分，這部你明明說看過`:`跟 ${foe.n} 同分，建議加賽`)
     :party?(top?(win.length>1?'平手，需要加映一場':'今晚選片權歸他們'):'全場都沒看過電影')
-    :d.mode==='life'?(d.ok>=20?RANK[0]:d.ok>=12?RANK[1]:d.ok>=6?RANK[2]:d.ok>=2?RANK[3]:RANK[4])[1]:RANK.find(r=>d.ok/Math.max(1,d.n)>=r[0])[1];
-  const marks=d.log.map(x=>x.ok?'🟩':'🟥').join('');
+    :st?(d.stage===10&&d.passed&&load('stage',0)===10?'全部看完，燈亮了你還沒走':d.passed?`過了 ${d.passed} 關，停在第 ${d.stage} 關`:`第 ${d.stage} 關就睡著了`)
+    :d.mode==='life'?(d.ok>=25?RANK[0]:d.ok>=15?RANK[1]:d.ok>=8?RANK[2]:d.ok>=3?RANK[3]:RANK[4])[1]:RANK.find(r=>d.ok/Math.max(1,d.n)>=r[0])[1];
+  const marks=d.log.map(x=>x.ok?'🟩':'🟥').join(''),hit=d.log.filter(x=>x.ok&&x.t),avg=hit.length?(hit.reduce((a,x)=>a+x.t,0)/hit.length).toFixed(1):'';
+  let run=0,combo=0;for(const x of d.log)combo=Math.max(combo,run=x.ok?run+1:0);
   $('end').innerHTML=`<h2>${foe?'戰帖結果':name}${d.mode==='day'?'．'+d.d:''}</h2>
-    <div class="big">${party?(top?win.map(i=>'第 '+i+' 隊').join('、'):'0'):d.score}</div>
-    <p class="rank">${rank}</p><p>${party?d.teams.map((s,i)=>`第 ${i+1} 隊 ${s} 題`).join('，'):`${d.n} 首答對 ${d.ok} 首${d.rec?'，刷新你的最高分':''}`}。</p>
-    <ul class="log">${d.log.map(x=>{const f=F.find(y=>y.id===x.id);return f?`<li><b>${x.ok?'O':'X'}</b><span>${esc(f.zh)}<small>${esc(f.track)}．${esc(f.by)}</small></span><span>${x.pts}</span></li>`:''}).join('')}</ul>
-    ${duel?`<div id="board">${d.rivals?.length?board(d):''}</div><div class="duel"><label for="nick">${foe?'把你的分數也寫進戰帖，傳給下一位':'找朋友打同樣這 10 首'}</label>
+    <div class="big" id="big">${party?(top?win.map(i=>'第 '+i+' 隊').join('、'):'0'):d.score}</div>
+    <p class="rank">${esc(rank)}</p>${d.rec?'<p>刷新你的最高分。</p>':''}
+    ${party?`<p>${d.teams.map((s,i)=>`第 ${i+1} 隊 ${s} 題`).join('，')}。</p>`:`<div class="stats"><div><b>${d.ok}/${d.n}</b>答對</div><div><b>${combo}</b>最長連對</div><div><b>${avg?avg+' 秒':'無'}</b>平均答對時間</div></div>`}
+    ${duel?`<div id="board">${foe?board(d):''}</div><div class="duel"><label for="nick">${foe?'把你的分數也寫進戰帖，傳給下一位':'找朋友打同樣這 10 首'}</label>
       <input id="nick" maxlength="10" placeholder="你的名字" autocomplete="nickname" value="${esc(load('nick',''))}">
       <div class="pair"><button class="hot" id="dare">傳戰帖</button><button id="copy">複製連結</button></div><p class="note" id="dmsg" role="status" style="margin-top:8px">朋友會聽到一樣的片段，每題都看得到你有沒有答對。</p></div>`:''}
     <button class="go" id="again">${d.mode==='day'?'換個玩法':'再來一場'}</button>
-    <div class="pair"><button id="share">分享成績</button><button id="back">回首頁</button></div><p class="note" id="msg" role="status" style="margin-top:8px"></p>`;
+    <div class="pair"><button id="share">分享成績圖</button><button id="back">回首頁</button></div>${duel||party?'':'<button id="tovs" style="width:100%;margin-top:8px">找朋友比一場</button>'}<p class="note" id="msg" role="status" style="margin-top:8px"></p>
+    <h2>這場的配樂</h2><ul class="log">${d.log.map(x=>{const f=F.find(y=>y.id===x.id),s=songs.get(x.id);return f?`<li><img alt="" src="${esc(s?.img||'')}"><span><b class="${x.ok?'':'no'}">${esc(f.zh)}</b><small>${esc(f.track)}．${esc(f.by)}</small></span><span>${x.ok?x.pts:'沒中'}</span><button class="re" data-re="${f.id}" aria-label="重聽 ${esc(f.zh)}">播放</button></li>`:''}).join('')}</ul>`;
   if(duel)wire(d);
+  if(!party&&!old&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const el=$('big'),t0=performance.now();
+    const up=t=>{if(!el.isConnected)return;const k=Math.min(1,(t-t0)/900);el.textContent=Math.max(0,Math.round(d.score*(1-(1-k)**3)));if(k<1)requestAnimationFrame(up);else el.textContent=d.score};requestAnimationFrame(up)}
+  $('end').querySelector('.log').onclick=async e=>{const b=e.target.closest('[data-re]');if(!b)return;const on=b.textContent==='停止';
+    for(const x of $('end').querySelectorAll('[data-re]'))x.textContent='播放';au.pause();if(on)return;
+    const s=songs.get(+b.dataset.re)||await source(F.find(f=>f.id===+b.dataset.re));if(!s)return;
+    b.textContent='停止';au.src=s.url;au.onended=()=>{b.textContent='播放'};au.play().catch(()=>{b.textContent='播放'})};
   $('back').onclick=home;
-  $('again').onclick=()=>d.mode==='day'?(set.mode='ten',home()):(set.mode=d.mode,$('start').click());
-  $('share').onclick=async()=>{
-    const web=location.protocol.startsWith('http')?'\n'+location.origin+location.pathname:'';
-    const text=`《這部我看過》${name}${d.mode==='day'?' '+d.d:''}\n${party?d.teams.map((s,i)=>`第 ${i+1} 隊 ${s}`).join('／'):`${d.score} 分，${d.ok}/${d.n}`}\n${marks}\n鑑定結果：${rank}${web}`;
-    try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('msg').textContent='已複製，可以貼給朋友。'}}
-    catch(e){if(e.name!=='AbortError')$('msg').textContent='這個瀏覽器不給分享，直接截圖吧。'}}}
+  if($('tovs'))$('tovs').onclick=()=>{set.mode='vs';save('set',set);home();scrollTo(0,document.body.scrollHeight)};
+  $('again').onclick=()=>d.mode==='day'?(set.mode='ten',home()):(set.mode=d.mode,st&&(set.stage=Math.min(10,load('stage',0)+1,d.stage)),$('start').click());
+  $('share').onclick=()=>shareCard({name,rank,marks,score:party?(top?win.map(i=>'第 '+i+' 隊').join('、'):'0'):String(d.score),line:party?d.teams.map((s,i)=>`第 ${i+1} 隊 ${s}`).join('　'):`答對 ${d.ok}/${d.n}　最長連對 ${combo}${avg?`　平均 ${avg} 秒`:''}`,log:d.log,day:d.mode==='day'?d.d:''})}
+
+/* 成績圖：1080×1350，不放封面（跨網域圖片會讓畫布無法匯出） */
+async function shareCard(c){
+  const text=`《這部我看過》${c.name}${c.day?' '+c.day:''}\n${c.score}${/^\d+$/.test(c.score)?' 分':''}\n${c.marks}\n鑑定結果：${c.rank}\n${SITE}`;
+  await document.fonts?.ready;
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d'),font=(w,s)=>x.font=`${w} ${s}px "Noto Sans TC","PingFang TC",sans-serif`;
+  x.fillStyle='#d3cec1';x.fillRect(0,0,1080,1350);x.fillStyle='#191816';x.fillRect(0,0,70,1350);x.fillRect(1010,0,70,1350);
+  x.fillStyle='#ebe7dc';for(let y=22;y<1350;y+=76)for(const a of[20,1030])x.fillRect(a,y,30,42);
+  const cx=540,cy=470;x.beginPath();x.arc(cx,cy,300,0,7);x.fill();x.fillStyle='#a9a396';x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,290,-Math.PI/2,Math.PI*.35);x.fill();
+  x.strokeStyle='#191816';x.lineWidth=8;for(const k of[290,250]){x.beginPath();x.arc(cx,cy,k,0,7);x.stroke()}x.lineWidth=4;x.beginPath();x.moveTo(cx,cy-300);x.lineTo(cx,cy+300);x.moveTo(cx-300,cy);x.lineTo(cx+300,cy);x.stroke();
+  const fit=(t,w,s,max)=>{do font(w,s);while(x.measureText(t).width>max&&(s-=4)>20)};
+  x.textAlign='center';x.fillStyle='#191816';font(900,54);x.fillText('這部我看過',cx,110);
+  x.lineWidth=26;x.strokeStyle='#ebe7dc';x.lineJoin='round';fit(c.score,900,170,520);x.strokeText(c.score,cx,cy+58);x.fillText(c.score,cx,cy+58);
+  x.fillStyle='#c9281a';font(900,58);const L=[];let w='';for(const ch of c.rank){if(x.measureText(w+ch).width>860){L.push(w);w=''}w+=ch}L.push(w);L.slice(0,2).forEach((l,i)=>x.fillText(l,cx,870+i*74));
+  const m=c.log.slice(0,30),per=Math.min(10,m.length),z=62;m.forEach((k,i)=>{x.fillStyle=k.ok?'#1d6a45':'#c9281a';const row=i/per|0,inRow=Math.min(per,m.length-row*per);x.fillRect(cx-(inRow*z-10)/2+(i%per)*z,1000+row*z,52,52)});
+  x.fillStyle='#57534a';fit(c.line,400,36,860);x.fillText(c.line,cx,1230);font(700,32);x.fillStyle='#191816';x.fillText(`${c.name}${c.day?' '+c.day:''}　${SITE.replace(/^https?:\/\//,'').replace(/\/$/,'')}`,cx,1290,880);
+  const blob=await new Promise(k=>cv.toBlob(k,'image/png'));if(!blob)return;
+  const file=new File([blob],'這部我看過.png',{type:'image/png'});
+  try{if(navigator.canShare?.({files:[file]}))return void await navigator.share({files:[file],text})}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  try{await navigator.clipboard.writeText(text);$('msg').textContent='成績圖已下載，文字也複製好了。'}catch{$('msg').textContent='成績圖已下載。'}}
 
 /* ── 戰帖：整份紀錄放在連結裡，不需要伺服器 ──
    {s 種子, l 難度, d 十首的 id, p [[名字, 每題得分…]]} */
@@ -451,7 +567,7 @@ function unpack(t){try{
   const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
   const d=o.d.map(Number),films=d.map(i=>F.find(f=>f.id===i));
   if(d.length!==10||new Set(d).size!==10||films.includes(undefined)||!LEVELS[o.l]||!Number.isInteger(o.s))return null;
-  const p=o.p.slice(0,20).map(([n,...v])=>{const pts=d.map((_,i)=>Math.max(0,Math.min(1450,v[i]|0)));
+  const p=o.p.slice(0,20).map(([n,...v])=>{const pts=d.map((_,i)=>Math.max(0,Math.min(9999,v[i]|0)));
     return{n:String(n).slice(0,10)||'無名氏',s:pts.reduce((a,b)=>a+b,0),log:Object.fromEntries(d.map((id,i)=>[id,pts[i]]))}});
   return p.length?{s:o.s,l:o.l,d,films,p}:null}catch{return null}}
 const keep=d=>{const all=load('duels',{});all[d.seed]=d;const k=Object.keys(all);if(k.length>20)delete all[k.find(x=>x!==String(d.seed))];save('duels',all)};
@@ -473,28 +589,31 @@ function invite(){
   if(!c){$('end').innerHTML='<h2>這張戰帖壞了</h2><p>連結可能沒複製完整，請朋友再傳一次。</p><div class="start"><button class="go" id="back">自己先玩</button></div>';$('back').onclick=leave;return}
   const mine=load('duels',{})[c.s],top=[...c.p].sort((a,b)=>b.s-a.s),last=c.p.at(-1);
   const rivals=mine?c.p.filter(p=>!(p.s===mine.score&&mine.log.every(x=>p.log[x.id]===x.pts))):c.p;
-  if(mine){$('end').innerHTML='';history.replaceState(null,'',location.pathname+location.search);const d={...mine,mode:'vs',rec:false,rivals};keep(d);return finish(d)}
+  if(mine&&mine.log?.length===10){$('end').innerHTML='';history.replaceState(null,'',location.pathname+location.search);const d={...mine,mode:'vs',rec:false,rivals};keep(d);return finish(d)}
   $('end').innerHTML=`<h2>戰帖</h2><h1 style="font-size:clamp(34px,10vw,54px)">${esc(last.n)} 說<br>這些他都看過</h1>
     <ol class="board">${top.map((p,i)=>`<li><span>${i+1}</span><span>${esc(p.n)}</span><span>${p.s}</span></li>`).join('')}</ol>
-    <p>同樣 10 首電影配樂，每首先聽 ${LEVELS[c.l].len} 秒，${LEVELS[c.l].opts} 選 1，答越快分越高。只能打一次，不能換歌。</p>
+    <p>同樣 10 首電影配樂，每首先聽 ${LEVELS[c.l].len} 秒，${LEVELS[c.l].opts} 選 1，答越快、連續答對，分數越高。只能打一次，沒有道具。</p>
     <div class="start"><button class="go" id="accept">應戰</button></div><button id="back" style="width:100%">先不要</button>`;
   $('back').onclick=leave;
   $('accept').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);stopAll();
-    g={mode:'vs',seed:c.s,li:c.l,rivals,deck:[...c.films],lv:LEVELS[c.l],total:10,n:0,score:0,streak:0,lives:3,swaps:0,log:[],fails:0,teams:[]};
+    g={mode:'vs',seed:c.s,li:c.l,rivals,deck:[...c.films],lv:LEVELS[c.l],total:10,n:0,score:0,streak:0,lives:3,right:0,items:null,log:[],fails:0,teams:[]};
     show('game');next()}}
 const leave=()=>{history.replaceState(null,'',location.pathname+location.search);home()};
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#vs='))invite()});
 
-addEventListener('keydown',e=>{if($('game').hidden||e.target.closest?.('a,input'))return;
+addEventListener('keydown',e=>{if($('game').hidden||e.target.closest?.('a')||e.isComposing)return;
+  if(e.target.id==='type')return;
   if(e.code==='Space'){e.preventDefault();play()}
   else if(e.key==='Enter'&&$('next')){e.preventDefault();$('next').click()}
-  else if(/^[1-8]$/.test(e.key))$('choices').children[e.key-1]?.click()});
+  else if(e.key==='e'||e.key==='E')$('longer').click();
+  else if(/^[1-8]$/.test(e.key))$('choices').querySelectorAll('button')[e.key-1]?.click()});
+
 /* ── 題庫檢查：網址後面加 #check ── */
 async function check(){
   show('end');$('end').innerHTML='<h2>題庫檢查</h2><p id="sum"></p><ul class="log" id="rows"></ul>';
   let n=0;
   for(const f of F){const s=await source(f);if(s)n++;
-    $('rows').insertAdjacentHTML('beforeend',`<li><b>${s?'O':'X'}</b><span>${esc(f.zh)}<small>${esc(f.track)}</small></span><span>${s?'可播':'抓不到'}</span></li>`)}
+    $('rows').insertAdjacentHTML('beforeend',`<li><img alt="" src="${esc(s?.img||'')}"><span>${esc(f.zh)}<small>${esc(f.track)}</small></span><span>${s?'可播':'抓不到'}</span></li>`)}
   $('sum').textContent=`${F.length} 首中 ${n} 首可播`}
 lookup();
 location.hash==='#check'?check():location.hash.startsWith('#vs=')?invite():home();
