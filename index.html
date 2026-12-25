@@ -74,6 +74,16 @@ a{color:inherit}
 .teams button{font-weight:700;background:var(--pale)}
 .tally{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-weight:700}
 
+/* 對戰 */
+.versus{font-weight:700;margin-top:10px;min-height:25px;text-align:center}
+.board{list-style:none;padding:0;margin:14px 0}
+.board li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;background:var(--pale);padding:10px 14px;margin-bottom:6px;border-radius:4px;font-weight:700}
+.board li.me{background:var(--ink);color:var(--pale)}.board li span:last-child{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.duel{background:var(--pale);padding:14px;border-radius:4px;margin:16px 0}
+.duel label{display:block;font-weight:700;margin-bottom:6px}
+.duel input{width:100%;font:inherit;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+.duel .pair button{font-weight:700}.duel .hot{background:var(--red);border-color:var(--red);color:#fff}
+
 /* 結果 */
 .big{font-size:clamp(60px,20vw,104px);font-weight:900;line-height:1;margin:6px 0;font-variant-numeric:tabular-nums}
 .rank{font-size:25px;font-weight:900;color:var(--red);line-height:1.3;margin-bottom:6px}
@@ -204,6 +214,7 @@ const MODES=[
  {k:'ten',n:'十題快打',d:'10 首，答越快分越高'},
  {k:'life',n:'撐到最後',d:'3 條命，片段越來越短'},
  {k:'day',n:'今日場次',d:'每天 5 首，大家同一份考卷'},
+ {k:'vs',n:'好友對戰',d:'你先打 10 首，再傳戰帖給朋友比高下'},
  {k:'party',n:'客廳派對',d:'2 到 4 隊搶答，適合投到電視'}];
 const CATS=[['all','全部'],['A','動畫'],['S','科幻奇幻'],['X','動作冒險'],['D','劇情愛情'],['T','驚悚犯罪'],['old','1990 年以前']];
 const LEVELS=[
@@ -282,7 +293,7 @@ $('start').onclick=()=>{
   const r=rng(seed),recent=day?[]:load('recent',[]);
   let deck=shuffle(pool(day?'all':set.cat),r);
   deck=[...deck.filter(f=>!recent.includes(f.id)),...deck.filter(f=>recent.includes(f.id))];
-  g={mode:set.mode,r,deck,lv:LEVELS[day?1:set.lv],total:{ten:10,day:5,life:Infinity,party:10}[set.mode],n:0,score:0,streak:0,lives:3,swaps:1,log:[],fails:0,
+  g={mode:set.mode,seed,li:day?1:set.lv,rivals:[],deck,lv:LEVELS[day?1:set.lv],total:{ten:10,vs:10,day:5,life:Infinity,party:10}[set.mode],n:0,score:0,streak:0,lives:3,swaps:1,log:[],fails:0,
      teams:Array.from({length:set.teams},()=>0)};
   show('game');next()};
 $('quit').onclick=home;
@@ -300,10 +311,11 @@ async function next(){
       $('retry').onclick=()=>{g.fails=0;g.deck.push(f);next()};return}
     return next()}
   g.fails=0;g.n++;
+  const r=rng((g.seed^Math.imul(f.id,2654435761))|0);
   const len=g.mode==='life'?Math.max(1,Math.round(g.lv.len*Math.pow(.88,g.n-1)*2)/2):g.lv.len;
-  const near=shuffle(F.filter(x=>x!==f&&[...x.tag].some(t=>f.tag.includes(t))),g.r),far=shuffle(F.filter(x=>x!==f&&!near.includes(x)),g.r);
-  q={f,src,len,at:Math.floor(g.r()*8),mult:1,left:LIMIT,began:0,done:false,playing:false,
-     opts:shuffle([f,...near,...far].slice(0,g.lv.opts),g.r)};
+  const near=shuffle(F.filter(x=>x!==f&&[...x.tag].some(t=>f.tag.includes(t))),r),far=shuffle(F.filter(x=>x!==f&&!near.includes(x)),r);
+  q={f,src,len,r,at:Math.floor(r()*8),mult:1,left:LIMIT,began:0,done:false,playing:false,
+     opts:shuffle([f,...near,...far].slice(0,g.lv.opts),r)};
   au.src=src.url;au.load();
   if(g.mode!=='party'){
     $('choices').innerHTML=q.opts.map((o,i)=>`<button data-i="${i}" disabled>${esc(o.zh)}</button>`).join('')}
@@ -316,8 +328,8 @@ const head=()=>{
   $('score').textContent=g.mode==='party'?'':g.score};
 const tools=()=>{const on=q&&!q.done;
   $('longer').disabled=!on||!q.began||q.len>=20;$('hint').disabled=!on||!$('clue').hidden;
-  $('swap').disabled=!on||(g.mode!=='party'&&g.swaps<1)||g.mode==='day';
-  $('swaps').textContent=g.mode==='party'?'不限次數':g.mode==='day'?'今日場次不行':`剩 ${g.swaps} 次`;
+  $('swap').disabled=!on||(g.mode!=='party'&&g.swaps<1)||g.mode==='day'||g.mode==='vs';
+  $('swaps').textContent=g.mode==='party'?'不限次數':g.mode==='day'||g.mode==='vs'?'這個玩法不行':`剩 ${g.swaps} 次`;
   for(const id of['longer','hint'])$(id).lastElementChild.hidden=g.mode==='party'};
 const idle=()=>{$('leader').innerHTML=disc('play');$('leader').setAttribute('aria-label',`播放 ${q.len} 秒片段`);
   $('status').textContent=q.began?`再聽一次（${q.len} 秒）`:`點一下，播 ${q.len} 秒`};
@@ -368,12 +380,13 @@ function reveal(ok){
   $('time').style.width='0';
   if(au.paused||au.ended){if(au.ended)au.currentTime=0;au.play().catch(()=>{})}
   const team=g.mode==='party',by=[...new Set(F.map(x=>x.by))].filter(b=>b!==f.by);
-  const three=shuffle([f.by,...shuffle(by,g.r).slice(0,2)],g.r);
+  const three=shuffle([f.by,...shuffle(by,q.r).slice(0,2)],q.r);
   $('reveal').innerHTML=`<div class="card"><img alt="" src="${esc(s.img||'')}"><div><strong>${esc(f.zh)}</strong><span>${esc(f.en)}．${f.year}</span>
     <span>曲名：${esc(f.track)}</span><span id="who">${ok&&!team?'':'音樂：'+esc(f.by)}</span>${s.link?`<span><a href="${esc(s.link)}" target="_blank" rel="noopener">聽完整版</a></span>`:''}</div></div>
     ${ok&&!team?`<div class="bonus"><p>加碼：這首是誰的？答對 +200</p><div class="list">${three.map(b=>`<button>${esc(b)}</button>`).join('')}</div></div>`:''}
     ${team?`<h2>哪一隊先喊對？</h2><div class="teams">${g.teams.map((_,i)=>`<button data-t="${i}">第 ${i+1} 隊</button>`).join('')}<button data-t="-1">沒人對</button></div><p class="tally">${tally()}</p>`
-          :`<button class="go" id="next">${last?'看結果':'下一首'}</button>`}`;
+          :`<button class="go" id="next">${last?'看結果':'下一首'}</button>${g.rivals.length?'<p class="versus" id="versus"></p>':''}`}`;
+  versus();
   const img=$('reveal').querySelector('img');img.onerror=()=>img.style.visibility='hidden';
   if(team)$('reveal').querySelector('.teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.t;if(t>=0)g.teams[t]++;g.log.push({id:f.id,ok:t>=0,pts:t>=0?`第 ${t+1} 隊`:'沒人'});next()};
   else{$('next').onclick=next;
@@ -381,8 +394,11 @@ function reveal(ok){
     if(bx)bx.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const hit=b.textContent===f.by;
       for(const x of bx.querySelectorAll('button')){x.disabled=true;if(x.textContent===f.by)x.className='right'}
       if(hit){g.score+=200;g.log.at(-1).pts+=200;beep([880,1320])}else b.className='wrong';
-      $('who').textContent='音樂：'+f.by;head()}}
+      $('who').textContent='音樂：'+f.by;head();versus()}}
   $('reveal').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function versus(){const el=$('versus');if(!el)return;
+  const now=g.log.at(-1).id,rows=g.rivals.map(p=>({n:p.n,here:p.log[now]||0,sum:g.log.reduce((a,x)=>a+(p.log[x.id]||0),0)})).sort((a,b)=>b.sum-a.sum),top=rows[0],gap=g.score-top.sum;
+  el.textContent=`${top.n} 這題${top.here?` +${top.here}`:'沒答對'}。${gap>0?`你領先 ${gap} 分`:gap<0?`你落後 ${-gap} 分`:'目前平手'}`}
 const tally=()=>g.teams.map((s,i)=>`<span>第 ${i+1} 隊 ${s}</span>`).join('');
 
 /* 派對模式：公布答案鍵 */
@@ -396,31 +412,80 @@ function finish(old){
   let d=old;
   if(!d){
     const ok=g.log.filter(x=>x.ok).length;
-    d={mode:g.mode,cat:set.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,d:today()};
-    if(g.mode!=='day')save('recent',[...g.log.map(x=>x.id),...load('recent',[])].slice(0,Math.min(30,pool(set.cat).length>>1)));
+    d={mode:g.mode,seed:g.seed,li:g.li,rivals:g.rivals,cat:set.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,d:today()};
+    if(g.mode!=='day'&&!g.rivals.length)save('recent',[...g.log.map(x=>x.id),...load('recent',[])].slice(0,Math.min(30,pool(set.cat).length>>1)));
     if(g.mode==='day')save('day',d);
+    if(g.mode==='vs'||g.mode==='ten'&&d.n===10)keep(d);
     if(g.mode!=='party'){const b=load('best',{});d.rec=g.score>(b[g.mode]||0);if(d.rec)save('best',{...b,[g.mode]:g.score})}}
   stopAll();show('end');
   const name=MODES.find(m=>m.k===d.mode).n,party=d.mode==='party';
   const top=party?Math.max(...d.teams):0,win=party?d.teams.flatMap((s,i)=>s===top?[i+1]:[]):[];
-  const rank=party?(top?(win.length>1?'平手，需要加映一場':'今晚選片權歸他們'):'全場都沒看過電影')
+  const duel=d.mode==='vs'||d.mode==='ten'&&d.n===10,foe=d.rivals?.length?[...d.rivals].sort((a,b)=>b.s-a.s)[0]:null;
+  const rank=foe?(d.score>foe.s?`贏 ${foe.n} ${d.score-foe.s} 分，可以講一整年`:d.score<foe.s?`輸 ${foe.n} ${foe.s-d.score} 分，這部你明明說看過`:`跟 ${foe.n} 同分，建議加賽`)
+    :party?(top?(win.length>1?'平手，需要加映一場':'今晚選片權歸他們'):'全場都沒看過電影')
     :d.mode==='life'?(d.ok>=20?RANK[0]:d.ok>=12?RANK[1]:d.ok>=6?RANK[2]:d.ok>=2?RANK[3]:RANK[4])[1]:RANK.find(r=>d.ok/Math.max(1,d.n)>=r[0])[1];
   const marks=d.log.map(x=>x.ok?'🟩':'🟥').join('');
-  $('end').innerHTML=`<h2>${name}${d.mode==='day'?'．'+d.d:''}</h2>
+  $('end').innerHTML=`<h2>${foe?'戰帖結果':name}${d.mode==='day'?'．'+d.d:''}</h2>
     <div class="big">${party?(top?win.map(i=>'第 '+i+' 隊').join('、'):'0'):d.score}</div>
     <p class="rank">${rank}</p><p>${party?d.teams.map((s,i)=>`第 ${i+1} 隊 ${s} 題`).join('，'):`${d.n} 首答對 ${d.ok} 首${d.rec?'，刷新你的最高分':''}`}。</p>
     <ul class="log">${d.log.map(x=>{const f=F.find(y=>y.id===x.id);return f?`<li><b>${x.ok?'O':'X'}</b><span>${esc(f.zh)}<small>${esc(f.track)}．${esc(f.by)}</small></span><span>${x.pts}</span></li>`:''}).join('')}</ul>
+    ${duel?`<div id="board">${d.rivals?.length?board(d):''}</div><div class="duel"><label for="nick">${foe?'把你的分數也寫進戰帖，傳給下一位':'找朋友打同樣這 10 首'}</label>
+      <input id="nick" maxlength="10" placeholder="你的名字" autocomplete="nickname" value="${esc(load('nick',''))}">
+      <div class="pair"><button class="hot" id="dare">傳戰帖</button><button id="copy">複製連結</button></div><p class="note" id="dmsg" role="status" style="margin-top:8px">朋友會聽到一樣的片段，每題都看得到你有沒有答對。</p></div>`:''}
     <button class="go" id="again">${d.mode==='day'?'換個玩法':'再來一場'}</button>
     <div class="pair"><button id="share">分享成績</button><button id="back">回首頁</button></div><p class="note" id="msg" role="status" style="margin-top:8px"></p>`;
+  if(duel)wire(d);
   $('back').onclick=home;
-  $('again').onclick=()=>d.mode==='day'?(set.mode='ten',home()):$('start').click();
+  $('again').onclick=()=>d.mode==='day'?(set.mode='ten',home()):(set.mode=d.mode,$('start').click());
   $('share').onclick=async()=>{
     const web=location.protocol.startsWith('http')?'\n'+location.origin+location.pathname:'';
     const text=`《這部我看過》${name}${d.mode==='day'?' '+d.d:''}\n${party?d.teams.map((s,i)=>`第 ${i+1} 隊 ${s}`).join('／'):`${d.score} 分，${d.ok}/${d.n}`}\n${marks}\n鑑定結果：${rank}${web}`;
     try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('msg').textContent='已複製，可以貼給朋友。'}}
     catch(e){if(e.name!=='AbortError')$('msg').textContent='這個瀏覽器不給分享，直接截圖吧。'}}}
 
-addEventListener('keydown',e=>{if($('game').hidden||e.target.closest?.('a'))return;
+/* ── 戰帖：整份紀錄放在連結裡，不需要伺服器 ──
+   {s 種子, l 難度, d 十首的 id, p [[名字, 每題得分…]]} */
+const SITE=location.protocol.startsWith('http')?location.origin+location.pathname:'https://steve120888.github.io/i-have-seen-this/';
+const pack=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function unpack(t){try{
+  const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+  const d=o.d.map(Number),films=d.map(i=>F.find(f=>f.id===i));
+  if(d.length!==10||new Set(d).size!==10||films.includes(undefined)||!LEVELS[o.l]||!Number.isInteger(o.s))return null;
+  const p=o.p.slice(0,20).map(([n,...v])=>{const pts=d.map((_,i)=>Math.max(0,Math.min(1450,v[i]|0)));
+    return{n:String(n).slice(0,10)||'無名氏',s:pts.reduce((a,b)=>a+b,0),log:Object.fromEntries(d.map((id,i)=>[id,pts[i]]))}});
+  return p.length?{s:o.s,l:o.l,d,films,p}:null}catch{return null}}
+const keep=d=>{const all=load('duels',{});all[d.seed]=d;const k=Object.keys(all);if(k.length>20)delete all[k.find(x=>x!==String(d.seed))];save('duels',all)};
+const board=d=>`<h2>戰績</h2><ol class="board">${[...(d.rivals||[]),{n:load('nick','')||'你',s:d.score,me:1}].sort((a,b)=>b.s-a.s).map((p,i)=>`<li class="${p.me?'me':''}"><span>${i+1}</span><span>${esc(p.n)}${p.me&&load('nick','')?'（你）':''}</span><span>${p.s}</span></li>`).join('')}</ol>`;
+function wire(d){
+  const link=()=>{const n=$('nick').value.trim();if(!n){$('dmsg').textContent='先寫個名字，不然朋友不知道輸給誰。';$('nick').focus();return null}
+    save('nick',n);if(d.rivals?.length)$('board').innerHTML=board(d);
+    const ids=d.log.map(x=>x.id);
+    return SITE+'#vs='+pack({s:d.seed,l:d.li,d:ids,p:[...(d.rivals||[]).slice(-19).map(p=>[p.n,...ids.map(i=>p.log[i]||0)]),[n,...d.log.map(x=>x.pts)]]})};
+  const copy=async u=>{try{await navigator.clipboard.writeText(u);$('dmsg').textContent='已複製，貼給朋友就行。'}
+    catch{$('nick').value=u;$('nick').removeAttribute('maxlength');$('nick').select();$('dmsg').textContent='瀏覽器不給複製，請手動複製上面這串。'}};
+  $('copy').onclick=()=>{const u=link();if(u)copy(u)};
+  $('dare').onclick=async()=>{const u=link();if(!u)return;
+    const text=`《這部我看過》戰帖：同樣 10 首電影配樂，我 ${d.score} 分。你不是說你都看過？`;
+    if(!navigator.share)return copy(text+'\n'+u);
+    try{await navigator.share({text,url:u})}catch(e){if(e.name!=='AbortError')copy(text+'\n'+u)}}}
+function invite(){
+  const c=unpack(location.hash.slice(4));stopAll();show('end');
+  if(!c){$('end').innerHTML='<h2>這張戰帖壞了</h2><p>連結可能沒複製完整，請朋友再傳一次。</p><div class="start"><button class="go" id="back">自己先玩</button></div>';$('back').onclick=leave;return}
+  const mine=load('duels',{})[c.s],top=[...c.p].sort((a,b)=>b.s-a.s),last=c.p.at(-1);
+  const rivals=mine?c.p.filter(p=>!(p.s===mine.score&&mine.log.every(x=>p.log[x.id]===x.pts))):c.p;
+  if(mine){$('end').innerHTML='';history.replaceState(null,'',location.pathname+location.search);const d={...mine,mode:'vs',rec:false,rivals};keep(d);return finish(d)}
+  $('end').innerHTML=`<h2>戰帖</h2><h1 style="font-size:clamp(34px,10vw,54px)">${esc(last.n)} 說<br>這些他都看過</h1>
+    <ol class="board">${top.map((p,i)=>`<li><span>${i+1}</span><span>${esc(p.n)}</span><span>${p.s}</span></li>`).join('')}</ol>
+    <p>同樣 10 首電影配樂，每首先聽 ${LEVELS[c.l].len} 秒，${LEVELS[c.l].opts} 選 1，答越快分越高。只能打一次，不能換歌。</p>
+    <div class="start"><button class="go" id="accept">應戰</button></div><button id="back" style="width:100%">先不要</button>`;
+  $('back').onclick=leave;
+  $('accept').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);stopAll();
+    g={mode:'vs',seed:c.s,li:c.l,rivals,deck:[...c.films],lv:LEVELS[c.l],total:10,n:0,score:0,streak:0,lives:3,swaps:0,log:[],fails:0,teams:[]};
+    show('game');next()}}
+const leave=()=>{history.replaceState(null,'',location.pathname+location.search);home()};
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#vs='))invite()});
+
+addEventListener('keydown',e=>{if($('game').hidden||e.target.closest?.('a,input'))return;
   if(e.code==='Space'){e.preventDefault();play()}
   else if(e.key==='Enter'&&$('next')){e.preventDefault();$('next').click()}
   else if(/^[1-8]$/.test(e.key))$('choices').children[e.key-1]?.click()});
@@ -432,7 +497,7 @@ async function check(){
     $('rows').insertAdjacentHTML('beforeend',`<li><b>${s?'O':'X'}</b><span>${esc(f.zh)}<small>${esc(f.track)}</small></span><span>${s?'可播':'抓不到'}</span></li>`)}
   $('sum').textContent=`${F.length} 首中 ${n} 首可播`}
 lookup();
-location.hash==='#check'?check():home();
+location.hash==='#check'?check():location.hash.startsWith('#vs=')?invite():home();
 }
 </script>
 </body>
