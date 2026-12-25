@@ -721,9 +721,9 @@ function home(){
   const typed=set.ans==='type'&&['ten','life','stage'].includes(set.mode),l=st?STAGES[set.stage-1]:LEVELS[day?1:set.lv];
   $('lbox').hidden=st;$('sbox').hidden=!st;$('abox').hidden=!['ten','life','stage'].includes(set.mode);
   for(const b of['cats','tabs','levels'])for(const x of $(b).children)x.disabled=day;
-  $('setup').textContent=day?'今日場次固定：全部片單、影迷難度，沒有道具。':
+  $('setup').textContent=day?'每天一份考卷，大家的題目都一樣，明天才換。影迷難度，沒有道具。想要每場不同，請選別的玩法。':
     `先聽 ${l.len} 秒${set.mode==='party'?'，不給選項，用喊的。':`，${typed?'自己打片名':l.opts+' 選 1'}，限時 ${l.limit} 秒。`}${st?`目標 ${l.goal} 分。`:set.mode!=='party'&&l.x>1?`分數 ${l.x} 倍。`:''}`;
-  $('start').textContent=day&&dl?.d===today()?'看今天的成績':'開演'}
+  $('start').textContent=day&&dl?.d===today()?'看今天的成績':day&&load('dayp',null)?.d===today()?'接著打今天的':'開演'}
 
 /* ── 遊戲 ── */
 const au=new Audio();au.preload='auto';
@@ -745,7 +745,11 @@ $('start').onclick=()=>{
      items:extra?{cut:1,add:1,swap:1}:null,typed:extra&&set.ans==='type',log:[],fails:0,teams:Array.from({length:set.teams},()=>0)};
   if(set.mode==='stage'){g.stage=set.stage;g.base=0;g.passed=0;g.lv=STAGES[g.stage-1]}
   if(g.total===10)g.total=Math.min(10,g.deck.length);
+  const dp=load('dayp',null);
+  if(day&&dp?.d===today()){Object.assign(g,{log:dp.log,n:dp.log.length,score:dp.score,streak:dp.streak,right:dp.right});g.deck=g.deck.filter(f=>!g.log.some(x=>x.id===f.id))}
   show('game');next()};
+/* 今日場次每答一題就存，離開再回來從下一題接著打 */
+const keepDay=()=>{if(g.mode==='day')save('dayp',{d:today(),log:g.log,score:g.score,streak:g.streak,right:g.right})};
 $('quit').onclick=home;
 $('mute').onclick=()=>{$('mutetip').hidden=!$('mutetip').hidden};
 
@@ -763,6 +767,8 @@ async function next(auto){
       $('retry').onclick=()=>{g.fails=0;g.deck.push(f);next()};return}
     return next(auto)}
   g.fails=0;g.n++;
+  // 出過就記下來，中途離開也算；下一場先出沒出過的
+  if(g.mode!=='day'&&!g.rivals.length)save('recent',[...new Set([f.id,...load('recent',[])])].slice(0,Math.min(100,pool(g.cat).length>>1)));
   // r 是每題自己的亂數：同一張戰帖的曲目、片段位置、選項順序都一樣
   const at=Math.floor(r()*8),dice=r(),kind=['gold','fast','egg'][r()*3|0];
   const ev=EXTRA.includes(g.mode)&&g.n>1&&dice<.25?kind:null;
@@ -876,13 +882,13 @@ function reveal(ok,say){
   $('reveal').innerHTML=`${ask?`<div class="bonus"><p>加碼：誰寫的？答對 +200</p><div class="list">${three.map(b=>`<button>${esc(b)}</button>`).join('')}</div></div>`:''}
     ${team?`<h2>哪一隊先喊對？</h2><div class="teams">${g.teams.map((_,i)=>`<button data-t="${i}">第 ${i+1} 隊</button>`).join('')}<button data-t="-1">沒人對</button></div><p class="tally">${tally()}</p>`
           :`${g.rivals.length?'<p class="versus" id="versus"></p>':''}<button class="go" id="next">${last?(g.mode==='stage'?'看過關沒':'看結果'):'下一首'}</button>`}`;
-  versus();
+  versus();keepDay();
   if(team)$('reveal').querySelector('.teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.t;if(t>=0)g.teams[t]++;g.log.push({id:f.id,c:q.cue[0],ok:t>=0,pts:t>=0?`第 ${t+1} 隊`:'沒人'});next()};
   else{$('next').onclick=()=>next(true);
     const bx=$('reveal').querySelector('.bonus');
     if(bx)bx.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const hit=b.textContent===f.by;
       for(const x of bx.querySelectorAll('button')){x.disabled=true;if(x.textContent===f.by)x.className='right'}
-      if(hit){g.score+=200;g.log.at(-1).pts+=200;beep([880,1320])}else b.className='wrong';
+      if(hit){g.score+=200;g.log.at(-1).pts+=200;keepDay();beep([880,1320])}else b.className='wrong';
       $('who').textContent=f.by+'．';head();versus()}}
   scrollTo({top:0})}
 function versus(){const el=$('versus');if(!el)return;
@@ -916,7 +922,6 @@ function finish(old){
   if(!d){
     const ok=g.log.filter(x=>x.ok).length;
     d={mode:g.mode,seed:g.seed,li:g.li,rivals:g.rivals,cat:g.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,stage:g.stage,passed:g.passed,d:today()};
-    if(g.mode!=='day'&&!g.rivals.length)save('recent',[...new Set([...g.log.map(x=>x.id),...load('recent',[])])].slice(0,Math.min(100,pool(g.cat).length>>1)));
     if(g.mode==='day')save('day',d);
     if(g.mode==='vs')keep(d);
     if(g.mode!=='party'){const b=load('best',{});d.rec=g.score>(b[g.mode]||0);if(d.rec)save('best',{...b,[g.mode]:g.score})}}
