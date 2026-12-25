@@ -784,7 +784,7 @@ function home(){
   $('lbox').hidden=st;$('sbox').hidden=!st;$('abox').hidden=!['ten','life','stage'].includes(set.mode);
   for(const b of['cats','tabs','levels'])for(const x of $(b).children)x.disabled=day;
   $('setup').textContent=day?'每天一份考卷，大家的題目都一樣，明天才換。影迷難度，沒有道具。想要每場不同，請選別的玩法。':
-    `先聽 ${l.len} 秒${set.mode==='party'?'，不給選項，用喊的。':`，${typed?'自己打片名':l.opts+' 選 1'}，限時 ${l.limit} 秒。`}${st?`目標 ${l.goal} 分。`:set.mode!=='party'&&l.x>1?`分數 ${l.x} 倍。`:''}`;
+    `先聽 ${l.len} 秒${set.mode==='party'?'，不給選項，用喊的。':`，${typed?'自己打片名':l.opts+' 選 1'}，限時 ${l.limit} 秒，播放時不倒數。`}${st?`目標 ${l.goal} 分。`:set.mode!=='party'&&l.x>1?`分數 ${l.x} 倍。`:''}`;
   $('start').textContent=day&&dl?.d===today()?'看今天的成績':day&&load('dayp',null)?.d===today()?'接著打今天的':'開演'}
 
 /* ── 遊戲 ── */
@@ -880,8 +880,8 @@ function play(auto){
   au.play().then(()=>{if(q!==cur||cur.done)return;
     if(Math.abs(au.currentTime-cur.at)>1)au.currentTime=cur.at;
     cur.from=cur.at;
-    if(!cur.began){cur.began=performance.now();for(const b of $('choices').querySelectorAll('button,input'))b.disabled=false}
-    $('status').textContent='仔細聽';tools();cancelAnimationFrame(raf);tick()
+    if(!cur.began){cur.began=cur.at0=performance.now();for(const b of $('choices').querySelectorAll('button,input'))b.disabled=false}
+    $('status').textContent=g.mode==='party'?'仔細聽':'仔細聽，播放時不倒數';tools();cancelAnimationFrame(raf);tick()
   }).catch(async e=>{if(q!==cur||cur.done)return;cur.playing=false;
     if(auto===true&&e?.name==='NotAllowedError')return idle(); // 瀏覽器不准自動播，改由玩家點
     if(e?.name==='AbortError')return idle();
@@ -897,7 +897,8 @@ function tick(){
     if(t>=q.len||au.ended){au.pause();q.playing=false;idle()}
     else if(t>=0)$('leader').innerHTML=disc(String(Math.ceil(q.len-t)),Math.max(.001,t/q.len))}
   if(g.mode!=='party'){
-    q.left=Math.max(0,q.limit-(performance.now()-q.began)/1000);$('time').style.width=q.left/q.limit*100+'%';
+    // 播放時不倒數，聽多久都不會被打斷；分數仍照實際花掉的時間算
+    const now=performance.now();if(!q.playing)q.left=Math.max(0,q.left-(now-q.at0)/1000);q.at0=now;$('time').style.width=q.left/q.limit*100+'%';
     if(!q.left)return answer(null)}
   raf=requestAnimationFrame(tick)}
 
@@ -927,7 +928,7 @@ function typed(){const el=$('type'),v=norm(el.value);if(!v||q.done)return;
 function answer(i){
   if(q.done)return;q.done=true;cancelAnimationFrame(raf);
   const ok=i!=null&&q.opts[i]===q.f,sec=(performance.now()-q.began)/1000;let pts=0,gift='';
-  if(ok){g.streak++;g.right++;pts=Math.round(1000*(.4+.6*q.left/q.limit)*q.mult*times());g.score+=pts;beep(g.streak>2?[660,880,1175,1480]:[660,880,1175]);
+  if(ok){g.streak++;g.right++;pts=Math.round(1000*(.4+.6*Math.max(0,1-sec/q.limit))*q.mult*times());g.score+=pts;beep(g.streak>2?[660,880,1175,1480]:[660,880,1175]);
     if(q.ev==='egg'&&g.items){const k=Object.keys(ITEM)[Math.random()*3|0];g.items[k]++;gift=`送你「${ITEM[k]}」`}
     if(g.mode==='life'&&g.right%10===0&&g.lives<3){g.lives++;gift='補一條命'}
     else if(g.mode==='life'&&g.right%5===0)gift='升級，片段變短'}
@@ -973,7 +974,7 @@ function stageEnd(){
   if(!win||lastOne)return finish();
   au.pause();const nx=STAGES[g.stage];show('end');
   $('end').innerHTML=`<h2>第 ${g.stage} 關 ${g.lv.n}</h2><div class="big">過關</div><p class="rank">${got} 分，目標 ${g.lv.goal}</p><p>送你一個「${gift}」。</p>
-    <h2>第 ${g.stage+1} 關 ${nx.n}</h2><p>目標 ${nx.goal} 分，先聽 ${nx.len} 秒，${g.typed?'自己打片名':nx.opts+' 選 1'}，限時 ${nx.limit} 秒。</p>
+    <h2>第 ${g.stage+1} 關 ${nx.n}</h2><p>目標 ${nx.goal} 分，先聽 ${nx.len} 秒，${g.typed?'自己打片名':nx.opts+' 選 1'}，限時 ${nx.limit} 秒，播放時不倒數。</p>
     <div class="start"><button class="go" id="on">繼續看下去</button></div><button id="stop" style="width:100%">今天先到這</button>`;
   $('stop').onclick=()=>finish();
   $('on').onclick=()=>{g.stage++;g.lv=nx;g.base=g.score;g.n=0;
