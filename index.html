@@ -839,7 +839,9 @@ async function next(auto){
   if(ev==='fast')len=Math.max(1,len/2);
   // 錯的選項：難度越高，越多同一位配樂家；其餘挑同類型的片
   const solo=a=>{const o=[];for(const x of a)if(!o.some(y=>kin(x,y)))o.push(x);return o};
-  const rest=shuffle(F.filter(x=>x!==f&&!kin(x,f)&&(!RARE.has(x.zh)||g.lv.opts>4)),r),hard=g.cat?.[0]==='@'?rest.filter(x=>x.by===f.by).slice(0,g.lv.opts-1):g.lv.opts>4?rest.filter(x=>x.by===f.by).slice(0,g.lv.opts>6?3:1):[];
+  // 這場考過的片不再當錯的選項，不然一看就知道不是
+  const used=new Set(g.log.map(x=>x.id));
+  const rest=shuffle(F.filter(x=>x!==f&&!used.has(x.id)&&!kin(x,f)&&(!RARE.has(x.zh)||g.lv.opts>4)),r),hard=g.cat?.[0]==='@'?[...rest.filter(x=>x.by===f.by),...F.filter(x=>used.has(x.id)&&x.by===f.by&&!kin(x,f)).reverse()].slice(0,g.lv.opts-1):g.lv.opts>4?rest.filter(x=>x.by===f.by).slice(0,g.lv.opts>6?3:1):[];
   const near=rest.filter(x=>!hard.includes(x)&&[...x.tag].some(t=>f.tag.includes(t))).sort((a,b)=>(Math.abs(a.year-f.year)>12)-(Math.abs(b.year-f.year)>12)),far=rest.filter(x=>!hard.includes(x)&&!near.includes(x));
   q={f,cue,src,len,r,at,ev,mult:g.lv.x*(ev?EVENTS[ev][1]:1)*(g.typed?1.6:1),limit:g.lv.limit,left:g.lv.limit,began:0,hint:0,done:false,playing:false,
      opts:shuffle(solo([f,...hard,...near,...far]).slice(0,g.lv.opts),r)};
