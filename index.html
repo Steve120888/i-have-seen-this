@@ -98,7 +98,7 @@ a{color:inherit}
   <div id="tbox"><h2>隊數</h2><div class="chips" id="teams" role="radiogroup" aria-label="隊數"></div></div>
   <p class="note" id="setup" style="margin-top:8px"></p>
   <div class="start"><button class="go" id="start">開演</button></div>
-  <p class="note">試聽來自 Deezer 與 Apple Music 的公開 30 秒片段，需要連網。本作與電影片商、唱片公司無關。</p>
+  <p class="note">試聽來自 Apple Music 的公開 30 秒片段，需要連網。本作與電影片商、唱片公司無關。</p>
 </section>
 
 <section id="game" hidden>
@@ -122,82 +122,82 @@ a{color:inherit}
 <script>
 {
 /* ── 題庫 ──────────────────────────────────────────────
-   [Deezer track id, 片名, 原文片名, 年份, 配樂, 曲名, 分類, 劇情提示]
+   [Apple Music track id, 片名, 原文片名, 年份, 配樂, 曲名, 分類, 劇情提示]
    分類：A 動畫  S 科幻奇幻  X 動作冒險  D 劇情愛情  T 驚悚犯罪
-   加新片：到 https://api.deezer.com/search?q=關鍵字 找 id，貼一行就好 */
+   加新片：在 Apple Music 網頁打開那首歌，網址 ?i= 後面的數字就是 id，貼一行就好 */
 const F = [
-[1137370842,'星際效應','Interstellar',2014,'Hans Zimmer','Cornfield Chase','S','爸爸出差一趟，回家女兒比他老。'],
-[6524423,'全面啟動','Inception',2010,'Hans Zimmer','Time','SX','一群人搭飛機，全程都在睡覺，還算加班。'],
-[904628,'黑暗騎士','The Dark Knight',2008,'Hans Zimmer','Why So Serious?','XT','有錢人晚上不睡覺，跟一個化妝沒卸乾淨的人吵架。'],
-[3055975,'神鬼戰士','Gladiator',2000,'Hans Zimmer','Now We Are Free','XD','將軍被公司資遣，從基層重新打起。'],
-[24206451,'神鬼奇航：鬼盜船魔咒','Pirates of the Caribbean',2003,'Klaus Badelt',"He's a Pirate",'XS','走路不太穩的船長，想把自己的船要回來。'],
-[2511688,'達文西密碼','The Da Vinci Code',2006,'Hans Zimmer','Chevaliers de Sangreal','T','教授出差被捲進命案，然後開始逛博物館。'],
-[1458338372,'沙丘','Dune',2021,'Hans Zimmer',"Paul's Dream",'S','全家搬去一個沒水的地方，因為那裡有香料。'],
-[623727792,'功夫熊貓','Kung Fu Panda',2008,'Hans Zimmer','Oogway Ascends','AX','麵店小開體重超標，仍通過公司最重要的面試。'],
-[24307651,'獅子王','The Lion King',1994,'Hans Zimmer','This Land','A','繼承人離家出走，跟兩個朋友吃蟲度日。'],
-[493885742,'星際大戰','Star Wars',1977,'John Williams','Star Wars Main Title','SX','鄉下青年離家工作，後來發現主管是親戚。'],
-[2296192,'侏羅紀公園','Jurassic Park',1993,'John Williams','Theme From Jurassic Park','SX','主題樂園試營運，工程師下班順手關了電。'],
-[661779,'哈利波特：神秘的魔法石','Harry Potter',2001,'John Williams',"Hedwig's Theme",'S','住樓梯下的小孩，收到寄了幾百次的入學通知。'],
-[124188420,'E.T. 外星人','E.T. the Extra-Terrestrial',1982,'John Williams','Flying','S','小朋友在家偷養朋友，朋友一直想打電話。'],
-[518473892,'印第安納瓊斯系列：法櫃奇兵','Raiders of the Lost Ark',1981,'John Williams','Raiders March','X','大學教授調課頻繁，出差必帶鞭子。'],
-[3393078661,'大白鯊','Jaws',1975,'John Williams','Main Title','T','海邊生意太好，市長說沒事，大家繼續游。'],
-[6066638,'辛德勒的名單','Schindler’s List',1993,'John Williams',"Theme From Schindler's List",'D','一個商人把賺來的錢，全花在留住員工。'],
-[3579856,'超人','Superman',1978,'John Williams','Theme from Superman','XS','記者戴上眼鏡，全公司就認不出他。'],
-[110148734,'小鬼當家','Home Alone',1990,'John Williams','Somewhere in My Memory','D','全家出國過節，到了機上才想起少帶一個。'],
-[2228680,'神鬼交鋒','Catch Me If You Can',2002,'John Williams','Catch Me If You Can','TD','年輕人履歷造假，機師醫師律師都當過。'],
-[14628816,'魔戒首部曲：魔戒現身','The Fellowship of the Ring',2001,'Howard Shore','Concerning Hobbits','S','一群人走很遠的路，只為了退貨一枚戒指。'],
-[17000045,'鐵達尼號','Titanic',1997,'James Horner','Rose','D','搭船認識新朋友，結果那塊門板明明夠大。'],
-[4828156,'阿凡達','Avatar',2009,'James Horner','Becoming One of “The People”','S','遠端工作做到最後，決定直接搬去客戶那邊。'],
-[65442214,'梅爾吉勃遜之英雄本色','Braveheart',1995,'James Horner','For the Love of a Princess','XD','臉塗藍色的蘇格蘭人，站在馬前講了很久的話。'],
-[17479922,'阿甘正傳','Forrest Gump',1994,'Alan Silvestri','Forrest Gump Suite','D','在公車站跟陌生人聊天，聊完了整個二十世紀。'],
-[119871328,'回到未來','Back to the Future',1985,'Alan Silvestri','Back to the Future','S','高中生開車超速，差點害自己沒出生。'],
-[17840804,'復仇者聯盟','The Avengers',2012,'Alan Silvestri','The Avengers','XS','六個人的分組報告，前半段都在吵架。'],
-[3040776,'教父','The Godfather',1972,'Nino Rota','The Godfather Waltz','TD','家族企業接班問題，最不想接的那個接了。'],
-[66001185,'黃昏三鏢客','The Good, the Bad and the Ugly',1966,'Ennio Morricone','The Good, the Bad and the Ugly','X','三個人找一筆錢，最後在墓園互看很久。'],
-[75643386,'新天堂樂園','Cinema Paradiso',1988,'Ennio Morricone','Cinema Paradiso','D','小孩整天賴在放映室，長大收到一卷剪掉的片段。'],
-[570995,'教會','The Mission',1986,'Ennio Morricone',"Gabriel's Oboe",'D','有人走進叢林，靠一支雙簧管打開話題。'],
-[876476,'不可能的任務','Mission: Impossible',1996,'Lalo Schifrin','Mission: Impossible','XT','公司交辦的信看完會自己燒掉，主角從天花板下來。'],
-[1037326,'007 系列','James Bond',1962,'John Barry','The James Bond Theme','XT','公務員出差住五星級，自我介紹習慣講兩次姓。'],
-[99127208,'洛基','Rocky',1976,'Bill Conti','Gonna Fly Now','D','費城男子喝生雞蛋、跑樓梯，準備一場比賽。'],
-[41319291,'火戰車','Chariots of Fire',1981,'Vangelis','Chariots of Fire','D','一群白衣男子在海邊慢動作跑步，從此人人都學。'],
-[691086,'銀翼殺手','Blade Runner',1982,'Vangelis','Love Theme','S','雨一直下，有人專門測驗你是不是真人。'],
-[1097358,'剪刀手愛德華','Edward Scissorhands',1990,'Danny Elfman','Ice Dance','SD','社區新鄰居很會修樹，但不方便握手。'],
-[2466001205,'聖誕夜驚魂','The Nightmare Before Christmas',1993,'Danny Elfman',"What's This?",'A','萬聖節部門主管，擅自接了別部門的專案。'],
-[15220573,'蜘蛛人','Spider-Man',2002,'Danny Elfman','Main Title','XS','高中生校外教學被咬，之後打工老是遲到。'],
-[1412033732,'艾蜜莉的異想世界','Amélie',2001,'Yann Tiersen',"Comptine d'un autre été",'D','巴黎女服務生暗中幫助所有人，除了她自己。'],
-[137727915,'樂來越愛你','La La Land',2016,'Justin Hurwitz',"Mia & Sebastian's Theme",'D','塞車塞到大家下車跳舞，後來各自事業有成。'],
-[57428311,'社群網戰','The Social Network',2010,'Trent Reznor & Atticus Ross','Hand Covers Bruise','D','大學生被分手，寫了一個網站，然後一直被告。'],
-[4232526,'天外奇蹟','Up',2009,'Michael Giacchino','Married Life','A','開場十分鐘就讓你哭，剩下的時間在飛。'],
-[24185241,'超人特攻隊','The Incredibles',2004,'Michael Giacchino','The Glory Days','AX','保險公司員工背著太太，下班偷偷兼差。'],
-[696962792,'玩具總動員','Toy Story',1995,'Randy Newman',"You've Got a Friend in Me",'A','資深員工遇到會發光的新人，地位不保。'],
-[128946466,'怪獸電力公司','Monsters, Inc.',2001,'Randy Newman','Monsters, Inc.','A','能源公司夜班員工，不小心把客戶帶回家。'],
-[5167350,'海底總動員','Finding Nemo',2003,'Thomas Newman','Nemo Egg','A','單親爸爸橫越大洋找小孩，同伴記性很差。'],
-[879780582,'神隱少女','Spirited Away',2001,'久石讓',"One Summer's Day",'A','爸媽亂吃東西，小孩只好去澡堂打工。'],
-[872359722,'霍爾的移動城堡',"Howl's Moving Castle",2004,'久石讓','Merry-Go-Round of Life','A','做帽子的女生一夜變老，去幫帥哥打掃家裡。'],
-[1120340062,'龍貓','My Neighbor Totoro',1988,'久石讓','Totoro','A','搬去鄉下，鄰居很大隻，公車有毛。'],
-[879779942,'菊次郎的夏天','Kikujiro',1999,'久石讓','Summer','D','暑假找媽媽的小孩，配上一個不可靠的大叔。'],
-[1120333682,'魔法公主','Princess Mononoke',1997,'久石讓','Lady Eboshi','AS','工廠要開發森林，森林派了狼和一位少女來協調。'],
-[1172894012,'俘虜','Merry Christmas, Mr. Lawrence',1983,'坂本龍一','Merry Christmas Mr. Lawrence','D','配樂家自己也下去演，對手是搖滾明星，地點是戰俘營。'],
-[3195047,'末代皇帝','The Last Emperor',1987,'坂本龍一','The Last Emperor','D','三歲就任，六歲離職，最後去當園丁。'],
-[66906841,'花樣年華','In the Mood for Love',2000,'梅林茂',"Yumeji's Theme",'D','兩個鄰居在樓梯間買麵擦身而過，旗袍換了很多件。'],
-[13163276,'粉紅豹','The Pink Panther',1963,'Henry Mancini','The Pink Panther Theme','T','探長找一顆鑽石，找的過程損失更多。'],
-[143208544,'驚魂記','Psycho',1960,'Bernard Herrmann','Prelude','T','老闆跟媽媽感情很好的汽車旅館，不建議洗澡。'],
-[555263792,'月光光心慌慌','Halloween',1978,'John Carpenter','Halloween Theme','T','戴白面具的人走路很慢，但永遠追得上。'],
-[99930576,'大法師','The Exorcist',1973,'Mike Oldfield','Tubular Bells','T','女兒身體不適，醫生看完建議改找神父。'],
-[142745594,'魔鬼終結者2：審判日','Terminator 2',1991,'Brad Fiedel','Main Title','SX','同一張臉，第一次來殺你，第二次來當保母。'],
-[1764283727,'捍衛戰士','Top Gun',1986,'Harold Faltermeyer','Top Gun Anthem','X','飛行學校的學生，墨鏡比課本重要。'],
-[80538212,'比佛利山超級警探','Beverly Hills Cop',1984,'Harold Faltermeyer','Axel F','XT','底特律警察休假查案，順便往排氣管塞香蕉。'],
-[2364462315,'奧本海默','Oppenheimer',2023,'Ludwig Göransson','Can You Hear the Music','D','物理學家帶團隊去沙漠做專題，做完後悔一輩子。'],
-[462106672,'黑豹','Black Panther',2018,'Ludwig Göransson','Wakanda','XS','全世界最先進的國家，對外都說自己在種田。'],
-[767121772,'小丑','Joker',2019,'Hildur Guðnadóttir','Bathroom Dance','TD','派遣工想講笑話沒人笑，後來在樓梯跳舞。'],
-[119437636,'馴龍高手','How to Train Your Dragon',2010,'John Powell','Test Drive','A','村長兒子違反祖訓，偷偷養了全村的敵人。'],
-[5416678,'噩夢輓歌','Requiem for a Dream',2000,'Clint Mansell','Lux Aeterna','TD','四個人都以為只要再一下下就會變好。看完心情會很差。'],
-[11554108,'美麗人生','Life Is Beautiful',1997,'Nicola Piovani','La vita è bella','D','爸爸跟兒子說這是一場遊戲，第一名送坦克。'],
-[2949927,'傲慢與偏見','Pride & Prejudice',2005,'Dario Marianelli','Dawn','D','五個女兒的媽媽很急，有錢的那位先生很不會聊天。'],
-[88725241,'模仿遊戲','The Imitation Game',2014,'Alexandre Desplat','The Imitation Game','D','數學家不想跟人合作，寧可花大錢造一台機器。'],
-[74929085,'歡迎來到布達佩斯大飯店','The Grand Budapest Hotel',2014,'Alexandre Desplat','Mr. Moustafa','DT','飯店禮賓員繼承一幅畫，全片構圖都很對稱。'],
-[2684448,'暮光之城：無懼的愛','Twilight',2008,'Carter Burwell',"Bella's Lullaby",'SD','轉學生喜歡上一個不吃午餐、曬太陽會發亮的同學。'],
-[3148811,'黑色追緝令','Pulp Fiction',1994,'Dick Dale','Misirlou','T','兩個殺手上班前先聊漢堡，全片順序是亂的。']
+[1533984393,'星際效應','Interstellar',2014,'Hans Zimmer','Cornfield Chase','S','爸爸出差一趟，回家女兒比他老。'],
+[380350246,'全面啟動','Inception',2010,'Hans Zimmer','Time','SX','一群人搭飛機，全程都在睡覺，還算加班。'],
+[284530521,'黑暗騎士','The Dark Knight',2008,'Hans Zimmer','Why So Serious?','XT','有錢人晚上不睡覺，跟一個化妝沒卸乾淨的人吵架。'],
+[1440563274,'神鬼戰士','Gladiator',2000,'Hans Zimmer','Now We Are Free','XD','將軍被公司資遣，從基層重新打起。'],
+[1440650203,'神鬼奇航：鬼盜船魔咒','Pirates of the Caribbean',2003,'Klaus Badelt',"He's a Pirate",'XS','走路不太穩的船長，想把自己的船要回來。'],
+[1440770033,'達文西密碼','The Da Vinci Code',2006,'Hans Zimmer','Chevaliers de Sangreal','T','教授出差被捲進命案，然後開始逛博物館。'],
+[1580377539,'沙丘','Dune',2021,'Hans Zimmer',"Paul's Dream",'S','全家搬去一個沒水的地方，因為那裡有香料。'],
+[1450669519,'功夫熊貓','Kung Fu Panda',2008,'Hans Zimmer','Oogway Ascends','AX','麵店小開體重超標，仍通過公司最重要的面試。'],
+[1445732935,'獅子王','The Lion King',1994,'Hans Zimmer','This Land','A','繼承人離家出走，跟兩個朋友吃蟲度日。'],
+[1440726842,'星際大戰','Star Wars',1977,'John Williams','Star Wars Main Title','SX','鄉下青年離家工作，後來發現主管是親戚。'],
+[1440800213,'侏羅紀公園','Jurassic Park',1993,'John Williams','Theme From Jurassic Park','SX','主題樂園試營運，工程師下班順手關了電。'],
+[89285956,'哈利波特：神秘的魔法石','Harry Potter',2001,'John Williams',"Hedwig's Theme",'S','住樓梯下的小孩，收到寄了幾百次的入學通知。'],
+[1442885035,'E.T. 外星人','E.T. the Extra-Terrestrial',1982,'John Williams','Flying','S','小朋友在家偷養朋友，朋友一直想打電話。'],
+[1594160833,'印第安納瓊斯系列：法櫃奇兵','Raiders of the Lost Ark',1981,'John Williams','Raiders March','X','大學教授調課頻繁，出差必帶鞭子。'],
+[1842229145,'大白鯊','Jaws',1975,'John Williams','Main Title','T','海邊生意太好，市長說沒事，大家繼續游。'],
+[1440502971,'辛德勒的名單','Schindler’s List',1993,'John Williams',"Theme From Schindler's List",'D','一個商人把賺來的錢，全花在留住員工。'],
+[50235930,'超人','Superman',1978,'John Williams','Theme from Superman','XS','記者戴上眼鏡，全公司就認不出他。'],
+[1049529734,'小鬼當家','Home Alone',1990,'John Williams','Somewhere in My Memory','D','全家出國過節，到了機上才想起少帶一個。'],
+[1443084900,'神鬼交鋒','Catch Me If You Can',2002,'John Williams','Catch Me If You Can','TD','年輕人履歷造假，機師醫師律師都當過。'],
+[323714096,'魔戒首部曲：魔戒現身','The Fellowship of the Ring',2001,'Howard Shore','Concerning Hobbits','S','一群人走很遠的路，只為了退貨一枚戒指。'],
+[205743853,'鐵達尼號','Titanic',1997,'James Horner','Rose','D','搭船認識新朋友，結果那塊門板明明夠大。'],
+[342383803,'阿凡達','Avatar',2009,'James Horner','Becoming One of “The People”','S','遠端工作做到最後，決定直接搬去客戶那邊。'],
+[1440773933,'梅爾吉勃遜之英雄本色','Braveheart',1995,'James Horner','For the Love of a Princess','XD','臉塗藍色的蘇格蘭人，站在馬前講了很久的話。'],
+[418557001,'阿甘正傳','Forrest Gump',1994,'Alan Silvestri','Forrest Gump Suite','D','在公車站跟陌生人聊天，聊完了整個二十世紀。'],
+[423781842,'回到未來','Back to the Future',1985,'Alan Silvestri','Back to the Future','S','高中生開車超速，差點害自己沒出生。'],
+[1440663698,'復仇者聯盟','The Avengers',2012,'Alan Silvestri','The Avengers','XS','六個人的分組報告，前半段都在吵架。'],
+[1440844680,'教父','The Godfather',1972,'Nino Rota','The Godfather Waltz','TD','家族企業接班問題，最不想接的那個接了。'],
+[486088027,'黃昏三鏢客','The Good, the Bad and the Ugly',1966,'Ennio Morricone','The Good, the Bad and the Ugly','X','三個人找一筆錢，最後在墓園互看很久。'],
+[830673236,'新天堂樂園','Cinema Paradiso',1988,'Ennio Morricone','Cinema Paradiso','D','小孩整天賴在放映室，長大收到一卷剪掉的片段。'],
+[714408605,'教會','The Mission',1986,'Ennio Morricone',"Gabriel's Oboe",'D','有人走進叢林，靠一支雙簧管打開話題。'],
+[1444100762,'不可能的任務','Mission: Impossible',1996,'Lalo Schifrin','Mission: Impossible','XT','公司交辦的信看完會自己燒掉，主角從天花板下來。'],
+[320502228,'007 系列','James Bond',1962,'John Barry','The James Bond Theme','XT','公務員出差住五星級，自我介紹習慣講兩次姓。'],
+[1440832696,'洛基','Rocky',1976,'Bill Conti','Gonna Fly Now','D','費城男子喝生雞蛋、跑樓梯，準備一場比賽。'],
+[1450958914,'火戰車','Chariots of Fire',1981,'Vangelis','Chariots of Fire','D','一群白衣男子在海邊慢動作跑步，從此人人都學。'],
+[1444293854,'銀翼殺手','Blade Runner',1982,'Vangelis','Love Theme','S','雨一直下，有人專門測驗你是不是真人。'],
+[1440790067,'剪刀手愛德華','Edward Scissorhands',1990,'Danny Elfman','Ice Dance','SD','社區新鄰居很會修樹，但不方便握手。'],
+[1440662601,'聖誕夜驚魂','The Nightmare Before Christmas',1993,'Danny Elfman',"What's This?",'A','萬聖節部門主管，擅自接了別部門的專案。'],
+[264542090,'蜘蛛人','Spider-Man',2002,'Danny Elfman','Main Title','XS','高中生校外教學被咬，之後打工老是遲到。'],
+[1575400467,'艾蜜莉的異想世界','Amélie',2001,'Yann Tiersen',"Comptine d'un autre été",'D','巴黎女服務生暗中幫助所有人，除了她自己。'],
+[1440863816,'樂來越愛你','La La Land',2016,'Justin Hurwitz',"Mia & Sebastian's Theme",'D','塞車塞到大家下車跳舞，後來各自事業有成。'],
+[395740925,'社群網戰','The Social Network',2010,'Trent Reznor & Atticus Ross','Hand Covers Bruise','D','大學生被分手，寫了一個網站，然後一直被告。'],
+[1440617708,'天外奇蹟','Up',2009,'Michael Giacchino','Married Life','A','開場十分鐘就讓你哭，剩下的時間在飛。'],
+[1440782084,'超人特攻隊','The Incredibles',2004,'Michael Giacchino','The Glory Days','AX','保險公司員工背著太太，下班偷偷兼差。'],
+[1452873021,'玩具總動員','Toy Story',1995,'Randy Newman',"You've Got a Friend in Me",'A','資深員工遇到會發光的新人，地位不保。'],
+[1444209190,'怪獸電力公司','Monsters, Inc.',2001,'Randy Newman','Monsters, Inc.','A','能源公司夜班員工，不小心把客戶帶回家。'],
+[1734524524,'海底總動員','Finding Nemo',2003,'Thomas Newman','Nemo Egg','A','單親爸爸橫越大洋找小孩，同伴記性很差。'],
+[883501723,'神隱少女','Spirited Away',2001,'久石讓',"One Summer's Day",'A','爸媽亂吃東西，小孩只好去澡堂打工。'],
+[1498699387,'霍爾的移動城堡',"Howl's Moving Castle",2004,'久石讓','Merry-Go-Round of Life','A','做帽子的女生一夜變老，去幫帥哥打掃家裡。'],
+[882410533,'龍貓','My Neighbor Totoro',1988,'久石讓','Totoro','A','搬去鄉下，鄰居很大隻，公車有毛。'],
+[1498700482,'菊次郎的夏天','Kikujiro',1999,'久石讓','Summer','D','暑假找媽媽的小孩，配上一個不可靠的大叔。'],
+[883501063,'魔法公主','Princess Mononoke',1997,'久石讓','Lady Eboshi','AS','工廠要開發森林，森林派了狼和一位少女來協調。'],
+[1500818105,'俘虜','Merry Christmas, Mr. Lawrence',1983,'坂本龍一','Merry Christmas Mr. Lawrence','D','配樂家自己也下去演，對手是搖滾明星，地點是戰俘營。'],
+[714659383,'末代皇帝','The Last Emperor',1987,'坂本龍一','The Last Emperor','D','三歲就任，六歲離職，最後去當園丁。'],
+[641605071,'花樣年華','In the Mood for Love',2000,'梅林茂',"Yumeji's Theme",'D','兩個鄰居在樓梯間買麵擦身而過，旗袍換了很多件。'],
+[310724835,'粉紅豹','The Pink Panther',1963,'Henry Mancini','The Pink Panther Theme','T','探長找一顆鑽石，找的過程損失更多。'],
+[1440795713,'驚魂記','Psycho',1960,'Bernard Herrmann','Prelude','T','老闆跟媽媽感情很好的汽車旅館，不建議洗澡。'],
+[1478145271,'月光光心慌慌','Halloween',1978,'John Carpenter','Halloween Theme','T','戴白面具的人走路很慢，但永遠追得上。'],
+[1443259735,'大法師','The Exorcist',1973,'Mike Oldfield','Tubular Bells','T','女兒身體不適，醫生看完建議改找神父。'],
+[1440895540,'魔鬼終結者2：審判日','Terminator 2',1991,'Brad Fiedel','Main Title','SX','同一張臉，第一次來殺你，第二次來當保母。'],
+[387194700,'捍衛戰士','Top Gun',1986,'Harold Faltermeyer','Top Gun Anthem','X','飛行學校的學生，墨鏡比課本重要。'],
+[1440857098,'比佛利山超級警探','Beverly Hills Cop',1984,'Harold Faltermeyer','Axel F','XT','底特律警察休假查案，順便往排氣管塞香蕉。'],
+[1697599275,'奧本海默','Oppenheimer',2023,'Ludwig Göransson','Can You Hear the Music','D','物理學家帶團隊去沙漠做專題，做完後悔一輩子。'],
+[1440629089,'黑豹','Black Panther',2018,'Ludwig Göransson','Wakanda','XS','全世界最先進的國家，對外都說自己在種田。'],
+[1481598347,'小丑','Joker',2019,'Hildur Guðnadóttir','Bathroom Dance','TD','派遣工想講笑話沒人笑，後來在樓梯跳舞。'],
+[1440755450,'馴龍高手','How to Train Your Dragon',2010,'John Powell','Test Drive','A','村長兒子違反祖訓，偷偷養了全村的敵人。'],
+[41228839,'噩夢輓歌','Requiem for a Dream',2000,'Clint Mansell','Lux Aeterna','TD','四個人都以為只要再一下下就會變好。看完心情會很差。'],
+[437514899,'美麗人生','Life Is Beautiful',1997,'Nicola Piovani','La vita è bella','D','爸爸跟兒子說這是一場遊戲，第一名送坦克。'],
+[1440777843,'傲慢與偏見','Pride & Prejudice',2005,'Dario Marianelli','Dawn','D','五個女兒的媽媽很急，有錢的那位先生很不會聊天。'],
+[932241040,'模仿遊戲','The Imitation Game',2014,'Alexandre Desplat','The Imitation Game','D','數學家不想跟人合作，寧可花大錢造一台機器。'],
+[1440790036,'歡迎來到布達佩斯大飯店','The Grand Budapest Hotel',2014,'Alexandre Desplat','Mr. Moustafa','DT','飯店禮賓員繼承一幅畫，全片構圖都很對稱。'],
+[296443967,'暮光之城：無懼的愛','Twilight',2008,'Carter Burwell',"Bella's Lullaby",'SD','轉學生喜歡上一個不吃午餐、曬太陽會發亮的同學。'],
+[1469583198,'黑色追緝令','Pulp Fiction',1994,'Dick Dale','Misirlou','T','兩個殺手上班前先聊漢堡，全片順序是亂的。']
 ].map(([id,zh,en,year,by,track,tag,clue])=>({id,zh,en,year,by,track,tag,clue}));
 
 const MODES=[
@@ -222,7 +222,7 @@ const shuffle=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());
 const pool=c=>F.filter(f=>c==='all'||(c==='old'?f.year<1990:f.tag.includes(c)));
 
-/* ── 音源：Deezer 用 id 直接取；失敗改查 Apple Music；再失敗就換題 ── */
+/* ── 音源：Apple Music 用 id 一次查完整份題庫；缺的那首就換題 ── */
 let jn=0;
 const jsonp=(url,ms=7000)=>new Promise((ok,no)=>{
   const cb='jp'+(++jn),s=document.createElement('script');
@@ -230,25 +230,11 @@ const jsonp=(url,ms=7000)=>new Promise((ok,no)=>{
   const t=setTimeout(()=>done(no,Error('timeout')),ms);
   window[cb]=d=>done(ok,d);s.onerror=()=>done(no,Error('network'));
   s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.append(s)});
-const flat=s=>s.normalize('NFD').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
-const ARTIST={'久石讓':'Joe Hisaishi','坂本龍一':'Ryuichi Sakamoto','梅林茂':'Shigeru Umebayashi'};
-const cache=new Map();
-async function source(f){
-  const c=cache.get(f.id);
-  if(c&&Date.now()-c.at<6e5)return c;
-  let r=null;
-  try{const d=await jsonp('https://api.deezer.com/track/'+f.id+'?output=jsonp');
-    if(d.preview)r={url:d.preview,img:d.album?.cover_medium,link:d.link,from:'Deezer'}}catch{}
-  if(!r){ // 先找同一首；找不到就用同一部片原聲帶裡的其他曲子，答案一樣正確
-    const who=ARTIST[f.by]||f.by.split(' & ')[0],ask=async(term,cc,test)=>{try{
-      const d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&lang=en_us&limit=25&country='+cc+'&term='+encodeURIComponent(term));
-      const h=d.results.find(x=>x.previewUrl&&flat(x.artistName).includes(flat(who))&&test(x));
-      return h&&{url:h.previewUrl,img:h.artworkUrl100?.replace('100x100','300x300'),link:h.trackViewUrl,track:h.trackName}}catch{}};
-    const same=x=>flat(x.trackName).includes(flat(f.track)),film=x=>flat(x.collectionName||'').includes(flat(f.en));
-    for(const cc of['TW','US'])r??=await ask(who+' '+f.track,cc,x=>same(x)&&(flat(f.track)!=='maintitle'&&flat(f.track)!=='prelude'&&flat(f.track)!=='lovetheme'||film(x)))||await ask(who+' '+f.en,cc,film)||null;
-    if(r)r.from='Apple'}
-  if(!r)return null;
-  r.at=Date.now();cache.set(f.id,r);return r}
+const songs=new Map();let asking=null;
+const lookup=()=>asking??=jsonp('https://itunes.apple.com/lookup?country=TW&id='+F.map(f=>f.id).join(','),12000)
+  .then(d=>d.results.forEach(x=>x.previewUrl&&songs.set(x.trackId,{url:x.previewUrl,img:x.artworkUrl100?.replace('100x100','300x300'),link:x.trackViewUrl})))
+  .catch(()=>{}).finally(()=>{asking=null});
+async function source(f){if(!songs.has(f.id))await lookup();return songs.get(f.id)||null}
 
 /* ── 音效 ── */
 let ac;
@@ -346,7 +332,7 @@ function play(){
     if(!cur.began){cur.began=performance.now();for(const b of $('choices').children)b.disabled=false}
     $('status').textContent='仔細聽';tools();cancelAnimationFrame(raf);tick()
   }).catch(async()=>{if(q!==cur||cur.done)return;cur.playing=false;$('status').textContent='重新拿片中';
-    cache.delete(cur.f.id);const s=await source(cur.f);if(q!==cur||cur.done)return;
+    songs.delete(cur.f.id);const s=await source(cur.f);if(q!==cur||cur.done)return;
     if(s){cur.src=s;au.src=s.url;au.load();$('status').textContent='好了，再點一次播放'}else{g.n--;next()}})}
 $('leader').onclick=play;
 
@@ -384,7 +370,7 @@ function reveal(ok){
   const team=g.mode==='party',by=[...new Set(F.map(x=>x.by))].filter(b=>b!==f.by);
   const three=shuffle([f.by,...shuffle(by,g.r).slice(0,2)],g.r);
   $('reveal').innerHTML=`<div class="card"><img alt="" src="${esc(s.img||'')}"><div><strong>${esc(f.zh)}</strong><span>${esc(f.en)}．${f.year}</span>
-    <span>曲名：${esc(s.track||f.track)}</span><span id="who">${ok&&!team?'':'音樂：'+esc(f.by)}</span>${s.link?`<span><a href="${esc(s.link)}" target="_blank" rel="noopener">聽完整版</a></span>`:''}</div></div>
+    <span>曲名：${esc(f.track)}</span><span id="who">${ok&&!team?'':'音樂：'+esc(f.by)}</span>${s.link?`<span><a href="${esc(s.link)}" target="_blank" rel="noopener">聽完整版</a></span>`:''}</div></div>
     ${ok&&!team?`<div class="bonus"><p>加碼：這首是誰的？答對 +200</p><div class="list">${three.map(b=>`<button>${esc(b)}</button>`).join('')}</div></div>`:''}
     ${team?`<h2>哪一隊先喊對？</h2><div class="teams">${g.teams.map((_,i)=>`<button data-t="${i}">第 ${i+1} 隊</button>`).join('')}<button data-t="-1">沒人對</button></div><p class="tally">${tally()}</p>`
           :`<button class="go" id="next">${last?'看結果':'下一首'}</button>`}`;
@@ -441,11 +427,11 @@ addEventListener('keydown',e=>{if($('game').hidden||e.target.closest?.('a'))retu
 /* ── 題庫檢查：網址後面加 #check ── */
 async function check(){
   show('end');$('end').innerHTML='<h2>題庫檢查</h2><p id="sum"></p><ul class="log" id="rows"></ul>';
-  const n={Deezer:0,Apple:0,no:0};
-  for(const f of F){const s=await source(f);n[s?s.from:'no']++;
-    $('rows').insertAdjacentHTML('beforeend',`<li><b>${s?'O':'X'}</b><span>${esc(f.zh)}<small>${esc(s?.track||f.track)}</small></span><span>${s?s.from:'抓不到'}</span></li>`);
-    $('sum').textContent=`已查 ${n.Deezer+n.Apple+n.no} / ${F.length}：Deezer ${n.Deezer}，Apple ${n.Apple}，抓不到 ${n.no}`;
-    if(s?.from!=='Deezer')await new Promise(r=>setTimeout(r,3000))}} // Apple 有每分鐘次數限制
+  let n=0;
+  for(const f of F){const s=await source(f);if(s)n++;
+    $('rows').insertAdjacentHTML('beforeend',`<li><b>${s?'O':'X'}</b><span>${esc(f.zh)}<small>${esc(f.track)}</small></span><span>${s?'可播':'抓不到'}</span></li>`)}
+  $('sum').textContent=`${F.length} 首中 ${n} 首可播`}
+lookup();
 location.hash==='#check'?check():home();
 }
 </script>
