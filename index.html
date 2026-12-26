@@ -1041,7 +1041,7 @@ const RARE=new Set('萬夫莫敵|巴黎，德州|飛越杜鵑窩|英倫情人|�
 
 const MODES=[
  {k:'ten',n:'十題快打',d:'10 首，答越快分越高'},
- {k:'life',n:'撐到最後',d:'3 條命，每答對 5 首補一條命，片段也變短'},
+ {k:'life',n:'撐到最後',d:'5 條命，越後面片段越短、選項越多，每答對 10 首補一條命'},
  {k:'stage',n:'一路看到片尾',d:'10 關，每關 5 首，分數達標才能進下一關'},
  {k:'day',n:'今日場次',d:'每天 5 首，大家同一份考卷'},
  {k:'vs',n:'好友對戰',d:'你先打 10 首，再傳戰帖給朋友比高下'},
@@ -1161,7 +1161,7 @@ $('start').onclick=()=>{
   deck=[...deck.filter(f=>!recent.includes(f.id)),...deck.filter(f=>recent.includes(f.id))];
   deck=mix(deck,cat,rng(seed^977));
   if(set.mode==='vs'&&deck.length<10)deck.push(...shuffle(F.filter(f=>!deck.includes(f)),rng(seed+1))); // 戰帖一定要 10 首
-  g={mode:set.mode,seed,li,cat,rivals:[],deck,lv:LEVELS[li],total:{ten:10,vs:10,day:5,life:Infinity,party:10,stage:5}[set.mode],n:0,score:0,streak:0,lives:3,right:0,
+  g={mode:set.mode,seed,li,cat,rivals:[],deck,lv:LEVELS[li],total:{ten:10,vs:10,day:5,life:Infinity,party:10,stage:5}[set.mode],n:0,score:0,streak:0,lives:5,right:0,
      items:extra?{cut:1,add:1,swap:1}:null,typed:extra&&set.ans==='type',log:[],fails:0,teams:Array.from({length:set.teams},()=>0)};
   if(set.mode==='stage'){g.stage=set.stage;g.base=0;g.passed=0;g.lv=STAGES[g.stage-1]}
   if(g.total===10)g.total=Math.min(10,g.deck.length);
@@ -1192,17 +1192,17 @@ async function next(auto){
   // r 是每題自己的亂數：同一張戰帖的曲目、片段位置、選項順序都一樣
   const at=Math.floor(r()*8),dice=r(),kind=['gold','fast','egg'][r()*3|0];
   const ev=EXTRA.includes(g.mode)&&g.n>1&&dice<.25?kind:null;
-  let len=g.lv.len;
-  if(g.mode==='life')len=Math.max(1.5,Math.round(len*Math.pow(.85,g.right/5|0)*2)/2);
+  let len=g.lv.len;const many=g.mode==='life'?Math.min(8,g.lv.opts+2*(g.right/10|0)):g.lv.opts;
+  if(g.mode==='life')len=Math.max(1.5,Math.round(len*Math.pow(.8,g.right/5|0)*2)/2);
   if(ev==='fast')len=Math.max(1,len/2);
   // 錯的選項：難度越高，越多同一位配樂家；其餘挑同類型的片
   const solo=a=>{const o=[];for(const x of a)if(!o.some(y=>kin(x,y)))o.push(x);return o};
   // 這場考過的片不再當錯的選項，不然一看就知道不是
   const used=new Set(g.log.map(x=>x.id));
-  const rest=shuffle(F.filter(x=>x!==f&&!used.has(x.id)&&!kin(x,f)&&(!RARE.has(x.zh)||g.lv.opts>4)),r),hard=g.cat?.[0]==='@'?[...rest.filter(x=>x.by===f.by),...F.filter(x=>used.has(x.id)&&x.by===f.by&&!kin(x,f)).reverse()].slice(0,g.lv.opts-1):g.lv.opts>4?rest.filter(x=>x.by===f.by).slice(0,g.lv.opts>6?3:1):[];
+  const rest=shuffle(F.filter(x=>x!==f&&!used.has(x.id)&&!kin(x,f)&&(!RARE.has(x.zh)||many>4)),r),hard=g.cat?.[0]==='@'?[...rest.filter(x=>x.by===f.by),...F.filter(x=>used.has(x.id)&&x.by===f.by&&!kin(x,f)).reverse()].slice(0,many-1):many>4?rest.filter(x=>x.by===f.by).slice(0,many>6?3:1):[];
   const near=rest.filter(x=>!hard.includes(x)&&[...x.tag].some(t=>f.tag.includes(t))).sort((a,b)=>(Math.abs(a.year-f.year)>12)-(Math.abs(b.year-f.year)>12)),far=rest.filter(x=>!hard.includes(x)&&!near.includes(x));
   q={f,cue,src,len,r,at,ev,mult:g.lv.x*(ev?EVENTS[ev][1]:1)*(g.typed?1.6:1),limit:g.lv.limit+(g.typed?15:0),extra:0,began:0,hint:0,done:false,playing:false,
-     opts:shuffle(solo([f,...hard,...near,...far]).slice(0,g.lv.opts),r)};
+     opts:shuffle(solo([f,...hard,...near,...far]).slice(0,many),r)};
   au.src=src.url;au.load();
   if(ev){$('event').textContent=EVENTS[ev][0];$('event').hidden=false}
   if(g.typed){$('choices').innerHTML='<form autocomplete="off"><input id="type" aria-label="片名" placeholder="打片名，中英文都行" enterkeyhint="send" disabled><button class="send" disabled>送出</button><button type="button" class="giveup" disabled>不知道</button></form>';
@@ -1296,7 +1296,7 @@ function answer(i){
   const ok=i!=null&&q.opts[i]===q.f,sec=gone();let pts=0,gift='';
   if(ok){pts=worth(sec);g.streak++;g.right++;g.score+=pts;beep(g.streak>2?[660,880,1175,1480]:[660,880,1175]);
     if(q.ev==='egg'&&g.items){const k=Object.keys(ITEM)[Math.random()*3|0];g.items[k]++;gift=`送你「${ITEM[k]}」`}
-    if(g.mode==='life'&&g.right%5===0){gift=(g.lives<3?'補一條命，':'')+'片段變短';g.lives=Math.min(3,g.lives+1)}}
+    if(g.mode==='life'&&g.right%5===0){const ten=g.right%10===0;gift=(ten&&g.lives<5?'補一條命，':'')+'片段變短'+(ten&&g.lv.opts+2*(g.right/10-1)<8&&!g.typed?'、選項變多':'');if(ten)g.lives=Math.min(5,g.lives+1)}}
   else{g.streak=0;if(g.mode==='life')g.lives--;beep([220,165],'sawtooth')}
   g.log.push({id:q.f.id,c:q.cue[0],ok,pts,t:Math.round(sec*10)/10});
   if(g.typed)$('choices').innerHTML='';
@@ -1446,7 +1446,7 @@ function invite(){
     <div class="start"><button class="go" id="accept">應戰</button></div><button id="back" style="width:100%">先不要</button>`;
   $('back').onclick=leave;
   $('accept').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);stopAll();
-    g={mode:'vs',seed:c.s,li:c.l,cat:c.c,rivals,deck:[...c.films],lv:LEVELS[c.l],total:10,n:0,score:0,streak:0,lives:3,right:0,items:null,log:[],fails:0,teams:[]};
+    g={mode:'vs',seed:c.s,li:c.l,cat:c.c,rivals,deck:[...c.films],lv:LEVELS[c.l],total:10,n:0,score:0,streak:0,lives:5,right:0,items:null,log:[],fails:0,teams:[]};
     show('game');next()}}
 const leave=()=>{history.replaceState(null,'',location.pathname+location.search);home()};
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#vs='))invite()});
