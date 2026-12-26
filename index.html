@@ -5,8 +5,16 @@
 <title>這部我看過｜電影配樂猜片名</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="聽幾秒電影配樂，猜出是哪部片。嘴上說看過的，耳朵要能證明。">
-<meta property="og:title" content="這部我看過｜電影配樂猜片名">
-<meta property="og:description" content="聽幾秒電影配樂，猜出是哪部片。嘴上說看過的，耳朵要能證明。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="這部我看過">
+<meta property="og:url" content="https://steve120888.github.io/i-have-seen-this/">
+<meta property="og:title" content="聽 8 秒配樂，你猜得出是哪部電影嗎？">
+<meta property="og:description" content="10 首 2015 年後的電影配樂，免註冊免下載，點開就玩。">
+<meta property="og:image" content="https://steve120888.github.io/i-have-seen-this/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="這部我看過：聽 8 秒，猜哪部電影">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
 <style>
@@ -122,7 +130,9 @@ a{color:inherit}
     <div class="mini" id="mini" aria-hidden="true"></div>
   </div>
   <p><b id="total"></b>，聽幾秒猜是哪部。嘴上說看過的，耳朵要能證明。</p>
-  <h2>玩法</h2><div class="list" id="modes" role="radiogroup" aria-label="玩法"></div>
+  <div class="start" style="margin-bottom:8px"><button class="go" id="quick">直接開始</button></div>
+  <p class="note">10 首 2015 年後的電影，先聽 8 秒，4 選 1。</p>
+  <h2>自己選玩法</h2><div class="list" id="modes" role="radiogroup" aria-label="玩法"></div>
   <h2>片單</h2><div class="tabs" id="tabs" role="tablist" aria-label="片單分法"></div><div class="chips" id="cats" role="radiogroup" aria-label="片單"></div>
   <div id="lbox"><h2>難度</h2><div class="chips" id="levels" role="radiogroup" aria-label="難度"></div></div>
   <div id="sbox"><h2>從第幾關開始</h2><div class="chips" id="stages" role="radiogroup" aria-label="關卡"></div></div>
@@ -1124,7 +1134,7 @@ const cover=(url,ok)=>`<svg viewBox="0 0 200 200"><defs><clipPath id="cp"><circl
   <circle cx="100" cy="100" r="92" fill="none" stroke="${ok?'#1d6a45':'#c9281a'}" stroke-width="10"/></svg>`;
 
 /* ── 首頁 ── */
-const set={mode:'ten',cat:'all',lv:1,teams:2,stage:1,ans:'pick',...load('set',{})};
+const set={mode:'ten',cat:'new',lv:0,teams:2,stage:1,ans:'pick',...load('set',{})};
 const show=id=>{for(const s of['home','game','end'])$(s).hidden=s!==id;scrollTo(0,0)};
 const radio=(box,items,key,cls)=>{
   $(box).innerHTML=items.map(([v,h])=>`<button role="radio" class="${cls}" data-v="${v}" aria-checked="${String(set[key])===String(v)}">${h}</button>`).join('');
@@ -1157,7 +1167,11 @@ const au=new Audio();au.preload='auto';
 let g=null,q=null,raf=0,token=0;
 function stopAll(){token++;cancelAnimationFrame(raf);au.pause();au.onended=null;g=q=null}
 const EXTRA=['ten','life','stage']; // 有道具和隨機事件的玩法；今日場次與對戰要公平，所以沒有
-$('start').onclick=()=>{
+$('start').onclick=()=>begin();
+$('quick').onclick=()=>begin(true);
+/* 直接開始：新片、一般觀眾難度，沒有道具和隨機事件，打完可以把同一份考卷傳出去 */
+function begin(quick,base=set){
+  const set=quick?{...base,mode:'vs',cat:'new',lv:0}:base;
   const day=set.mode==='day',dl=load('day',null);
   if(day&&dl?.d===today())return finish(dl);
   if(set.mode==='room')return door();
@@ -1175,7 +1189,7 @@ $('start').onclick=()=>{
   if(g.total===10)g.total=Math.min(10,g.deck.length);
   const dp=load('dayp',null);
   if(day&&dp?.d===today()){Object.assign(g,{log:dp.log,n:dp.log.length,score:dp.score,streak:dp.streak,right:dp.right});g.deck=g.deck.filter(f=>!g.log.some(x=>x.id===f.id))}
-  show('game');next()};
+  g.quick=!!quick;show('game');next()}
 /* 今日場次每答一題就存，離開再回來從下一題接著打 */
 const keepDay=()=>{if(g.mode==='day')save('dayp',{d:today(),log:g.log,score:g.score,streak:g.streak,right:g.right})};
 $('quit').onclick=()=>R?(leaveRoom(),leave()):home();
@@ -1368,12 +1382,12 @@ function finish(old){
   let d=old;
   if(!d){
     const ok=g.log.filter(x=>x.ok).length;
-    d={mode:g.mode,seed:g.seed,li:g.li,rivals:g.rivals,cat:g.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,stage:g.stage,passed:g.passed,d:today()};
+    d={mode:g.mode,quick:g.quick,seed:g.seed,li:g.li,rivals:g.rivals,cat:g.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,stage:g.stage,passed:g.passed,d:today()};
     if(g.mode==='day')save('day',d);
     if(g.mode==='vs')keep(d);
     if(g.mode!=='party'){const b=load('best',{});d.rec=g.score>(b[g.mode]||0);if(d.rec)save('best',{...b,[g.mode]:g.score})}}
   stopAll();show('end');
-  const name=MODES.find(m=>m.k===d.mode).n,party=d.mode==='party',st=d.mode==='stage';
+  const name=d.quick?'開場十題':MODES.find(m=>m.k===d.mode).n,party=d.mode==='party',st=d.mode==='stage';
   const top=party?Math.max(...d.teams):0,win=party?d.teams.flatMap((s,i)=>s===top?[i+1]:[]):[];
   const duel=d.mode==='vs',foe=d.rivals?.length?[...d.rivals].sort((a,b)=>b.s-a.s)[0]:null;
   const rank=foe?(d.score>foe.s?`贏 ${foe.n} ${d.score-foe.s} 分，可以講一整年`:d.score<foe.s?`輸 ${foe.n} ${foe.s-d.score} 分，這部你明明說看過`:`跟 ${foe.n} 同分，建議加賽`)
@@ -1382,15 +1396,17 @@ function finish(old){
     :d.mode==='life'?(d.ok>=25?RANK[0]:d.ok>=15?RANK[1]:d.ok>=8?RANK[2]:d.ok>=3?RANK[3]:RANK[4])[1]:RANK.find(r=>d.ok/Math.max(1,d.n)>=r[0])[1];
   const marks=d.log.map(x=>x.ok?'🟩':'🟥').join(''),hit=d.log.filter(x=>x.ok&&x.t),avg=hit.length?(hit.reduce((a,x)=>a+x.t,0)/hit.length).toFixed(1):'';
   let run=0,combo=0;for(const x of d.log)combo=Math.max(combo,run=x.ok?run+1:0);
+  const duelBox=duel?`<div id="board">${foe?board(d):''}</div><div class="duel"><label for="nick">${foe?'把你的分數也寫進戰帖，傳給下一位':'找朋友打同樣這 10 首'}</label>
+      <input id="nick" maxlength="10" placeholder="你的名字" autocomplete="nickname" value="${esc(load('nick',''))}">
+      <div class="pair"><button class="hot" id="dare">傳戰帖</button><button id="copy">複製連結</button></div><p class="note" id="dmsg" role="status" style="margin-top:8px">朋友會聽到一樣的片段，每題都看得到你有沒有答對。</p></div>`:'';
   $('end').innerHTML=`<h2>${foe?'戰帖結果':name}${d.mode==='day'?'．'+d.d:''}</h2>
     <div class="big" id="big">${party?(top?win.map(i=>'第 '+i+' 隊').join('、'):'0'):d.score}</div>
     <p class="rank">${esc(rank)}</p>${d.rec?'<p>刷新你的最高分。</p>':''}
     ${party?`<p>${d.teams.map((s,i)=>`第 ${i+1} 隊 ${s} 題`).join('，')}。</p>`:`<div class="stats"><div><b>${d.ok}/${d.n}</b>答對</div><div><b>${combo}</b>最長連對</div><div><b>${avg?avg+' 秒':'無'}</b>平均答對時間</div></div>`}
-    ${duel?`<div id="board">${foe?board(d):''}</div><div class="duel"><label for="nick">${foe?'把你的分數也寫進戰帖，傳給下一位':'找朋友打同樣這 10 首'}</label>
-      <input id="nick" maxlength="10" placeholder="你的名字" autocomplete="nickname" value="${esc(load('nick',''))}">
-      <div class="pair"><button class="hot" id="dare">傳戰帖</button><button id="copy">複製連結</button></div><p class="note" id="dmsg" role="status" style="margin-top:8px">朋友會聽到一樣的片段，每題都看得到你有沒有答對。</p></div>`:''}
+${d.quick?'':duelBox}
     <button class="go" id="again">${d.mode==='day'?'換個玩法':'再來一場'}</button>
-    <div class="pair"><button id="share">分享成績圖</button><button id="back">回首頁</button></div>${duel||party?'':'<button id="tovs" style="width:100%;margin-top:8px">找朋友比一場</button>'}<p class="note" id="msg" role="status" style="margin-top:8px"></p>
+    <div class="pair"><button id="post">發到 Threads</button><button id="share">分享成績圖</button></div><p class="note" id="msg" role="status" style="margin-top:8px"></p>${d.quick?duelBox:''}
+    ${duel||party?'':'<button id="tovs" style="width:100%;margin-top:8px">找朋友比一場</button>'}<button id="back" style="width:100%;margin-top:8px">回首頁</button>
     <h2>這場的配樂</h2><ul class="log">${d.log.map(x=>{const f=F.find(y=>y.id===x.id),cue=f?.cues.find(c=>c[0]===x.c)||f?.cues[0],s=songs.get(cue?.[0]);return f?`<li><img alt="" src="${esc(s?.img||'')}"><span><b class="${x.ok?'':'no'}">${esc(f.zh)}</b><small>${esc(cue[1])}．${esc(f.by)}</small></span><span>${x.ok?x.pts:'沒中'}</span><button class="re" data-re="${cue[0]}" aria-label="重聽 ${esc(f.zh)}">播放</button></li>`:''}).join('')}</ul>`;
   if(duel)wire(d);
   if(!party&&!old&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const el=$('big'),t0=performance.now();
@@ -1401,12 +1417,23 @@ function finish(old){
     b.textContent='停止';au.src=s.url;au.onended=()=>{b.textContent='播放'};au.play().catch(()=>{b.textContent='播放'})};
   $('back').onclick=home;
   if($('tovs'))$('tovs').onclick=()=>{set.mode='vs';save('set',set);home();scrollTo(0,document.body.scrollHeight)};
-  $('again').onclick=()=>d.mode==='day'?(set.mode='ten',home()):(set.mode=d.mode,st&&(set.stage=Math.min(10,load('stage',0)+1,d.stage)),$('start').click());
-  $('share').onclick=()=>shareCard({name,rank,marks,score:party?(top?win.map(i=>'第 '+i+' 隊').join('、'):'0'):String(d.score),line:party?d.teams.map((s,i)=>`第 ${i+1} 隊 ${s}`).join('　'):`答對 ${d.ok}/${d.n}　最長連對 ${combo}${avg?`　平均 ${avg} 秒`:''}`,log:d.log,day:d.mode==='day'?d.d:''})}
+  $('again').onclick=()=>d.quick?begin(true):d.mode==='day'?(set.mode='ten',home()):(set.mode=d.mode,st&&(set.stage=Math.min(10,load('stage',0)+1,d.stage)),$('start').click());
+  /* 公開貼文只帶自己的成績，不帶名字和其他人的紀錄 */
+  const url=duel?SITE+'#vs='+pack({s:d.seed,l:d.li,c:d.cat,d:d.log.map(x=>x.id),p:[['樓主',...d.log.map(x=>x.pts)]]}):SITE;
+  const what=d.cat==='new'?'2015 年後的電影配樂':'電影配樂',few=d.ok/Math.max(1,d.n)<.6;
+  const brag=foe?`同一份電影配樂考卷，${d.score>foe.s?'我贏了':d.score<foe.s?'我輸了':'我們同分'}。`
+    :party||st?`《這部我看過》${name}：${rank}。`
+    :d.mode==='life'?`聽電影配樂猜片名，我撐了 ${d.n} 首，答對 ${d.ok} 首。`
+    :`${what}，${d.n} 首我${few?'只':''}認得 ${d.ok} 首。`;
+  const tail=duel?(few?'同一份考卷，誰來救我？':'同一份考卷，不服來聽。'):d.mode==='day'?'今天大家題目都一樣，你幾首？':'你能認得幾首？';
+  const say=`${brag}\n${d.n<=20?marks+'\n':''}${tail}`;
+  $('post').onclick=()=>{const u='https://www.threads.com/intent/post?'+new URLSearchParams({text:say,url,tag:'電影'}).toString().replace(/\+/g,'%20');
+    if(!window.open(u,'_blank','noopener'))setTimeout(()=>{if(!document.hidden)$('msg').innerHTML=`沒跳出 Threads 的話，<a href="${esc(u)}" target="_blank" rel="noopener">點這裡發文</a>。`},900)};
+  $('share').onclick=()=>shareCard({text:say+'\n'+url,name,rank,marks,score:party?(top?win.map(i=>'第 '+i+' 隊').join('、'):'0'):String(d.score),line:party?d.teams.map((s,i)=>`第 ${i+1} 隊 ${s}`).join('　'):`答對 ${d.ok}/${d.n}　最長連對 ${combo}${avg?`　平均 ${avg} 秒`:''}`,log:d.log,day:d.mode==='day'?d.d:''})}
 
 /* 成績圖：1080×1350，不放封面（跨網域圖片會讓畫布無法匯出） */
 async function shareCard(c){
-  const text=`《這部我看過》${c.name}${c.day?' '+c.day:''}\n${c.score}${/^\d+$/.test(c.score)?' 分':''}\n${c.marks}\n鑑定結果：${c.rank}\n${SITE}`;
+  const text=c.text;
   await document.fonts?.ready;
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d'),font=(w,s)=>x.font=`${w} ${s}px "Noto Sans TC","PingFang TC",sans-serif`;
   x.fillStyle='#d3cec1';x.fillRect(0,0,1080,1350);x.fillStyle='#191816';x.fillRect(0,0,70,1350);x.fillRect(1010,0,70,1350);
@@ -1422,6 +1449,8 @@ async function shareCard(c){
   const blob=await new Promise(k=>cv.toBlob(k,'image/png'));if(!blob)return;
   const file=new File([blob],'這部我看過.png',{type:'image/png'});
   try{if(navigator.canShare?.({files:[file]}))return void await navigator.share({files:[file],text})}catch(e){if(e.name==='AbortError')return}
+  // App 內建瀏覽器常常不能下載，直接把圖放出來給人長按
+  if(/Barcelona|Threads|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)){const im=new Image();im.src=cv.toDataURL('image/png');im.alt='成績圖';im.style.cssText='width:100%;margin-top:8px';$('msg').textContent='長按圖片就能儲存。';$('msg').append(im);return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   try{await navigator.clipboard.writeText(text);$('msg').textContent='成績圖已下載，文字也複製好了。'}catch{$('msg').textContent='成績圖已下載。'}}
 
