@@ -8,12 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="這部我看過">
 <meta property="og:url" content="https://steve120888.github.io/i-have-seen-this/">
-<meta property="og:title" content="聽 8 秒配樂，你猜得出是哪部電影嗎？">
-<meta property="og:description" content="10 首 2015 年後的電影配樂，免註冊免下載，點開就玩。">
-<meta property="og:image" content="https://steve120888.github.io/i-have-seen-this/og.png">
+<meta property="og:title" content="這 8 秒你一定聽過，但想得起來是哪部電影嗎？">
+<meta property="og:description" content="10 首電影配樂，從最耳熟的開始。免註冊免下載，點開就玩。">
+<meta property="og:image" content="https://steve120888.github.io/i-have-seen-this/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="這部我看過：聽 8 秒，猜哪部電影">
+<meta property="og:image:alt" content="這 8 秒你一定聽過，是哪部電影？">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
@@ -131,7 +131,7 @@ a{color:inherit}
   </div>
   <p><b id="total"></b>，聽幾秒猜是哪部。嘴上說看過的，耳朵要能證明。</p>
   <div class="start" style="margin-bottom:8px"><button class="go" id="quick">直接開始</button></div>
-  <p class="note">10 首 2015 年後的電影，先聽 8 秒，4 選 1。</p>
+  <p class="note">10 首，從你一定聽過的開始，越後面越難。</p>
   <h2>自己選玩法</h2><div class="list" id="modes" role="radiogroup" aria-label="玩法"></div>
   <h2>片單</h2><div class="tabs" id="tabs" role="tablist" aria-label="片單分法"></div><div class="chips" id="cats" role="radiogroup" aria-label="片單"></div>
   <div id="lbox"><h2>難度</h2><div class="chips" id="levels" role="radiogroup" aria-label="難度"></div></div>
@@ -1055,6 +1055,19 @@ const kin=(a,b)=>SAGA.some(x=>x.test(a.zh)&&x.test(b.zh));
 const HOT=new Set('星際大戰|哈利波特：神秘的魔法石|鐵達尼號|侏羅紀公園|復仇者聯盟|神鬼奇航：鬼盜船魔咒|超人|洛基|不可能的任務|大白鯊|魔鬼剋星|回到未來|印第安納瓊斯系列：法櫃奇兵|E.T. 外星人|教父|黃昏三鏢客|粉紅豹|變形金剛|神力女超人|魔鬼終結者2：審判日|史瑞克|冰雪奇緣|美女與野獸|阿甘正傳|天外奇蹟|玩具總動員|星際效應|樂來越愛你|捍衛戰士|神鬼戰士|魔戒首部曲：魔戒現身|梅爾吉勃遜之英雄本色|全面啟動|獅子王|魔法滿屋|芭比|阿凡達|月光光心慌慌|007 系列|狂沙十萬里|黑色追緝令|辛德勒的名單|蜘蛛人|納尼亞傳奇|黑暗騎士|驚魂記|大法師|料理鼠王|火戰車|大地英豪|艾蜜莉的異想世界|第凡內早餐|計程車司機|教會|花木蘭|創：光速戰記|神隱少女|2001太空漫遊'.split('|'));
 const RARE=new Set('萬夫莫敵|巴黎，德州|飛越杜鵑窩|英倫情人|碧海藍天|疤面煞星|第一滴血|空軍一號|星銀島|失落的帝國|小馬王|酷寶：魔弦傳說|捍衛聯盟|東邪西毒|悲情城市|怪物的孩子|科洛弗檔案|七寶奇謀|小王子|目擊者|孤味|血觀音|凶器|窒友梅根|白日夢冒險王|蝙蝠俠：開戰時刻|愛你致死不渝|馗降：粽邪2|唐人街探案3|公主與狩獵者|魔髮精靈|全面攻佔：倒數救援|魔獸：崛起|落跑雞|桂河大橋|黑獄亡魂|賓漢|愛的故事|酷狗寶貝之魔兔詛咒|阿瑪珂德|甜蜜生活|唐人街|怒火特攻隊|越戰獵鹿人|午夜牛郎|巴黎野玫瑰|蟲蟲危機|超級8|1492：征服天堂|泰山|大力士|絕命大煞星|我們|宿怨|東方快車謀殺案|300壯士：斯巴達的逆襲|人造意識|2009月球漫遊|真愛永恆|關鍵報告|機械公敵|凡赫辛|落日車神|神鬼無間|王者天下|自由之心|色，戒|丹麥女孩|黃金羅盤|時時刻刻|因為愛你|真實的勇氣|黑金企業|犬山記|兔嘲男孩|陽光小美女|怪物|在車上|狼的孩子雨和雪|輝耀姬物語|2046|滿城盡帶黃金甲|諾斯費拉圖|花月殺手|教會|火戰車|俘虜|末代皇帝|噩夢輓歌|霸王別姬|雨人|戀愛沒有假期|絕地任務|赤色風暴|第三類接觸|虎克船長|藝伎回憶錄|航站情緣|林肯|戰馬|丁丁歷險記|美麗境界|蒙面俠蘇洛|阿波羅13|特洛伊：木馬屠城|異形2|真愛一世情|鬼馬小精靈|北極特快車|終極戰士|浩劫重生|大智若魚|陰間大法師|心靈捕手|星際爭霸戰|美國心玫瑰情|班傑明的奇幻旅程|王者之聲：宣戰時刻|超級狐狸先生|犬之島|金牌拳手|巴比倫|沉默的羔羊|雨果的冒險|靈異第六感|金剛|陰森林|神鬼認證|四海兄弟|鐵面無私|八惡人|迷魂記|北西北|計程車司機|遠離非洲|似曾相識|春風化雨|第六感生死戀|異形|花木蘭|魔鬼總動員|豪勇七蛟龍|梅岡城故事|大地英豪|頂尖對決|贖罪|怒火邊界|月光下的藍色男孩|秘密會議|西線無戰事|粗獷派建築師|哈姆奈特|一戰再戰|霓裳魅影|風起|送行者：禮儀師的樂章|英雄|十面埋伏|斷背山|美女與野獸|鬼店|猜火車|王牌冤家|雲端情人|穆荷蘭大道|機器戰警|王者之劍|珍珠港|比佛利山超級警探|天魔|刺激|齊瓦哥醫生|鋼琴師和她的情人|阿拉伯的勞倫斯|狂沙十萬里|月光光心慌慌|與狼共舞|王牌大賤諜|銀翼殺手|猩球崛起：終極決戰|隱形人|梵谷：星夜之謎|千萬別抬頭|星際救援|黑亞當|閃電俠|尋龍使者：拉雅|恐龍當家|大佛普拉斯|刺客聶隱娘|流浪地球2|懼裂|永恆族|露西'.split('|'));
 
+/* 開場用的熟曲：[配樂 id, 從第幾秒開始播]。前面 12 首最保險，拿來當第一題。
+   秒數和名單靠真人試聽決定：網址後面加 #pick */
+const EASY=new Map([[89285956,0],[1440650203,0],[1440726842,0],[1444100762,0],[320502228,0],[310724835,0],[1440663698,0],[1533984393,0],[882410533,0],[1498700482,0],[1440800213,0],[1498699387,0],
+ [380350246,0],[883501723,0],[1575400467,0],[1440863816,0],[1440832696,0],[1842229145,0],[1442986871,0],[1440617708,0],[323714096,0],[1679090237,0],[1594160833,0],[50235930,0],[423781842,0],[205743853,0],[265018693,0],[1440618294,0],[1697599275,0],[1440844677,0],[387194700,0],[882407938,0]]
+ .map(([c,at])=>[F.find(f=>f.cues.some(x=>x[0]===c)).id,{c,at}]));
+/* 只出現在試聽清單，聽過覺得夠熟再放進上面 */
+const MAYBE=[1375815602,1375815415,1440650201,89284559,1533985267,284530639,1440563274,1445732935,486088027,1450958914,1478145271,1469583198,1394238694,1443316024,882658780,1454371819,1434005923,1689973898,1658256501,1460619030,1481598347,1454371798].filter(c=>F.some(f=>f.cues.some(x=>x[0]===c)));
+/* 難度曲線：3 首熟曲、4 首賣座新片、3 首其他新片；後面多放幾首，抓不到音源時遞補 */
+const curve=(r,recent)=>{
+  const seen=new Set(recent),out=[],take=(a,n)=>{a=shuffle(a,r);for(const f of[...a.filter(f=>!seen.has(f.id)),...a.filter(f=>seen.has(f.id))]){if(!n)break;if(!out.some(x=>x===f||kin(x,f))){out.push(f);n--}}};
+  const easy=[...EASY.keys()].map(i=>F.find(f=>f.id===i)),fresh=F.filter(f=>f.year>=2015&&!EASY.has(f.id)&&!RARE.has(f.zh)),big=f=>BIG.has(f.zh)||HOT.has(f.zh);
+  take(easy.slice(0,12),1);take(easy,2);take(fresh.filter(big),4);take(fresh.filter(f=>!big(f)),3);take(fresh,5);return out};
+
 const MODES=[
  {k:'ten',n:'十題快打',d:'10 首，答越快分越高'},
  {k:'life',n:'撐到最後',d:'5 條命，越後面片段越短、選項越多，每答對 10 首補一條命'},
@@ -1106,11 +1119,11 @@ const jsonp=(url,ms=7000)=>new Promise((ok,no)=>{
   const t=setTimeout(()=>done(no,Error('timeout')),ms);
   window[cb]=d=>done(ok,d);s.onerror=()=>done(no,Error('network'));
   s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.append(s)});
-const songs=new Map();let asking=null;
-const IDS=F.flatMap(f=>f.cues.map(c=>c[0])),lookup=()=>asking??=Promise.all([...Array(Math.ceil(IDS.length/120)).keys()].map(k=>IDS.slice(k*120,k*120+120)).map(ids=>jsonp('https://itunes.apple.com/lookup?country=TW&id='+ids.join(','),12000)
+const songs=new Map(),parts=[];let asking=null;
+const IDS=F.flatMap(f=>f.cues.map(c=>c[0])),lookup=()=>asking??=Promise.all([...Array(Math.ceil(IDS.length/120)).keys()].map(k=>IDS.slice(k*120,k*120+120)).map((ids,k)=>parts[k]=jsonp('https://itunes.apple.com/lookup?country=TW&id='+ids.join(','),12000)
   .then(d=>d.results.forEach(x=>x.previewUrl&&songs.set(x.trackId,{url:x.previewUrl,img:x.artworkUrl100?.replace('100x100','300x300'),link:x.trackViewUrl}))).catch(()=>{})))
   .finally(()=>{asking=null});
-async function source(id){if(!songs.has(id))await lookup();return songs.get(id)||null}
+async function source(id){if(!songs.has(id)){lookup();await parts[IDS.indexOf(id)/120|0]}return songs.get(id)||null} // 只等這首所在的那一批
 
 /* ── 音效 ── */
 let ac;
@@ -1169,9 +1182,9 @@ function stopAll(){token++;cancelAnimationFrame(raf);au.pause();au.onended=null;
 const EXTRA=['ten','life','stage']; // 有道具和隨機事件的玩法；今日場次與對戰要公平，所以沒有
 $('start').onclick=()=>begin();
 $('quick').onclick=()=>begin(true);
-/* 直接開始：新片、一般觀眾難度，沒有道具和隨機事件，打完可以把同一份考卷傳出去 */
-function begin(quick,base=set){
-  const set=quick?{...base,mode:'vs',cat:'new',lv:0}:base;
+/* 直接開始：由熟到難，沒有道具和隨機事件，打完可以把同一份考卷傳出去 */
+function begin(quick,intro=false,base=set){
+  const set=quick?{...base,mode:'vs',cat:'all',lv:0}:base;
   const day=set.mode==='day',dl=load('day',null);
   if(day&&dl?.d===today())return finish(dl);
   if(set.mode==='room')return door();
@@ -1182,6 +1195,7 @@ function begin(quick,base=set){
   let deck=shuffle(pool(cat,day||set.mode==='stage'?day||set.stage<4:li===0),rng(seed));
   deck=[...deck.filter(f=>!recent.includes(f.id)),...deck.filter(f=>recent.includes(f.id))];
   deck=mix(deck,cat,rng(seed^977));
+  if(quick)deck=curve(rng(seed),recent);
   if(set.mode==='vs'&&deck.length<10)deck.push(...shuffle(F.filter(f=>!deck.includes(f)),rng(seed+1))); // 戰帖一定要 10 首
   g={mode:set.mode,seed,li,cat,rivals:[],deck,lv:LEVELS[li],total:{ten:10,vs:10,day:5,life:Infinity,party:10,stage:5}[set.mode],n:0,score:0,streak:0,lives:5,right:0,
      items:extra?{cut:1,add:1,swap:1}:null,typed:extra&&set.ans==='type',log:[],fails:0,teams:Array.from({length:set.teams},()=>0)};
@@ -1189,7 +1203,7 @@ function begin(quick,base=set){
   if(g.total===10)g.total=Math.min(10,g.deck.length);
   const dp=load('dayp',null);
   if(day&&dp?.d===today()){Object.assign(g,{log:dp.log,n:dp.log.length,score:dp.score,streak:dp.streak,right:dp.right});g.deck=g.deck.filter(f=>!g.log.some(x=>x.id===f.id))}
-  g.quick=!!quick;show('game');next()}
+  g.quick=g.curve=!!quick;g.intro=intro;show('game');next()}
 /* 今日場次每答一題就存，離開再回來從下一題接著打 */
 const keepDay=()=>{if(g.mode==='day')save('dayp',{d:today(),log:g.log,score:g.score,streak:g.streak,right:g.right})};
 $('quit').onclick=()=>R?(leaveRoom(),leave()):home();
@@ -1202,7 +1216,7 @@ async function next(auto){
   if(over())return g.mode==='stage'?stageEnd():finish();
   q=null;$('reveal').innerHTML='';$('choices').innerHTML='';$('clue').hidden=$('event').hidden=true;$('time').style.width='100%';
   $('leader').innerHTML=disc('…');$('leader').disabled=true;$('status').textContent='換片中';tools();head();
-  const f=g.deck.shift(),r=rng((g.seed^Math.imul(f.id,2654435761))|0),cue=f.cues[r()*f.cues.length|0],src=await source(cue[0]);
+  const f=g.deck.shift(),r=rng((g.seed^Math.imul(f.id,2654435761))|0),draw=f.cues[r()*f.cues.length|0],hit=g.curve&&EASY.get(f.id),cue=hit?f.cues.find(c=>c[0]===hit.c):draw,src=await source(cue[0]);
   if(my!==token)return;
   if(!src&&g.mode==='room'){g.n++;$('status').textContent='這首在你這邊播不了，等其他人';$('reveal').innerHTML='<p class="tally" id="wait"></p>';return tellMe({q:g.n,b:g.n,p:0,s:g.score})}
   if(!src){
@@ -1210,11 +1224,11 @@ async function next(auto){
       $('reveal').innerHTML='<button class="go" id="retry">再試一次</button>';
       $('retry').onclick=()=>{g.fails=0;g.deck.push(f);next()};return}
     return next(auto)}
-  g.fails=0;g.n++;
+  g.fails=0;g.n++;if(g.curve)g.lv=LEVELS[g.n>7?1:0];
   // 出過就記下來，中途離開也算；下一場先出沒出過的
   if(g.mode!=='day'&&!g.rivals.length)save('recent',[...new Set([f.id,...load('recent',[])])].slice(0,Math.min(100,pool(g.cat).length>>1)));
   // r 是每題自己的亂數：同一張戰帖的曲目、片段位置、選項順序都一樣
-  const at=Math.floor(r()*8),dice=r(),kind=['gold','fast','egg'][r()*3|0];
+  const any=Math.floor(r()*8),at=hit?hit.at:any,dice=r(),kind=['gold','fast','egg'][r()*3|0];
   const ev=EXTRA.includes(g.mode)&&g.n>1&&dice<.25?kind:null;
   let len=g.lv.len;const many=g.mode==='life'?Math.min(8,g.lv.opts+2*(g.right/10|0)):g.lv.opts;
   if(g.mode==='life')len=Math.max(1.5,Math.round(len*Math.pow(.8,g.right/5|0)*2)/2);
@@ -1228,7 +1242,8 @@ async function next(auto){
   q={f,cue,src,len,r,at,ev,mult:g.lv.x*(ev?EVENTS[ev][1]:1)*(g.typed?1.6:1),limit:g.lv.limit+(g.typed?15:0),extra:0,began:0,hint:0,done:false,playing:false,
      opts:shuffle(solo([f,...hard,...near,...far]).slice(0,many),r)};
   au.src=src.url;au.load();
-  if(ev){$('event').textContent=EVENTS[ev][0];$('event').hidden=false}
+  const tip=ev?EVENTS[ev][0]:g.curve&&g.n===1?'這段你一定聽過，是哪部電影？':g.curve&&g.n===8?'最後 3 首加難，分數 1.2 倍':'';
+  if(tip){$('event').textContent=tip;$('event').hidden=false}
   if(g.typed){$('choices').innerHTML='<form autocomplete="off"><input id="type" aria-label="片名" placeholder="打片名，中英文都行" enterkeyhint="send" disabled><button class="send" disabled>送出</button><button type="button" class="giveup" disabled>不知道</button></form>';
     $('choices').firstChild.onsubmit=e=>{e.preventDefault();typed()};$('choices').querySelector('.giveup').onclick=()=>answer(null)}
   else if(g.mode!=='party')$('choices').innerHTML=q.opts.map((o,i)=>`<button data-i="${i}" disabled>${esc(o.zh.replace(/（\d{4}）$/,''))}</button>`).join('');
@@ -1334,7 +1349,7 @@ function answer(i){
   reveal(ok,ok?`答對，${sec.toFixed(1)} 秒 +${pts}${gift?'．'+gift:''}`:i==null?(g.typed&&sec<q.limit+q.extra?'下次一定':'時間到'):'不是這部')}
 
 function reveal(ok,say){
-  const f=q.f,s=q.src,team=g.mode==='party',room=g.mode==='room',last=over(),ask=ok&&!team&&!room&&g.cat?.[0]!=='@'&&!(g.typed&&q.hint>1);
+  const f=q.f,s=q.src,team=g.mode==='party',room=g.mode==='room',last=over(),ask=ok&&!team&&!room&&!(g.curve&&g.n===1)&&g.cat?.[0]!=='@'&&!(g.typed&&q.hint>1);
   $('leader').innerHTML=cover(s.img,ok);$('leader').disabled=true;$('clue').textContent=f.clue;$('clue').hidden=false;tools();head();
   if(au.paused||au.ended){if(au.ended)au.currentTime=0;au.play().catch(()=>{})}
   $('status').innerHTML=`<span class="${ok?'up':'down'}">${esc(say)}</span><strong>${esc(f.zh)}</strong><span>${esc(f.en)}．${f.year}．${esc(q.cue[1])}</span>
@@ -1342,7 +1357,8 @@ function reveal(ok,say){
   const by=[...new Set(F.map(x=>x.by))].filter(b=>b!==f.by),three=shuffle([f.by,...shuffle(by,q.r).slice(0,2)],q.r);
   $('reveal').innerHTML=`${ask?`<div class="bonus"><p>加碼：誰寫的？答對 +200</p><div class="list">${three.map(b=>`<button>${esc(b)}</button>`).join('')}</div></div>`:''}
     ${team?`<h2>哪一隊先喊對？</h2><div class="teams">${g.teams.map((_,i)=>`<button data-t="${i}">第 ${i+1} 隊</button>`).join('')}<button data-t="-1">沒人對</button></div><p class="tally">${tally()}</p>`
-          :room?scores():`${g.rivals.length?'<p class="versus" id="versus"></p>':''}<button class="go" id="next">${last?(g.mode==='stage'?'看過關沒':'看結果'):'下一首'}</button>`}`;
+          :room?scores():`${g.rivals.length?'<p class="versus" id="versus"></p>':''}<button class="go" id="next">${last?(g.mode==='stage'?'看過關沒':'看結果'):g.intro&&g.n===1?'還有 9 首，繼續':'下一首'}</button>${g.intro&&g.n===1?'<button id="tohome" style="width:100%;margin-top:8px">看看其他玩法</button>':''}`}`;
+  if($('tohome'))$('tohome').onclick=home;
   versus();keepDay();
   if(team)$('reveal').querySelector('.teams').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.t;if(t>=0)g.teams[t]++;g.log.push({id:f.id,c:q.cue[0],ok:t>=0,pts:t>=0?`第 ${t+1} 隊`:'沒人'});next()};
   else if(!room){$('next').onclick=()=>next(true);
@@ -1382,7 +1398,7 @@ function finish(old){
   let d=old;
   if(!d){
     const ok=g.log.filter(x=>x.ok).length;
-    d={mode:g.mode,quick:g.quick,seed:g.seed,li:g.li,rivals:g.rivals,cat:g.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,stage:g.stage,passed:g.passed,d:today()};
+    d={mode:g.mode,quick:g.quick,curve:g.curve,seed:g.seed,li:g.li,rivals:g.rivals,cat:g.cat,score:g.score,ok,n:g.log.length,log:g.log,teams:g.teams,stage:g.stage,passed:g.passed,d:today()};
     if(g.mode==='day')save('day',d);
     if(g.mode==='vs')keep(d);
     if(g.mode!=='party'){const b=load('best',{});d.rec=g.score>(b[g.mode]||0);if(d.rec)save('best',{...b,[g.mode]:g.score})}}
@@ -1419,12 +1435,12 @@ ${d.quick?'':duelBox}
   if($('tovs'))$('tovs').onclick=()=>{set.mode='vs';save('set',set);home();scrollTo(0,document.body.scrollHeight)};
   $('again').onclick=()=>d.quick?begin(true):d.mode==='day'?(set.mode='ten',home()):(set.mode=d.mode,st&&(set.stage=Math.min(10,load('stage',0)+1,d.stage)),$('start').click());
   /* 公開貼文只帶自己的成績，不帶名字和其他人的紀錄 */
-  const url=duel?SITE+'#vs='+pack({s:d.seed,l:d.li,c:d.cat,d:d.log.map(x=>x.id),p:[['樓主',...d.log.map(x=>x.pts)]]}):SITE;
-  const what=d.cat==='new'?'2015 年後的電影配樂':'電影配樂',few=d.ok/Math.max(1,d.n)<.6;
+  const url=duel?SITE+'#vs='+pack({...(d.curve&&{q:1}),s:d.seed,l:d.li,c:d.cat,d:d.log.map(x=>x.id),p:[['樓主',...d.log.map(x=>x.pts)]]}):SITE;
+  const what=d.curve?'耳熟的電影配樂':d.cat==='new'?'2015 年後的電影配樂':'電影配樂',few=d.ok/Math.max(1,d.n)<.6;
   const brag=foe?`同一份電影配樂考卷，${d.score>foe.s?'我贏了':d.score<foe.s?'我輸了':'我們同分'}。`
     :party||st?`《這部我看過》${name}：${rank}。`
     :d.mode==='life'?`聽電影配樂猜片名，我撐了 ${d.n} 首，答對 ${d.ok} 首。`
-    :`${what}，${d.n} 首我${few?'只':''}認得 ${d.ok} 首。`;
+    :`${what}，${d.n} 首我${few?'只':''}${d.curve?'叫得出':'認得'} ${d.ok} 首。`;
   const tail=duel?(few?'同一份考卷，誰來救我？':'同一份考卷，不服來聽。'):d.mode==='day'?'今天大家題目都一樣，你幾首？':'你能認得幾首？';
   const say=`${brag}\n${d.n<=20?marks+'\n':''}${tail}`;
   $('post').onclick=()=>{const u='https://www.threads.com/intent/post?'+new URLSearchParams({text:say,url,tag:'電影'}).toString().replace(/\+/g,'%20');
@@ -1464,14 +1480,14 @@ function unpack(t){try{
   if(d.length!==10||new Set(d).size!==10||films.includes(undefined)||!LEVELS[o.l]||!Number.isInteger(o.s))return null;
   const p=o.p.slice(0,20).map(([n,...v])=>{const pts=d.map((_,i)=>Math.max(0,Math.min(9999,v[i]|0)));
     return{n:String(n).slice(0,10)||'無名氏',s:pts.reduce((a,b)=>a+b,0),log:Object.fromEntries(d.map((id,i)=>[id,pts[i]]))}});
-  return p.length?{s:o.s,l:o.l,c:catOk(o.c)?o.c:'all',d,films,p}:null}catch{return null}}
+  return p.length?{q:o.q===1,s:o.s,l:o.l,c:catOk(o.c)?o.c:'all',d,films,p}:null}catch{return null}}
 const keep=d=>{const all=load('duels',{});all[d.seed]=d;const k=Object.keys(all);if(k.length>20)delete all[k.find(x=>x!==String(d.seed))];save('duels',all)};
 const board=d=>`<h2>戰績</h2><ol class="board">${[...(d.rivals||[]),{n:load('nick','')||'你',s:d.score,me:1}].sort((a,b)=>b.s-a.s).map((p,i)=>`<li class="${p.me?'me':''}"><span>${i+1}</span><span>${esc(p.n)}${p.me&&load('nick','')?'（你）':''}</span><span>${p.s}</span></li>`).join('')}</ol>`;
 function wire(d){
   const link=()=>{const n=$('nick').value.trim();if(!n){$('dmsg').textContent='先寫個名字，不然朋友不知道輸給誰。';$('nick').focus();return null}
     save('nick',n);if(d.rivals?.length)$('board').innerHTML=board(d);
     const ids=d.log.map(x=>x.id);
-    return SITE+'#vs='+pack({s:d.seed,l:d.li,c:d.cat,d:ids,p:[...(d.rivals||[]).slice(-19).map(p=>[p.n,...ids.map(i=>p.log[i]||0)]),[n,...d.log.map(x=>x.pts)]]})};
+    return SITE+'#vs='+pack({...(d.curve&&{q:1}),s:d.seed,l:d.li,c:d.cat,d:ids,p:[...(d.rivals||[]).slice(-19).map(p=>[p.n,...ids.map(i=>p.log[i]||0)]),[n,...d.log.map(x=>x.pts)]]})};
   const copy=async u=>{try{await navigator.clipboard.writeText(u);$('dmsg').textContent='已複製，貼給朋友就行。'}
     catch{$('nick').value=u;$('nick').removeAttribute('maxlength');$('nick').select();$('dmsg').textContent='瀏覽器不給複製，請手動複製上面這串。'}};
   $('copy').onclick=()=>{const u=link();if(u)copy(u)};
@@ -1487,11 +1503,11 @@ function invite(){
   if(mine&&mine.log?.length===10){$('end').innerHTML='';history.replaceState(null,'',location.pathname+location.search);const d={...mine,mode:'vs',rec:false,rivals};keep(d);return finish(d)}
   $('end').innerHTML=`<h2>戰帖</h2><h1 style="font-size:clamp(34px,10vw,54px)">${esc(last.n)} 說<br>這些他都看過</h1>
     <ol class="board">${top.map((p,i)=>`<li><span>${i+1}</span><span>${esc(p.n)}</span><span>${p.s}</span></li>`).join('')}</ol>
-    <p>同樣 10 首電影配樂，每首先聽 ${LEVELS[c.l].len} 秒，${LEVELS[c.l].opts} 選 1，答越快、連續答對，分數越高。只能打一次，沒有道具。</p>
+    <p>同樣 10 首電影配樂，${c.q?'從最耳熟的開始，越後面越難，':`每首先聽 ${LEVELS[c.l].len} 秒，${LEVELS[c.l].opts} 選 1，`}答越快、連續答對，分數越高。只能打一次，沒有道具。</p>
     <div class="start"><button class="go" id="accept">應戰</button></div><button id="back" style="width:100%">先不要</button>`;
   $('back').onclick=leave;
   $('accept').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);stopAll();
-    g={mode:'vs',seed:c.s,li:c.l,cat:c.c,rivals,deck:[...c.films],lv:LEVELS[c.l],total:10,n:0,score:0,streak:0,lives:5,right:0,items:null,log:[],fails:0,teams:[]};
+    g={mode:'vs',curve:c.q,seed:c.s,li:c.l,cat:c.c,rivals,deck:[...c.films],lv:LEVELS[c.l],total:10,n:0,score:0,streak:0,lives:5,right:0,items:null,log:[],fails:0,teams:[]};
     show('game');next()}}
 const leave=()=>{history.replaceState(null,'',location.pathname+location.search);home()};
 const roomCode=()=>/^#room=([A-Za-z0-9]{5})$/.exec(location.hash)?.[1].toUpperCase();
@@ -1690,8 +1706,39 @@ async function check(){
   for(const f of F)for(const [id,t] of f.cues){const s=await source(id);if(s)n++;
     $('rows').insertAdjacentHTML('beforeend',`<li><img alt="" src="${esc(s?.img||'')}"><span>${esc(f.zh)}<small>${esc(t)}</small></span><span>${s?'可播':'抓不到'}</span></li>`)}
   $('sum').textContent=`${F.length} 部片、${IDS.length} 首中，${n} 首可播`}
+/* ── 熟曲試聽：網址後面加 #pick，一首一首聽，最後複製結果 ── */
+async function pick(){
+  const all=[...[...EASY.values()].map(e=>e.c),...MAYBE].map(c=>{const f=F.find(f=>f.cues.some(x=>x[0]===c));return{c,f,t:f.cues.find(x=>x[0]===c)[1]}}),got=load('pick',{}),SAY=['馬上知道片名','聽過，叫不出片名','沒聽過'];
+  stopAll();show('end');
+  const step=async()=>{
+    au.pause();const i=all.findIndex(x=>!got[x.c]);if(i<0)return done();
+    const x=all[i];let mark=null;
+    $('end').innerHTML=`<h2>熟曲試聽　${i+1} / ${all.length}</h2><p>聽到就憑直覺選，不用想。進度會自動記住。</p>
+      <div class="start"><button class="go" id="pp" disabled>載入中</button></div><p id="sec" role="status" style="text-align:center;font-weight:700">　</p>
+      <button id="mk" style="width:100%" disabled>最有名的旋律從這裡開始</button><p class="note" style="margin:6px 0 16px">開頭不夠熟才需要按。遊戲只播 8 秒，會改從你按的地方開始。</p>
+      <div class="list" id="say">${SAY.map((t,k)=>`<button data-k="${k}" disabled>${t}</button>`).join('')}</div>
+      <p id="ans" style="font-weight:900;font-size:20px;margin:14px 0" role="status"></p><div class="pair"><button id="undo" ${i?'':'disabled'}>重聽上一首</button><button id="quitpick">先看目前結果</button></div>`;
+    $('undo').onclick=()=>{delete got[all[i-1].c];save('pick',got);step()};$('quitpick').onclick=done;
+    const s=await source(x.c);if(!$('pp')||all.find(y=>!got[y.c])!==x)return;
+    if(!s){got[x.c]={k:3};save('pick',got);return step()}
+    au.src=s.url;au.load();$('pp').disabled=false;$('pp').textContent='播放';
+    au.ontimeupdate=()=>{if($('sec'))$('sec').textContent=`第 ${Math.floor(au.currentTime)} 秒${mark!=null?`．已標記第 ${mark} 秒`:''}`};
+    $('pp').onclick=()=>{if(au.paused)au.play().then(()=>{$('pp').textContent='暫停';for(const b of[$('mk'),...$('say').children])b.disabled=false}).catch(()=>{$('sec').textContent='播不出來，再點一次'});else{au.pause();$('pp').textContent='播放'}};
+    $('mk').onclick=()=>{mark=Math.min(21,Math.max(0,Math.floor(au.currentTime)-1));au.ontimeupdate()};
+    $('say').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;got[x.c]={k:+b.dataset.k,...(mark!=null&&{at:mark})};save('pick',got);
+      for(const y of $('say').children){y.disabled=true;y.className=y===b?'right':''}$('ans').textContent=`《${x.f.zh}》`;setTimeout(()=>{if($('ans'))step()},1400)}};
+  const done=()=>{au.pause();au.ontimeupdate=null;
+    const n=k=>all.filter(x=>got[x.c]?.k===k),left=all.filter(x=>!got[x.c]).length,
+      text=`熟曲試聽結果\n${[...SAY,'抓不到'].map((t,k)=>`【${t}】${n(k).map(x=>`${x.f.zh}#${x.c}${got[x.c].at!=null?'@'+got[x.c].at:''}`).join('、')||'無'}`).join('\n')}`;
+    $('end').innerHTML=`<h2>試聽結果</h2><p>${all.length-left} / ${all.length} 首聽完，馬上知道片名的有 ${n(0).length} 首。</p><textarea id="out2" readonly rows="10" style="width:100%;font:inherit;font-size:14px;margin:12px 0">${esc(text)}</textarea>
+      <button class="go" id="cp2">複製結果</button><div class="pair"><button id="more">${left?'繼續聽':'清空，換人聽'}</button><button id="back">回首頁</button></div><p class="note" id="m2" role="status" style="margin-top:8px"></p>`;
+    $('cp2').onclick=async()=>{try{await navigator.clipboard.writeText(text);$('m2').textContent='已複製。'}catch{$('out2').select();$('m2').textContent='請長按上面的文字複製。'}};
+    $('more').onclick=()=>{if(!left){for(const k in got)delete got[k];save('pick',got)}step()};$('back').onclick=leave};
+  step()}
 lookup();
-location.hash==='#check'?check():location.hash.startsWith('#vs=')?invite():roomCode()?door(roomCode()):home();
+/* 第一次來的人直接看到第一題，不先看選單 */
+const fresh=()=>!['set','recent','best','day','duels'].some(k=>load(k,null));
+location.hash==='#pick'?pick():location.hash==='#check'?check():location.hash.startsWith('#vs=')?invite():roomCode()?door(roomCode()):fresh()?begin(true,true):home();
 }
 </script>
 </body>
