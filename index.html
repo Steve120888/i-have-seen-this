@@ -65,6 +65,8 @@ a{color:inherit}
 .tools small{font-weight:400;font-size:13px;color:var(--soft)}
 #paid small{display:block}
 #items{grid-template-columns:repeat(3,1fr);margin:10px 0 0}#items button{min-height:44px;border-width:1px}
+#meter{display:flex;justify-content:space-between;margin:4px 0 0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}#meter[hidden]{visibility:hidden}
+#choices button[hidden]{display:none}
 #clue{white-space:pre-line;background:var(--pale);padding:10px 14px;margin-bottom:10px;border-radius:4px}
 #choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #choices button{background:var(--pale);border-color:var(--pale);font-weight:700;min-height:56px;line-height:1.3}
@@ -129,6 +131,7 @@ a{color:inherit}
 <section id="game" hidden>
   <div class="bar"><button id="quit" aria-label="離開這一局">離開</button><span id="count"></span><div class="sum"><span id="score">0</span><small id="combo"></small></div></div>
   <div class="time"><i id="time"></i></div>
+  <p id="meter" hidden><span id="left"></span><span id="worth"></span></p>
   <p id="event" hidden></p>
   <button id="leader" aria-label="播放片段"></button>
   <div id="status" role="status"></div>
@@ -1038,7 +1041,7 @@ const RARE=new Set('萬夫莫敵|巴黎，德州|飛越杜鵑窩|英倫情人|�
 
 const MODES=[
  {k:'ten',n:'十題快打',d:'10 首，答越快分越高'},
- {k:'life',n:'撐到最後',d:'3 條命，答對 5 首片段就縮短，答對 10 首補一條命'},
+ {k:'life',n:'撐到最後',d:'3 條命，每答對 5 首補一條命，片段也變短'},
  {k:'stage',n:'一路看到片尾',d:'10 關，每關 5 首，分數達標才能進下一關'},
  {k:'day',n:'今日場次',d:'每天 5 首，大家同一份考卷'},
  {k:'vs',n:'好友對戰',d:'你先打 10 首，再傳戰帖給朋友比高下'},
@@ -1049,12 +1052,12 @@ const CATS={kind:['依類型',[['all','全部'],['new','2015 後新片'],['big',
  who:['依配樂家',[...new Set(F.map(f=>f.by))].map(b=>['@'+b,b]).filter(([k])=>F.filter(f=>inCat(f,k)).length>=8).sort((a,b)=>F.filter(f=>inCat(f,b[0])).length-F.filter(f=>inCat(f,a[0])).length)]};
 const catOk=c=>typeof c==='string'&&Object.values(CATS).some(g=>g[1].some(x=>x[0]===c));
 const LEVELS=[
- {n:'一般觀眾',len:8,opts:4,x:1,limit:25},
+ {n:'一般觀眾',len:8,opts:4,x:1,limit:30},
  {n:'影迷',len:5,opts:6,x:1.2,limit:25},
- {n:'影評人',len:2,opts:8,x:1.5,limit:20}];
+ {n:'影評人',len:3,opts:8,x:1.4,limit:25}];
 /* 關卡：[名字, 片段秒數, 選項數, 限時, 目標分數] */
-const STAGES=[['早場',8,4,30,1800],['午場',6,4,30,2200],['晚場',5,4,25,2600],['午夜場',5,6,25,2800],['首映會',4,6,25,3000],
- ['試片室',4,6,20,3200],['影展',3,6,20,3400],['評審團',3,8,20,3600],['剪接室',2,8,15,3800],['放映師',1.5,8,15,4000]]
+const STAGES=[['早場',8,4,30,1200],['午場',7,4,30,1600],['晚場',6,4,30,1900],['午夜場',6,5,25,2100],['首映會',5,5,25,2300],
+ ['試片室',5,6,25,2400],['影展',4,6,25,2600],['評審團',4,6,20,2800],['剪接室',3,8,20,3100],['放映師',3,8,20,3400]]
  .map(([n,len,opts,limit,goal])=>({n,len,opts,limit,goal,x:1}));
 const EVENTS={gold:['首映場：這題分數兩倍',2],fast:['快轉題：片段只有一半，分數 1.5 倍',1.5],egg:['彩蛋題：答對送一個道具',1]};
 const ITEM={cut:'刪一半',add:'免費加長',swap:'換一首'};
@@ -1139,7 +1142,7 @@ function home(){
   $('lbox').hidden=st;$('sbox').hidden=!st;$('abox').hidden=!['ten','life','stage'].includes(set.mode);
   for(const b of['cats','tabs','levels'])for(const x of $(b).children)x.disabled=day;
   $('setup').textContent=day?'每天一份考卷，大家的題目都一樣，明天才換。影迷難度，沒有道具。想要每場不同，請選別的玩法。':
-    `先聽 ${l.len} 秒${set.mode==='party'?'，不給選項，用喊的。':`，${typed?'自己打片名':l.opts+' 選 1'}，限時 ${l.limit} 秒，播放時不倒數。`}${st?`目標 ${l.goal} 分。`:set.mode!=='party'&&l.x>1?`分數 ${l.x} 倍。`:''}`;
+    `先聽 ${l.len} 秒${set.mode==='party'?'，不給選項，用喊的。':`，${typed?'自己打片名':l.opts+' 選 1'}，限時 ${l.limit+(typed?15:0)} 秒，聽長一點會加時間。`}${st?`目標 ${l.goal} 分。`:set.mode!=='party'&&l.x>1?`分數 ${l.x} 倍。`:''}`;
   $('start').textContent=day&&dl?.d===today()?'看今天的成績':day&&load('dayp',null)?.d===today()?'接著打今天的':'開演'}
 
 /* ── 遊戲 ── */
@@ -1190,7 +1193,7 @@ async function next(auto){
   const at=Math.floor(r()*8),dice=r(),kind=['gold','fast','egg'][r()*3|0];
   const ev=EXTRA.includes(g.mode)&&g.n>1&&dice<.25?kind:null;
   let len=g.lv.len;
-  if(g.mode==='life')len=Math.max(1,Math.round(len*Math.pow(.8,g.right/5|0)*2)/2);
+  if(g.mode==='life')len=Math.max(1.5,Math.round(len*Math.pow(.85,g.right/5|0)*2)/2);
   if(ev==='fast')len=Math.max(1,len/2);
   // 錯的選項：難度越高，越多同一位配樂家；其餘挑同類型的片
   const solo=a=>{const o=[];for(const x of a)if(!o.some(y=>kin(x,y)))o.push(x);return o};
@@ -1198,7 +1201,7 @@ async function next(auto){
   const used=new Set(g.log.map(x=>x.id));
   const rest=shuffle(F.filter(x=>x!==f&&!used.has(x.id)&&!kin(x,f)&&(!RARE.has(x.zh)||g.lv.opts>4)),r),hard=g.cat?.[0]==='@'?[...rest.filter(x=>x.by===f.by),...F.filter(x=>used.has(x.id)&&x.by===f.by&&!kin(x,f)).reverse()].slice(0,g.lv.opts-1):g.lv.opts>4?rest.filter(x=>x.by===f.by).slice(0,g.lv.opts>6?3:1):[];
   const near=rest.filter(x=>!hard.includes(x)&&[...x.tag].some(t=>f.tag.includes(t))).sort((a,b)=>(Math.abs(a.year-f.year)>12)-(Math.abs(b.year-f.year)>12)),far=rest.filter(x=>!hard.includes(x)&&!near.includes(x));
-  q={f,cue,src,len,r,at,ev,mult:g.lv.x*(ev?EVENTS[ev][1]:1)*(g.typed?1.6:1),limit:g.lv.limit,left:g.lv.limit,began:0,hint:0,done:false,playing:false,
+  q={f,cue,src,len,r,at,ev,mult:g.lv.x*(ev?EVENTS[ev][1]:1)*(g.typed?1.6:1),limit:g.lv.limit+(g.typed?15:0),extra:0,began:0,hint:0,done:false,playing:false,
      opts:shuffle(solo([f,...hard,...near,...far]).slice(0,g.lv.opts),r)};
   au.src=src.url;au.load();
   if(ev){$('event').textContent=EVENTS[ev][0];$('event').hidden=false}
@@ -1209,34 +1212,41 @@ async function next(auto){
   if(g.mode==='party')party();
   if(auto)play(true)}
 
-const times=()=>g.streak>1?Math.min(2,1+g.streak/10):1;
+const times=(n=g.streak)=>n>1?Math.min(1.5,1+(n-1)/10):1;
+/* 時間一直走。前 3 秒不扣分，之後越慢越少，最低四成；加長換來的時間不影響這條線 */
+const gone=()=>q.began?(performance.now()-q.began)/1000:0;
+const worth=t=>Math.round(1000*(.4+.6*Math.min(1,Math.max(0,1-(t-3)/(q.limit-3))))*q.mult*times(g.streak+1));
+const meter=()=>{const t=gone(),left=Math.max(0,q.limit+q.extra-t);$('time').style.width=left/(q.limit+q.extra)*100+'%';
+  const a=left?`剩 ${Math.ceil(left)} 秒`:'時間到，播完就交卷',b=`現在答對 +${worth(t)}`;
+  if($('left').textContent!==a)$('left').textContent=a;if($('worth').textContent!==b)$('worth').textContent=b;return left};
 const head=()=>{const n=Math.max(g.n,1);
   $('count').textContent=g.mode==='life'?`第 ${n} 首．剩 ${g.lives} 條命`:g.mode==='stage'?`第 ${g.stage} 關 ${n}/5．${g.score-g.base}/${g.lv.goal}`:`${n} / ${g.total}`;
   $('score').textContent=g.mode==='party'?'':g.score;
   $('combo').textContent=g.mode!=='party'&&times()>1?`連對 ${g.streak} ×${times().toFixed(1)}`:''};
 /* 線索只給方向，不給劇情；劇情那句留到答完才出現 */
-const HINTS=f=>[['看年代和類型','這題分數打 85 折',.85,`${f.year<1960?'1960 年以前':`${f.year-f.year%10} 年代${f.year%10<5?'前半':'後半'}`}，${[...f.tag].map(t=>CATS.kind[1].find(k=>k[0]===t)[1]).join('、')}`],
-  ...(g.cat?.[0]==='@'?[]:[['看配樂家','再打 8 折，沒有加碼題',.8,`配樂：${f.by}`]])];
+const HINTS=f=>[['看年代和類型','這題分數打 9 折',.9,`${f.year<1960?'1960 年以前':`${f.year-f.year%10} 年代${f.year%10<5?'前半':'後半'}`}，${[...f.tag].map(t=>CATS.kind[1].find(k=>k[0]===t)[1]).join('、')}`],
+  ...(g.cat?.[0]==='@'?[]:[['看配樂家','再打 85 折，沒有加碼題',.85,`配樂：${f.by}`]])];
 const clue=t=>{$('clue').textContent=$('clue').hidden?t:$('clue').textContent+'\n'+t;$('clue').hidden=false};
+const timeup=()=>g.mode!=='party'&&!!q?.began&&gone()>=q.limit+q.extra;
 const tools=()=>{const on=!!q&&!q.done;
   $('paid').hidden=!!q?.done;$('items').hidden=!g.items||!!q?.done;
-  $('longer').disabled=!on||!q.began||q.len>=20;
+  $('longer').disabled=!on||!q.began||q.len>=20||timeup();if(on)$('longer').lastElementChild.textContent=q.len>=20?'已經最長':`加 ${Math.min(20,q.len*2)-q.len} 秒時間，打 9 折`;$('meter').hidden=!on||g.mode==='party';if(on)meter();
   const h=q&&HINTS(q.f)[q.hint];$('hint').disabled=!on||!h;$('hint').firstElementChild.textContent=h?h[0]:'線索看完了';$('hint').lastElementChild.textContent=h?h[1]:'剩下靠耳朵';
   for(const b of $('paid').querySelectorAll('small'))b.hidden=g.mode==='party';
   if(g.items)for(const b of $('items').children){const k=b.dataset.i,n=g.items[k];b.lastElementChild.textContent=n;
-    b.disabled=!on||!n||(k!=='swap'&&!q.began)||(k==='cut'&&q.cut)||(k==='add'&&q.len>=20)}};
+    b.disabled=!on||!n||(k!=='swap'&&!q.began)||(k==='cut'&&q.cut)||(k==='add'&&(q.len>=20||timeup()))}};
 const idle=()=>{$('leader').innerHTML=disc('play');$('leader').setAttribute('aria-label',`播放 ${q.len} 秒片段`);
   $('status').textContent=q.began?`再聽一次（${q.len} 秒）`:`點一下，播 ${q.len} 秒`};
 
 function play(auto){
-  if(!q||q.done)return;
+  if(!q||q.done||timeup())return;
   const cur=q;cur.playing=true;cur.from=null;
   try{au.currentTime=cur.at}catch{}
   au.play().then(()=>{if(q!==cur||cur.done)return;
     if(Math.abs(au.currentTime-cur.at)>1)au.currentTime=cur.at;
     cur.from=cur.at;
-    if(!cur.began){cur.began=cur.at0=performance.now();for(const b of $('choices').querySelectorAll('button,input'))b.disabled=false}
-    $('status').textContent=g.mode==='party'?'仔細聽':'仔細聽，播放時不倒數';tools();cancelAnimationFrame(raf);tick()
+    if(!cur.began){cur.began=performance.now();for(const b of $('choices').querySelectorAll('button,input'))b.disabled=false}
+    $('status').textContent='仔細聽';tools();cancelAnimationFrame(raf);tick()
   }).catch(async e=>{if(q!==cur||cur.done)return;cur.playing=false;
     if(auto===true&&e?.name==='NotAllowedError')return idle(); // 瀏覽器不准自動播，改由玩家點
     if(e?.name==='AbortError')return idle();
@@ -1252,16 +1262,17 @@ function tick(){
     if(t>=q.len||au.ended){au.pause();q.playing=false;idle()}
     else if(t>=0)$('leader').innerHTML=disc(String(Math.ceil(q.len-t)),Math.max(.001,t/q.len))}
   if(g.mode!=='party'){
-    // 播放時不倒數，聽多久都不會被打斷；分數仍照實際花掉的時間算
-    const now=performance.now();if(!q.playing)q.left=Math.max(0,q.left-(now-q.at0)/1000);q.at0=now;$('time').style.width=q.left/q.limit*100+'%';
-    if(!q.left)return answer(null)}
+    // 時間到但還在播，就讓它播完；25 秒是卡住時的保險
+    if(!meter()&&(!q.playing||gone()>q.limit+q.extra+25))return answer(null)}
   raf=requestAnimationFrame(tick)}
 
-$('longer').onclick=()=>{if($('longer').disabled)return;q.len=Math.min(20,q.len*2);q.mult*=.7;tools();play()};
+/* 多聽幾秒就多給幾秒 */
+const longer=()=>{const n=Math.min(20,q.len*2);q.extra+=n-q.len;q.len=n};
+$('longer').onclick=()=>{if($('longer').disabled)return;longer();q.mult*=.9;tools();play()};
 $('hint').onclick=()=>{const h=HINTS(q.f)[q.hint];if(!h||q.done)return;q.hint++;q.mult*=h[2];clue(h[3]);tools()};
 $('items').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.i;g.items[k]--;
   if(k==='swap'){g.n--;return next(true)}
-  if(k==='add'){q.len=Math.min(20,q.len*2);tools();return play()}
+  if(k==='add'){longer();tools();return play()}
   q.cut=true;
   if(g.typed){clue(`第一個字是「${q.f.zh[0]}」，全名 ${[...q.f.zh].length} 個字。`)}
   else{const bad=shuffle(q.opts.map((o,i)=>i).filter(i=>q.opts[i]!==q.f)).slice(0,q.opts.length/2);
@@ -1282,16 +1293,15 @@ function typed(){const el=$('type'),v=norm(el.value);if(!v||q.done)return;
 
 function answer(i){
   if(q.done)return;q.done=true;cancelAnimationFrame(raf);
-  const ok=i!=null&&q.opts[i]===q.f,sec=(performance.now()-q.began)/1000;let pts=0,gift='';
-  if(ok){g.streak++;g.right++;pts=Math.round(1000*(.4+.6*Math.max(0,1-sec/q.limit))*q.mult*times());g.score+=pts;beep(g.streak>2?[660,880,1175,1480]:[660,880,1175]);
+  const ok=i!=null&&q.opts[i]===q.f,sec=gone();let pts=0,gift='';
+  if(ok){pts=worth(sec);g.streak++;g.right++;g.score+=pts;beep(g.streak>2?[660,880,1175,1480]:[660,880,1175]);
     if(q.ev==='egg'&&g.items){const k=Object.keys(ITEM)[Math.random()*3|0];g.items[k]++;gift=`送你「${ITEM[k]}」`}
-    if(g.mode==='life'&&g.right%10===0&&g.lives<3){g.lives++;gift='補一條命'}
-    else if(g.mode==='life'&&g.right%5===0)gift='升級，片段變短'}
+    if(g.mode==='life'&&g.right%5===0){gift=(g.lives<3?'補一條命，':'')+'片段變短';g.lives=Math.min(3,g.lives+1)}}
   else{g.streak=0;if(g.mode==='life')g.lives--;beep([220,165],'sawtooth')}
   g.log.push({id:q.f.id,c:q.cue[0],ok,pts,t:Math.round(sec*10)/10});
   if(g.typed)$('choices').innerHTML='';
-  else[...$('choices').children].forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.f)b.className='right';else if(j===i)b.className='wrong'});
-  reveal(ok,ok?`答對，${sec.toFixed(1)} 秒 +${pts}${gift?'．'+gift:''}`:i==null?(g.typed&&q.left?'下次一定':'時間到'):'不是這部')}
+  else[...$('choices').children].forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.f)b.className='right';else if(j===i)b.className='wrong';else b.hidden=true}); // 只留正解和選錯的，下一首才不會被擠到畫面外
+  reveal(ok,ok?`答對，${sec.toFixed(1)} 秒 +${pts}${gift?'．'+gift:''}`:i==null?(g.typed&&sec<q.limit+q.extra?'下次一定':'時間到'):'不是這部')}
 
 function reveal(ok,say){
   const f=q.f,s=q.src,team=g.mode==='party',last=over(),ask=ok&&!team&&g.cat?.[0]!=='@'&&q.hint<2;
@@ -1329,10 +1339,10 @@ function stageEnd(){
   if(!win||lastOne)return finish();
   au.pause();const nx=STAGES[g.stage];show('end');
   $('end').innerHTML=`<h2>第 ${g.stage} 關 ${g.lv.n}</h2><div class="big">過關</div><p class="rank">${got} 分，目標 ${g.lv.goal}</p><p>送你一個「${gift}」。</p>
-    <h2>第 ${g.stage+1} 關 ${nx.n}</h2><p>目標 ${nx.goal} 分，先聽 ${nx.len} 秒，${g.typed?'自己打片名':nx.opts+' 選 1'}，限時 ${nx.limit} 秒，播放時不倒數。</p>
+    <h2>第 ${g.stage+1} 關 ${nx.n}</h2><p>目標 ${nx.goal} 分，先聽 ${nx.len} 秒，${g.typed?'自己打片名':nx.opts+' 選 1'}，限時 ${nx.limit+(g.typed?15:0)} 秒。</p>
     <div class="start"><button class="go" id="on">繼續看下去</button></div><button id="stop" style="width:100%">今天先到這</button>`;
   $('stop').onclick=()=>finish();
-  $('on').onclick=()=>{g.stage++;g.lv=nx;g.base=g.score;g.n=0;
+  $('on').onclick=()=>{g.stage++;g.streak=0;g.lv=nx;g.base=g.score;g.n=0;
     if(g.deck.length<8){const used=g.deck.map(f=>f.id);g.deck.push(...mix(shuffle(pool(g.cat,g.stage<4).filter(f=>!used.includes(f.id))),g.cat,Math.random))}
     show('game');next(true)}}
 
