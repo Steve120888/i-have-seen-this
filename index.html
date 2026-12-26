@@ -1207,7 +1207,7 @@ async function next(auto){
   if(ev){$('event').textContent=EVENTS[ev][0];$('event').hidden=false}
   if(g.typed){$('choices').innerHTML='<form autocomplete="off"><input id="type" aria-label="片名" placeholder="打片名，中英文都行" enterkeyhint="send" disabled><button class="send" disabled>送出</button><button type="button" class="giveup" disabled>不知道</button></form>';
     $('choices').firstChild.onsubmit=e=>{e.preventDefault();typed()};$('choices').querySelector('.giveup').onclick=()=>answer(null)}
-  else if(g.mode!=='party')$('choices').innerHTML=q.opts.map((o,i)=>`<button data-i="${i}" disabled>${esc(o.zh)}</button>`).join('');
+  else if(g.mode!=='party')$('choices').innerHTML=q.opts.map((o,i)=>`<button data-i="${i}" disabled>${esc(o.zh.replace(/（\d{4}）$/,''))}</button>`).join('');
   $('leader').disabled=false;idle();head();tools();
   if(g.mode==='party')party();
   if(auto)play(true)}
@@ -1223,15 +1223,22 @@ const head=()=>{const n=Math.max(g.n,1);
   $('count').textContent=g.mode==='life'?`第 ${n} 首．剩 ${g.lives} 條命`:g.mode==='stage'?`第 ${g.stage} 關 ${n}/5．${g.score-g.base}/${g.lv.goal}`:`${n} / ${g.total}`;
   $('score').textContent=g.mode==='party'?'':g.score;
   $('combo').textContent=g.mode!=='party'&&times()>1?`連對 ${g.streak} ×${times().toFixed(1)}`:''};
-/* 線索只給方向，不給劇情；劇情那句留到答完才出現 */
-const HINTS=f=>[['看年代和類型','這題分數打 9 折',.9,`${f.year<1960?'1960 年以前':`${f.year-f.year%10} 年代${f.year%10<5?'前半':'後半'}`}，${[...f.tag].map(t=>CATS.kind[1].find(k=>k[0]===t)[1]).join('、')}`],
-  ...(g.cat?.[0]==='@'?[]:[['看配樂家','再打 85 折，沒有加碼題',.85,`配樂：${f.by}`]])];
+/* 選片名時不給年代、類型、配樂家：配上選項幾乎直接剩答案。改成換一段聽、刪掉固定數量的錯選項。
+   打字和派對沒有選項可以對照，才給文字線索。 */
+const HINTS=f=>g.typed||g.mode==='party'?[['看年代和類型','這題分數打 9 折',.9,`${f.year<1960?'1960 年以前':`${f.year-f.year%10} 年代${f.year%10<5?'前半':'後半'}`}，${[...f.tag].map(t=>CATS.kind[1].find(k=>k[0]===t)[1]).join('、')}`],
+  ...(g.cat?.[0]==='@'?[]:[['看配樂家','再打 85 折，沒有加碼題',.85,`配樂：${f.by}`]])]
+ :[['換一段聽','同一首的別段，打 9 折',.9,()=>{q.at=Math.min(29-q.len,q.at+12);q.extra+=q.len;play()}],
+  [`刪 ${q.opts.length>5?2:1} 個錯的`,'再打 85 折',.85,()=>drop(q.opts.length>5?2:1)]];
+const wrongs=()=>shuffle(q.opts.map((_,i)=>i),rng(q.f.id^g.seed)).filter(i=>q.opts[i]!==q.f&&!$('choices').children[i]?.classList.contains('cut'));
+/* 刪錯的選項，至少留一個錯的；順序固定，對戰雙方刪到一樣的 */
+const drop=n=>{const bad=wrongs();
+  for(const i of bad.slice(0,Math.min(n,bad.length-1))){$('choices').children[i].className='cut';$('choices').children[i].disabled=true}};
 const clue=t=>{$('clue').textContent=$('clue').hidden?t:$('clue').textContent+'\n'+t;$('clue').hidden=false};
 const timeup=()=>g.mode!=='party'&&!!q?.began&&gone()>=q.limit+q.extra;
 const tools=()=>{const on=!!q&&!q.done;
   $('paid').hidden=!!q?.done;$('items').hidden=!g.items||!!q?.done;
   $('longer').disabled=!on||!q.began||q.len>=20||timeup();if(on)$('longer').lastElementChild.textContent=q.len>=20?'已經最長':`加 ${Math.min(20,q.len*2)-q.len} 秒時間，打 9 折`;$('meter').hidden=!on||g.mode==='party';if(on)meter();
-  const h=q&&HINTS(q.f)[q.hint];$('hint').disabled=!on||!h;$('hint').firstElementChild.textContent=h?h[0]:'線索看完了';$('hint').lastElementChild.textContent=h?h[1]:'剩下靠耳朵';
+  const h=q&&HINTS(q.f)[q.hint];$('hint').disabled=!on||!h||typeof h[3]==='function'&&(!q.began||timeup()||(q.hint?wrongs().length<2:q.len>=20));$('hint').firstElementChild.textContent=h?h[0]:'提示用完了';$('hint').lastElementChild.textContent=h?h[1]:'剩下靠耳朵';
   for(const b of $('paid').querySelectorAll('small'))b.hidden=g.mode==='party';
   if(g.items)for(const b of $('items').children){const k=b.dataset.i,n=g.items[k];b.lastElementChild.textContent=n;
     b.disabled=!on||!n||(k!=='swap'&&!q.began)||(k==='cut'&&q.cut)||(k==='add'&&(q.len>=20||timeup()))}};
@@ -1267,22 +1274,21 @@ function tick(){
   raf=requestAnimationFrame(tick)}
 
 /* 多聽幾秒就多給幾秒 */
-const longer=()=>{const n=Math.min(20,q.len*2);q.extra+=n-q.len;q.len=n};
+const longer=()=>{const n=Math.min(20,q.len*2);q.extra+=n-q.len;q.len=n;q.at=Math.min(q.at,29-n)};
 $('longer').onclick=()=>{if($('longer').disabled)return;longer();q.mult*=.9;tools();play()};
-$('hint').onclick=()=>{const h=HINTS(q.f)[q.hint];if(!h||q.done)return;q.hint++;q.mult*=h[2];clue(h[3]);tools()};
+$('hint').onclick=()=>{const h=HINTS(q.f)[q.hint];if(!h||q.done)return;q.hint++;q.mult*=h[2];typeof h[3]==='function'?h[3]():clue(h[3]);tools()};
 $('items').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.i;g.items[k]--;
   if(k==='swap'){g.n--;return next(true)}
   if(k==='add'){longer();tools();return play()}
   q.cut=true;
   if(g.typed){clue(`第一個字是「${q.f.zh[0]}」，全名 ${[...q.f.zh].length} 個字。`)}
-  else{const bad=shuffle(q.opts.map((o,i)=>i).filter(i=>q.opts[i]!==q.f)).slice(0,q.opts.length/2);
-    for(const i of bad){$('choices').children[i].className='cut';$('choices').children[i].disabled=true}}
+  else drop(q.opts.length>>1);
   tools()};
 $('choices').onclick=e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)answer(+b.dataset.i)};
 
 /* 打字作答：不管大小寫、標點；四個字以上容許錯一個字 */
 const norm=t=>t.normalize('NFKD').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase().replace(/系列$/,'').replace(/^the/,'');
-const names=f=>[f.zh,...f.zh.split('：'),f.en,...(ALIAS[f.zh]||'').split(',')].map(norm).filter(Boolean);
+const names=f=>[f.zh,f.zh.replace(/（\d{4}）$/,''),...f.zh.split('：'),f.en,...(ALIAS[f.zh]||'').split(',')].map(norm).filter(Boolean);
 const near1=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;
   while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}
   return d+(a.length-i)+(b.length-j)<=1};
@@ -1304,7 +1310,7 @@ function answer(i){
   reveal(ok,ok?`答對，${sec.toFixed(1)} 秒 +${pts}${gift?'．'+gift:''}`:i==null?(g.typed&&sec<q.limit+q.extra?'下次一定':'時間到'):'不是這部')}
 
 function reveal(ok,say){
-  const f=q.f,s=q.src,team=g.mode==='party',last=over(),ask=ok&&!team&&g.cat?.[0]!=='@'&&q.hint<2;
+  const f=q.f,s=q.src,team=g.mode==='party',last=over(),ask=ok&&!team&&g.cat?.[0]!=='@'&&!(g.typed&&q.hint>1);
   $('leader').innerHTML=cover(s.img,ok);$('leader').disabled=true;$('clue').textContent=f.clue;$('clue').hidden=false;tools();head();
   if(au.paused||au.ended){if(au.ended)au.currentTime=0;au.play().catch(()=>{})}
   $('status').innerHTML=`<span class="${ok?'up':'down'}">${esc(say)}</span><strong>${esc(f.zh)}</strong><span>${esc(f.en)}．${f.year}．${esc(q.cue[1])}</span>
